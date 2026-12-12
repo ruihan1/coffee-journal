@@ -1,0 +1,112 @@
+[
+  {
+    "id": "prod_yaye_testi",
+    "producer_type": "washing_station",
+    "name_zh": "Yaye-Testi 处理站",
+    "name_en": "Yaye-Testi Washing Station",
+    "origin_id": "et_sidama_arbegona",
+    "story_notes": "位于西达玛阿贝格纳高海拔（约 2300m）的精品处理站，隶属埃塞知名生豆体系 Testi，以高架床精致日晒与水洗微批次著称。",
+    "highlights": [
+      "高海拔 2300m",
+      "Testi 旗下微批次"
+    ]
+  },
+  {
+    "id": "prod_testi",
+    "producer_type": "exporter",
+    "name_zh": "Testi 处理站体系",
+    "name_en": "Testi Coffee / Trading",
+    "origin_id": "et",
+    "story_notes": "埃塞俄比亚极具声誉的家族式精品生豆出口与处理站运营方，在西达玛、古吉、耶加雪菲拥有多座高海拔处理站，品控稳定，是众多国内精品烘焙商（如 BIG SUR）产地行杯测选品的重点合作方。",
+    "highlights": [
+      "埃塞一线精品生豆体系",
+      "水洗与日晒品控极稳"
+    ]
+  },
+  {
+    "id": "prod_buku_abel",
+    "producer_type": "washing_station",
+    "name_zh": "Buku Abel 处理站",
+    "name_en": "Buku Abel Washing Station",
+    "origin_id": "et_guji_hambela",
+    "story_notes": "位于古吉罕贝拉核心高海拔区域的明星处理站，因 2017 年在 TOH 夺冠并由国内引入命名为“花魁”而家喻户晓，日晒批次以草莓、水蜜桃、玫瑰花般的甜美果香闻名。",
+    "highlights": [
+      "经典“花魁”发源处理站",
+      "高海拔 2200–2350m"
+    ]
+  },
+  {
+    "id": "prod_gelana",
+    "producer_type": "estate",
+    "name_zh": "Gelana 格拉纳庄园",
+    "name_en": "Gelana Estate",
+    "origin_id": "et_guji",
+    "story_notes": "位于埃塞俄比亚古吉产区的精品庄园，以高辨识度的埃塞本土瑰夏（Geisha）批次受到欢迎。",
+    "highlights": [
+      "古吉瑰夏代表庄园"
+    ]
+  },
+  {
+    "id": "prod_worka",
+    "producer_type": "cooperative",
+    "name_zh": "沃卡合作社",
+    "name_en": "Worka Cooperative",
+    "origin_id": "et_yirgacheffe_gedeb",
+    "story_notes": "耶加雪菲格德布（Gedeb）极负盛名的老牌咖啡农合作社，以极高海拔带来的干净白花、柑橘与优雅茶感著称。",
+    "highlights": [
+      "埃塞老牌经典合作社"
+    ]
+  },
+  {
+    "id": "prod_lecho",
+    "producer_type": "washing_station",
+    "name_zh": "Lecho（荔秋）处理站",
+    "name_en": "Lecho Washing Station",
+    "origin_id": "et_guji_uraga",
+    "story_notes": "位于古吉乌拉嘎（Uraga）2200–2500m 超高海拔的明星处理站，曾凭水洗/日晒批次在埃塞 TOH（Taste of Harvest）收获季大赛斩获双冠军，以干净的蜜桃、莓果与花蜜调性闻名。",
+    "highlights": [
+      "古吉乌拉嘎核心处理站",
+      "TOH 双冠军批次",
+      "超高海拔 2200–2500m"
+    ]
+  },
+  {
+    "id": "prod_nova",
+    "producer_type": "estate",
+    "name_zh": "NOVA Coffee 庄园",
+    "name_en": "Nova Coffee Estate",
+    "origin_id": "rw_north_gicumbi",
+    "story_notes": "坐落于卢旺达北部吉昆比县 1800–2000m 火山山区的全女性主导运营咖啡庄园，集种植、处理与出口于一体，获 UTZ 与雨林联盟认证。2024 年凭红波旁日晒以 91.86 分斩获 Best of Rwanda 第一名；其水洗批次则以清澈干净、富士苹果与黑话梅焦糖风味著称。",
+    "highlights": [
+      "全女性主导运营",
+      "2024 Best of Rwanda 冠军 (91.86分)",
+      "UTZ/雨林联盟认证"
+    ]
+  },
+  {
+    "id": "prod_mutovu",
+    "producer_type": "washing_station",
+    "name_zh": "Mutovu 处理站",
+    "name_en": "Mutovu Washing Station",
+    "origin_id": "rw",
+    "story_notes": "最初由 10 位卢旺达农民于 2012 年合作建立（每人拥有 1500–5000 棵咖啡树），除处理自家樱桃外亦服务周边村庄，运营 6 年后转交卢旺达贸易公司（RTC）继续深耕。公司持续为农民提供农技支持，2022 与 2023 年秋季各发放 5 万颗种子鼓励更新老树。站址海拔 1800m 以上，樱桃成熟缓慢，风味发展潜力大。",
+    "highlights": [
+      "海拔 1800m+",
+      "2012 年 10 位小农联合创立",
+      "2022–2023 年发放 10 万颗新种更新老树"
+    ]
+  },
+  {
+    "id": "prod_kanzu",
+    "producer_type": "washing_station",
+    "name_zh": "Kanzu 坎祖处理厂",
+    "name_en": "Kanzu Washing Station",
+    "origin_id": "rw_west_nyamasheke",
+    "story_notes": "坐落于卢旺达西部基伍湖附近 Nyamasheke 地区海拔约 2000m 的高山上（周边最高可达 2200m+），背靠纽恩威国家森林下坡、可俯瞰基伍湖流域。年降水量 1300–1400mm、火山土肥沃，国家森林汇集云层形成多雾小气候，显著延缓咖啡樱桃成熟并抵御极端气候，孕育出甜润温暖的高品质波旁。",
+    "highlights": [
+      "基伍湖流域 Nyamasheke",
+      "海拔 2000–2200m+",
+      "纽恩威森林多雾小气候与火山土"
+    ]
+  }
+]

@@ -1,0 +1,264 @@
+[
+  {
+    "id": "et",
+    "level": "country",
+    "name_zh": "埃塞俄比亚",
+    "name_en": "Ethiopia",
+    "parent_id": null,
+    "altitude_range": "1500–2400m",
+    "typical_flavors": [
+      "白花",
+      "柑橘",
+      "佛手柑",
+      "水蜜桃",
+      "莓果"
+    ],
+    "terroir_notes": "阿拉比卡咖啡的发源地，拥有极高的基因多样性（原生种 Heirloom 及 JARC 选育编号）。普遍高海拔种植，小农模式搭配水洗/日晒处理站（Washing Station）运作。水洗多呈茉莉、柠檬、红茶般清澈感，日晒常带来爆棚的桃子、草莓与热带果香。"
+  },
+  {
+    "id": "et_guji",
+    "level": "region",
+    "name_zh": "古吉",
+    "name_en": "Guji",
+    "parent_id": "et",
+    "altitude_range": "1800–2500m",
+    "typical_flavors": [
+      "水蜜桃",
+      "草莓",
+      "玫瑰花",
+      "杏桃",
+      "柑橘"
+    ],
+    "terroir_notes": "位于埃塞俄比亚南部奥罗米亚州，过去常归入西达玛销售，近年因风味辨识度极高而独立成一线精品产区。高海拔与肥沃红土赋予豆子饱满甜感与奔放的核果、莓果香气，包含罕贝拉、乌拉嘎、安娜索拉等明星次产区。"
+  },
+  {
+    "id": "et_guji_hambela",
+    "level": "subregion",
+    "name_zh": "罕贝拉",
+    "name_en": "Hambela Wamena",
+    "parent_id": "et_guji",
+    "altitude_range": "2000–2350m",
+    "typical_flavors": [
+      "草莓糖",
+      "水蜜桃",
+      "玫瑰花",
+      "热带水果"
+    ],
+    "terroir_notes": "古吉西部极高海拔核心次产区，昼夜温差大、咖啡樱桃成熟缓慢，糖分积累极高。著名“花魁（Buku）”批次即出自罕贝拉的 Buku Abel 等处理站。"
+  },
+  {
+    "id": "et_guji_uraga",
+    "level": "subregion",
+    "name_zh": "乌拉嘎",
+    "name_en": "Uraga",
+    "parent_id": "et_guji",
+    "altitude_range": "2100–2500m",
+    "typical_flavors": [
+      "水蜜桃",
+      "覆盆子",
+      "蔓越莓",
+      "玫瑰花",
+      "花蜜"
+    ],
+    "terroir_notes": "古吉北部海拔极高的顶级精品次产区（常见 2200–2500m），低温慢熟造就极高的糖分密度与精致花果酸质，Lecho（荔秋）等明星处理站屡在埃塞 TOH 大赛折桂。"
+  },
+  {
+    "id": "et_guji_anasora",
+    "level": "subregion",
+    "name_zh": "安娜索拉",
+    "name_en": "Anasora",
+    "parent_id": "et_guji",
+    "altitude_range": "1900–2350m",
+    "typical_flavors": [
+      "茉莉花",
+      "柑橘",
+      "核果",
+      "蜂蜜"
+    ],
+    "terroir_notes": "位于古吉高海拔地带，以清雅花香、明亮柑橘酸质与干净甜感著称，水洗与日晒皆有稳定精品表现。"
+  },
+  {
+    "id": "et_yirgacheffe",
+    "level": "region",
+    "name_zh": "耶加雪菲",
+    "name_en": "Yirgacheffe",
+    "parent_id": "et",
+    "altitude_range": "1800–2300m",
+    "typical_flavors": [
+      "茉莉花",
+      "佛手柑",
+      "柠檬",
+      "白桃",
+      "伯爵茶"
+    ],
+    "terroir_notes": "全球手冲爱好者的经典启蒙产区。水洗耶加雪菲以如香水般的白花香、佛手柑与明亮柠檬酸质闻名，口感轻盈干净如花果茶。"
+  },
+  {
+    "id": "et_yirgacheffe_gedeb",
+    "level": "subregion",
+    "name_zh": "格德布",
+    "name_en": "Gedeb",
+    "parent_id": "et_yirgacheffe",
+    "altitude_range": "2000–2350m",
+    "typical_flavors": [
+      "细腻白花",
+      "甜橙",
+      "蜂蜜",
+      "白桃"
+    ],
+    "terroir_notes": "耶加雪菲最南端、海拔最高的次产区之一（常见 2100–2350m），聚集了沃卡（Worka）、班可果丁丁、哈罗贝提等顶级微产区。极高海拔让水洗豆兼具凌厉优雅的花香与扎实蜂蜜甜感。"
+  },
+  {
+    "id": "et_sidama",
+    "level": "region",
+    "name_zh": "西达玛",
+    "name_en": "Sidama",
+    "parent_id": "et",
+    "altitude_range": "1800–2350m",
+    "typical_flavors": [
+      "杏桃",
+      "桃子",
+      "甜橙",
+      "花蜜",
+      "莓果"
+    ],
+    "terroir_notes": "埃塞南部老牌精品大产区，海拔跨越广且微气候丰富（如本萨 Bensa、阿贝格纳 Arbegona）。近年来在埃塞 COE 与 TOH（收获季风味大赛）屡获冠军，风格常兼具优雅花香与厚实果汁感。"
+  },
+  {
+    "id": "et_sidama_arbegona",
+    "level": "subregion",
+    "name_zh": "阿贝格纳",
+    "name_en": "Arbegona",
+    "parent_id": "et_sidama",
+    "altitude_range": "2100–2350m",
+    "typical_flavors": [
+      "杏桃",
+      "水蜜桃果肉",
+      "甜橙",
+      "苹果汁"
+    ],
+    "terroir_notes": "西达玛东部极高海拔次产区（常在 2200–2300m+），低温慢熟让豆体紧实、酸质精致明亮，果肉感与甜度非常突出。"
+  },
+  {
+    "id": "rw",
+    "level": "country",
+    "name_zh": "卢旺达",
+    "name_en": "Rwanda",
+    "parent_id": null,
+    "altitude_range": "1500–2200m",
+    "typical_flavors": [
+      "红苹果",
+      "黑李/话梅",
+      "红茶",
+      "焦糖",
+      "深色水果"
+    ],
+    "terroir_notes": "素有“千丘之国”之称的东非高海拔产国，以肥沃火山土壤与波旁（尤其是红波旁）品种著称。水洗卢旺达常带有清爽苹果酸、红茶质感与话梅/焦糖般的圆润甜感。"
+  },
+  {
+    "id": "rw_north",
+    "level": "region",
+    "name_zh": "北部省",
+    "name_en": "Northern Province",
+    "parent_id": "rw",
+    "altitude_range": "1800–2100m",
+    "typical_flavors": [
+      "富士苹果",
+      "黑话梅",
+      "黑巧克力",
+      "焦糖"
+    ],
+    "terroir_notes": "卢旺达高海拔火山山区之一，雨量充沛、光照充足，产出的水洗与日晒波旁兼具干净度与深色水果醇厚感。"
+  },
+  {
+    "id": "rw_north_gicumbi",
+    "level": "subregion",
+    "name_zh": "吉昆比县",
+    "name_en": "Gicumbi",
+    "parent_id": "rw_north",
+    "altitude_range": "1800–2000m",
+    "typical_flavors": [
+      "富士苹果",
+      "黑话梅",
+      "深色水果",
+      "焦糖"
+    ],
+    "terroir_notes": "卢旺达北部省高海拔核心县，著名女性运营庄园 NOVA Coffee 便坐落于此。"
+  },
+  {
+    "id": "rw_west",
+    "level": "region",
+    "name_zh": "西部省",
+    "name_en": "Western Province",
+    "parent_id": "rw",
+    "altitude_range": "1800–2200m+",
+    "typical_flavors": [
+      "苹果",
+      "红糖",
+      "栗子",
+      "红茶",
+      "甜美核果"
+    ],
+    "terroir_notes": "紧邻基伍湖（Lake Kivu）流域并与刚果接壤，拥有肥沃火山土与纽恩威国家森林（Nyungwe National Forest）调节出的温润多雾小气候，是卢旺达最负盛名的精品咖啡带之一。"
+  },
+  {
+    "id": "rw_west_nyamasheke",
+    "level": "subregion",
+    "name_zh": "尼亚马谢凯",
+    "name_en": "Nyamasheke",
+    "parent_id": "rw_west",
+    "altitude_range": "2000–2200m+",
+    "typical_flavors": [
+      "苹果",
+      "栗子",
+      "红糖",
+      "温暖甜感"
+    ],
+    "terroir_notes": "位于基伍湖畔、纽恩威国家森林正下方下坡处，西与刚果接壤。海拔高达 2000–2200m+，年降水量 1300–1400mm，火山土肥沃；森林汇集云层形成多雾小气候，既延缓咖啡樱桃成熟以积累糖分，又保护咖啡免受极端气候影响，是知名 Kanzu 处理厂所在地。"
+  },
+  {
+    "id": "co",
+    "level": "country",
+    "name_zh": "哥伦比亚",
+    "name_en": "Colombia",
+    "parent_id": null,
+    "altitude_range": "1400–2100m",
+    "typical_flavors": [
+      "柑橘",
+      "焦糖",
+      "热带水果",
+      "西瓜/蜜瓜（特殊发酵）"
+    ],
+    "terroir_notes": "安第斯山脉贯穿全境，微气候多样且几乎全年有产季。除传统均衡甜感的水洗豆外，哥伦比亚更是全球实验性发酵处理法（厌氧、氮气、热冲击、果肉共发酵等）的前沿创新中心。"
+  },
+  {
+    "id": "cn",
+    "level": "country",
+    "name_zh": "中国",
+    "name_en": "China",
+    "parent_id": null,
+    "altitude_range": "1000–1800m",
+    "typical_flavors": [
+      "坚果",
+      "红糖",
+      "草本",
+      "温润果酸"
+    ],
+    "terroir_notes": "中国咖啡主要产于云南，近年随着精品化与处理法升级，已广泛应用于手冲单品与风味平衡拼配。"
+  },
+  {
+    "id": "cn_yunnan",
+    "level": "region",
+    "name_zh": "云南",
+    "name_en": "Yunnan",
+    "parent_id": "cn",
+    "altitude_range": "1200–1700m",
+    "typical_flavors": [
+      "红糖",
+      "坚果",
+      "温润水果",
+      "茶感"
+    ],
+    "terroir_notes": "中国最大咖啡产区（普洱、保山、临沧、德宏等），以卡蒂姆为种植主力，近年亦有瑰夏、铁皮卡等精品品种。在拼配中常提供温和底味与平衡醇厚度。"
+  }
+]

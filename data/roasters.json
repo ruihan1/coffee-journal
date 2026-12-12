@@ -1,0 +1,232 @@
+[
+  {
+    "id": "roaster_pincle",
+    "canonical_name": "PINCLE",
+    "aliases": [
+      "pincle拼一口",
+      "PINCLE"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "抖音",
+      "淘宝"
+    ],
+    "style_tags": [
+      "浅烘",
+      "果香调",
+      "手冲友好"
+    ],
+    "notes": "原备份中存在 PINCLE 与 pincle拼一口 两个写法，已归并。涵盖 T2 价位手冲拼配与新产季埃塞单品。"
+  },
+  {
+    "id": "roaster_gongsheng",
+    "canonical_name": "共生咖啡",
+    "aliases": [
+      "共生咖啡"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "抖音"
+    ],
+    "style_tags": [
+      "口粮性价比",
+      "浅烘"
+    ],
+    "notes": "T1 口粮档常见网购烘焙商。"
+  },
+  {
+    "id": "roaster_hangcui",
+    "canonical_name": "HANGCUI COFFEE",
+    "aliases": [
+      "夯萃",
+      "HANGCUI COFFEE"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "抖音"
+    ],
+    "style_tags": [
+      "极浅烘",
+      "口粮瑰夏"
+    ],
+    "notes": "提供明确 Agtron 色值标注（如 95.4），性价比突出。"
+  },
+  {
+    "id": "roaster_quinn",
+    "canonical_name": "Quinn coffee",
+    "aliases": [
+      "Quinn coffee"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "小程序"
+    ],
+    "style_tags": [
+      "定制批次",
+      "日晒甜感"
+    ],
+    "notes": "通过萃趣购入花魁 11 定制日晒，属于 T1 口粮性价比档。"
+  },
+  {
+    "id": "roaster_xinlu",
+    "canonical_name": "辛鹿",
+    "aliases": [
+      "辛鹿"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "淘宝"
+    ],
+    "style_tags": [
+      "同豆不同烘度",
+      "大众精品"
+    ],
+    "notes": "同一支古吉乌拉嘎 Lecho 处理站 TOH 冠军批次，分别尝试过浅度与极浅两种烘度，适合做烘焙度对比。"
+  },
+  {
+    "id": "roaster_hechuan",
+    "canonical_name": "河川水流",
+    "aliases": [
+      "河川水流"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "淘宝"
+    ],
+    "style_tags": [
+      "信息透明",
+      "浅烘标注Agtron",
+      "冲煮参数详尽"
+    ],
+    "notes": "豆卡信息极规范：完整标注产区、海拔、品种、采收月份、Agtron 色值与 V60 冲煮建议。"
+  },
+  {
+    "id": "roaster_riguangcheng",
+    "canonical_name": "日光城",
+    "aliases": [
+      "日光城 青岛",
+      "日光城"
+    ],
+    "city": "青岛",
+    "country": "中国",
+    "typical_channels": [
+      "线下门店"
+    ],
+    "style_tags": [
+      "高阶特处",
+      "趣味风味"
+    ],
+    "notes": "青岛精品烘焙品牌，T4 档哥伦比亚氮气定向发酵米兰西瓜风味辨识度极强。"
+  },
+  {
+    "id": "roaster_bigsur",
+    "canonical_name": "BIG SUR",
+    "aliases": [
+      "BIG SUR COFFEE",
+      "BIG SUR"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "线下门店"
+    ],
+    "style_tags": [
+      "产地直采",
+      "微批次选品",
+      "长养豆期"
+    ],
+    "notes": "原备份有 BIG SUR 与 BIG SUR COFFEE 两种写法，已归并。注重埃塞产地杯测盲选，建议养豆期偏长（约 30 天+），豆卡背景故事扎实。"
+  },
+  {
+    "id": "roaster_flying_hippo",
+    "canonical_name": "FLYING HIPPO",
+    "aliases": [
+      "FLYING HIPPO"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "京东"
+    ],
+    "style_tags": [
+      "小包装尝鲜"
+    ],
+    "notes": "提供 50g 小包装试喝装，方便低门槛尝鲜。"
+  },
+  {
+    "id": "roaster_iris",
+    "canonical_name": "IRIS COFFEE",
+    "aliases": [
+      "IRIS COFFEE",
+      "IRIS咖啡"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "抖音"
+    ],
+    "style_tags": [
+      "口粮性价比",
+      "高容错",
+      "故事详实"
+    ],
+    "notes": "原备份有 IRIS COFFEE 与 IRIS咖啡 两种写法，已归并。在 T1 口粮档表现稳定（淡雪白桃高容错、话梅糖故事扎实）。"
+  },
+  {
+    "id": "roaster_ye",
+    "canonical_name": "YE COFFEE",
+    "aliases": [
+      "YE COFFEE",
+      "烨咖啡"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "其他"
+    ],
+    "style_tags": [
+      "中烘SOE"
+    ],
+    "notes": "花魁 SOE 实喝体验偏一般，降温后杂味较多。"
+  },
+  {
+    "id": "roaster_xiaofeiji",
+    "canonical_name": "小飞机咖啡",
+    "aliases": [
+      "小飞机咖啡"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "淘宝"
+    ],
+    "style_tags": [
+      "手冲拼配",
+      "口粮性价比"
+    ],
+    "notes": "尝试过三产国拼配「野地温泉」，T1 口粮价位。"
+  },
+  {
+    "id": "roaster_moorimoto",
+    "canonical_name": "moorimoto",
+    "aliases": [
+      "moorimoto",
+      "莫里曼托"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "其他"
+    ],
+    "style_tags": [
+      "极致口粮"
+    ],
+    "notes": "耶加雪菲 SOE 单价低至 ¥0.09/g，属于超低价位口粮。"
+  }
+]

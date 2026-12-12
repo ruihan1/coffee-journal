@@ -1,0 +1,71 @@
+[
+  {
+    "id": "proc_washed",
+    "category": "washed",
+    "category_zh": "水洗",
+    "name_zh": "水洗",
+    "name_en": "Washed",
+    "aliases": [
+      "水洗法",
+      "水洗",
+      "Washed"
+    ],
+    "method_notes": "采摘后先去果皮与果肉，经水槽发酵分解果胶再洗净干燥。由于去除了外层果肉干扰，最能纯粹展现产区高海拔风土与品种本味。",
+    "flavor_impact": "干净度极高、花香与柑橘酸质清澈明亮、茶感细腻。"
+  },
+  {
+    "id": "proc_natural",
+    "category": "natural",
+    "category_zh": "日晒",
+    "name_zh": "日晒",
+    "name_en": "Natural",
+    "aliases": [
+      "日晒法",
+      "传统日晒法",
+      "日晒",
+      "Natural"
+    ],
+    "method_notes": "保留完整咖啡樱桃果实直接在高架床或晒场日晒干燥，果肉糖分与芳香物质在漫长干燥期缓慢渗入豆芯，干燥后再脱壳。",
+    "flavor_impact": "甜感高、醇厚度圆润，常出现草莓、水蜜桃、杏桃与微微酒香。"
+  },
+  {
+    "id": "proc_honey",
+    "category": "honey",
+    "category_zh": "蜜处理",
+    "name_zh": "蜜处理",
+    "name_en": "Honey",
+    "aliases": [
+      "蜜处理法",
+      "蜜处理",
+      "Honey"
+    ],
+    "method_notes": "介于水洗与日晒之间：去除果皮后保留不同比例的果胶层直接干燥（按保留程度分白蜜/黄蜜/红蜜/黑蜜），兼顾干净度与高甜感。",
+    "flavor_impact": "香甜温暖、红糖/蜂蜜感明显，酸质柔和圆润。"
+  },
+  {
+    "id": "proc_anaerobic_natural",
+    "category": "experimental",
+    "category_zh": "特殊发酵",
+    "name_zh": "厌氧日晒",
+    "name_en": "Anaerobic Natural",
+    "aliases": [
+      "厌氧日晒处理法",
+      "厌氧日晒"
+    ],
+    "method_notes": "将整颗咖啡樱桃放入密闭无氧发酵罐中控温控压发酵，改变微生物代谢路径生成更浓郁的酯类芳香物质，之后再进行日晒干燥。",
+    "flavor_impact": "香气奔放、热带水果与酒酿/发酵感显著，口感饱满。"
+  },
+  {
+    "id": "proc_nitrogen_ferm",
+    "category": "experimental",
+    "category_zh": "特殊发酵",
+    "name_zh": "氮气定向发酵",
+    "name_en": "Nitrogen Directed Fermentation",
+    "aliases": [
+      "氮气定向发酵",
+      "厌氧发酵法"
+    ],
+    "method_notes": "在密闭发酵罐中充入高纯度氮气排空氧气，并精准控制发酵时间、温度或菌群方向，塑造极具辨识度的特定水果风味（如西瓜、哈密瓜）。",
+    "flavor_impact": "风味指向性极强、果香炸裂且比粗放厌氧更干净利落。"
+  }
+]

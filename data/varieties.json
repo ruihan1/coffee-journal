@@ -1,0 +1,178 @@
+[
+  {
+    "id": "var_heirloom",
+    "canonical_name": "Heirloom 埃塞原生种",
+    "name_en": "Ethiopian Heirloom",
+    "aliases": [
+      "原生种",
+      "当地原生种",
+      "埃塞原生种",
+      "Heirloom",
+      "HEIRLOOM原主种",
+      "埃塞原生种 Heirloom"
+    ],
+    "lineage_notes": "并非单一植物学品种，而是埃塞俄比亚数千种野生与半野生阿拉比卡本地品种的统称。正是这种丰富基因混合，赋予了埃塞豆复杂多变的花香与水果层次。",
+    "typical_flavors": [
+      "白花",
+      "佛手柑",
+      "水蜜桃",
+      "莓果"
+    ]
+  },
+  {
+    "id": "var_74110",
+    "canonical_name": "74110",
+    "name_en": "JARC 74110",
+    "aliases": [
+      "74110",
+      "JARC 74110"
+    ],
+    "lineage_notes": "由埃塞俄比亚吉马农业研究中心（JARC）于 1974 年从西南森林野生种中选育出的抗炭疽病（CBD）优良单一原生种（编号 74 代表 1974 年）。豆粒偏小紧凑，高海拔种植下表现极佳。",
+    "typical_flavors": [
+      "细腻花香",
+      "白桃",
+      "甜橙",
+      "蜂蜜"
+    ]
+  },
+  {
+    "id": "var_74158",
+    "canonical_name": "74158",
+    "name_en": "JARC 74158",
+    "aliases": [
+      "74158",
+      "JARC 74158"
+    ],
+    "lineage_notes": "同样出自 JARC 1974 年抗病选育计划的明星单一原生种，在西达玛、古吉超高海拔地区大放异彩，近年在 COE 与精品微批次中频频亮相，以高甜度、饱满核果与果汁感著称。",
+    "typical_flavors": [
+      "杏桃",
+      "桃子果肉",
+      "甜橙",
+      "饱满果汁感"
+    ]
+  },
+  {
+    "id": "var_geisha",
+    "canonical_name": "瑰夏",
+    "name_en": "Geisha / Gesha",
+    "aliases": [
+      "瑰夏",
+      "艺伎",
+      "Geisha",
+      "Gesha"
+    ],
+    "lineage_notes": "起源于埃塞俄比亚西南部 Gesha 森林，后经哥斯达黎加传至巴拿马而闻名世界。埃塞本土瑰夏与巴拿马瑰夏风土不同，但同样具备突出的白色花香（玉兰、茉莉）与精致柑橘核果调性。",
+    "typical_flavors": [
+      "玉兰花",
+      "茉莉",
+      "柑橘",
+      "蜜桃",
+      "香料"
+    ]
+  },
+  {
+    "id": "var_bourbon",
+    "canonical_name": "波旁",
+    "name_en": "Bourbon",
+    "aliases": [
+      "Bourbon",
+      "波旁"
+    ],
+    "lineage_notes": "阿拉比卡最古老、最核心的母系品种之一（与铁皮卡齐名），从也门经波旁岛（今留尼汪）传播至东非与拉美。以极佳的天然甜感、圆润醇厚度和复杂果酸闻名。",
+    "typical_flavors": [
+      "焦糖",
+      "苹果",
+      "深色水果",
+      "巧克力"
+    ]
+  },
+  {
+    "id": "var_red_bourbon",
+    "canonical_name": "红波旁",
+    "name_en": "Red Bourbon",
+    "aliases": [
+      "红波旁",
+      "Red Bourbon"
+    ],
+    "lineage_notes": "波旁的经典成熟果实变种（成熟时呈鲜红色），是卢旺达与布隆迪高海拔精品咖啡的绝对主力，甜感扎实、香气温暖。",
+    "typical_flavors": [
+      "红苹果",
+      "红糖",
+      "栗子",
+      "深色浆果"
+    ]
+  },
+  {
+    "id": "var_caturra",
+    "canonical_name": "卡杜拉",
+    "name_en": "Caturra",
+    "aliases": [
+      "卡杜拉",
+      "Caturra"
+    ],
+    "lineage_notes": "波旁的自然矮化突变种，最早发现于巴西，在哥伦比亚大面积种植。颗粒适中、明亮柑橘酸与清甜兼具，对各类特殊发酵处理法适应度极高。",
+    "typical_flavors": [
+      "柑橘",
+      "焦糖",
+      "明亮果酸"
+    ]
+  },
+  {
+    "id": "var_catimor",
+    "canonical_name": "卡蒂姆",
+    "name_en": "Catimor",
+    "aliases": [
+      "卡蒂姆",
+      "卡迪姆",
+      "Catimor"
+    ],
+    "lineage_notes": "由卡杜拉与帝汶种（Timor Hybrid）杂交选育的抗叶锈病高产品种，是云南最主要的种植品种。传统易带草本坚果调，精细种植与处理后可呈现温和甜感与平衡感。",
+    "typical_flavors": [
+      "坚果",
+      "红糖",
+      "温和草本"
+    ]
+  },
+  {
+    "id": "var_sl28",
+    "canonical_name": "SL28",
+    "name_en": "SL28",
+    "aliases": [
+      "SL28"
+    ],
+    "lineage_notes": "由肯尼亚斯科特农业实验室（Scott Agricultural Laboratories）在 1930 年代从波旁系选育出的抗旱顶级品种，以凌厉的黑加仑、莓果与多汁酸质闻名。",
+    "typical_flavors": [
+      "黑加仑",
+      "红莓",
+      "高果汁感"
+    ]
+  },
+  {
+    "id": "var_sl32",
+    "canonical_name": "SL32",
+    "name_en": "SL32",
+    "aliases": [
+      "SL32"
+    ],
+    "lineage_notes": "同样出自肯尼亚斯科特农业实验室（SL）选育系列，常与 SL28/SL34 一同出现在东非风味拼配或微批次中。",
+    "typical_flavors": [
+      "明亮果酸",
+      "浆果"
+    ]
+  },
+  {
+    "id": "var_typica",
+    "canonical_name": "铁皮卡",
+    "name_en": "Typica",
+    "aliases": [
+      "铁皮卡",
+      "Typica"
+    ],
+    "lineage_notes": "阿拉比卡最古老的经典原生品系之一，产量偏低但杯测干净度、优雅甜感与细腻茶感极佳。",
+    "typical_flavors": [
+      "干净甜感",
+      "细腻花茶",
+      "柔和柑橘"
+    ]
+  }
+]
