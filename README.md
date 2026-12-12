@@ -6,15 +6,16 @@
 
 ```text
 coffee-journal/
-├── data/          # 结构化单一事实源（beans / roasters / origins / producers / varieties / processes）
-├── knowledge/     # 自动同步的 Markdown 知识手账（可直接用 Obsidian 打开作为 Vault）
-│   ├── origins/   # 产地风土（国家 → 产区 → 次产区/区域 → 村）
-│   ├── producers/ # 处理站 / 庄园 / 合作社
-│   ├── varieties/ # 咖啡品种
-│   ├── processes/ # 处理方式
-│   └── roasters/  # 烘焙商画像与记录
-├── cards/         # 3:4 复古票据风高清豆卡 PNG（1200×1600px，适配小红书与未来打印）
-└── archive/       # 单文件响应式网页（index.html：豆卡馆 + 图书馆，PC/手机点开即看）
+├── data/                         # 结构化单一事实源（beans / roasters / origins / producers / varieties / processes）
+├── knowledge/                    # 自动同步的 Markdown 知识手账（可直接用 Obsidian 打开作为 Vault）
+│   ├── origins/                  # 产地风土（国家 → 产区 → 次产区/区域 → 村）
+│   ├── producers/                # 处理站 / 庄园 / 合作社
+│   ├── varieties/                # 咖啡品种
+│   ├── processes/                # 处理方式
+│   └── roasters/                 # 烘焙商画像与记录
+├── cards/                        # 3:4 复古票据风高清豆卡 PNG（1200×1600px，适配小红书与未来打印）
+├── archive/                      # 单文件响应式网页（index.html：豆卡馆 + 图书馆，PC/手机点开即看）
+└── .agents/skills/coffee-bean-card/  # Skill 源码（SKILL.md / references / assets / scripts，Obsidian 默认隐藏且 Antigravity 自动发现）
 ```
 
 ## 当前进度
