@@ -34,7 +34,7 @@ description: 记录手冲咖啡豆、规范化清洗商详与豆袋信息、沉�
    - **单豆参数 vs 实体知识**：批次/采收/克重/价格/烘焙度/故事/饮用状态（`status` 默认 `drinking` 或 `resting`）留单豆；可复用的产区、处理站、豆种、处理法、烘焙商沉淀进 5 张实体表。
 3. **实体查重与三级知识核实（认知生长）**：
    - 先检索 `data/roasters.json`、`origins.json`、`producers.json`、`varieties.json`、`processes.json` 的 `canonical_name` 与 `aliases` 复用已有 ID；
-   - 出现新实体时按 Level 1（用户一手原文）→ Level 2（行业公认常识）→ Level 3（必要时联网核实权威资料，冷门宁缺毋滥）新增知识词条；知识笔记与网页会自动记录「首次解锁月份」与跨豆探索深度。
+   - 出现新实体（尤其是新烘焙商或处理站）时，按 Level 1（用户一手原文）→ Level 2（行业公认常识）→ Level 3（主动联网参考 `data/references.json` 权威清单交叉核实公开背景，检索不到可靠多源记录的小众网店或冷门处理站诚实留白、宁缺毋滥）新增知识词条；知识笔记与网页会自动记录「首次解锁月份」、跨豆探索深度，并同步更新 `knowledge/references.md` 与图书馆「溯源书单」。
 4. **风味图标自生长检查（视觉生长）**：
    - 对照 `scripts/render_card.py` 中的 `MOTIF_THEMES` 与 `assets/motifs/`（现含 11 枚剪纸 SVG）：
    - **若新豆首位主风味落出现有图标库之外且具有明确物象**，严禁敷衍落回默认手冲图——须遵循 `references/design-tokens.md`（`viewBox="0 0 260 260"`、无黑描边、手工剪纸不规则外形、内置 `id="riso"` 微噪点滤镜、`{{PRIMARY}}`/`{{SECONDARY}}`/`{{LEAF}}` 3 色占位）新绘一枚 SVG 存入 `assets/motifs/` 并在 `render_card.py` 注册双色撞色主题与关键词。

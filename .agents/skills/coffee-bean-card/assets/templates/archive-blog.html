@@ -551,6 +551,69 @@
     color: var(--paper);
   }
 
+  .ref-best-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+
+  .ref-best-list li {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .ref-best-list li::before {
+    content: "›";
+    position: absolute;
+    left: 2px;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+
+  .ref-footer {
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ref-host {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    word-break: break-all;
+  }
+
+  .ref-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .ref-link-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
   /* Modal / Drawer for Double-Sided Bean Detail */
   .modal-backdrop {
     position: fixed;
@@ -1494,9 +1557,10 @@
           <button class="lib-tab" data-lib="varieties">咖啡品种</button>
           <button class="lib-tab" data-lib="processes">处理方式</button>
           <button class="lib-tab" data-lib="roasters">烘焙商图鉴</button>
+          <button class="lib-tab" data-lib="references">溯源书单</button>
         </div>
         <div class="toolbar-row">
-          <input id="libSearch" class="search-input" type="search" placeholder="在图书馆中检索词条、风土、工艺或烘焙商…" />
+          <input id="libSearch" class="search-input" type="search" placeholder="在图书馆中检索词条、风土、工艺、烘焙商或权威溯源资料…" />
           <div class="result-meta" id="libCountMeta"></div>
         </div>
       </div>
@@ -1537,7 +1601,7 @@
 const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
 (function () {
-  const { beans, roasters, origins, producers, varieties, processes, motifs, journey, builtAt } = ARCHIVE_DATA;
+  const { beans, roasters, origins, producers, varieties, processes, references = [], motifs, journey, builtAt } = ARCHIVE_DATA;
 
   const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
   const R = byId(roasters);
@@ -2630,9 +2694,31 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
           <div class="kb-beans">${renderBeanChips(r._bean_ids)}</div>
         </article>`;
       }).join("");
+    } else if (activeLib === "references") {
+      items = references.filter((ref) => !q || `${ref.name_zh} ${ref.name} ${ref.category_zh} ${ref.focus} ${(ref.best_for || []).join(" ")}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((ref) => {
+        let host = ref.url || "";
+        try { host = new URL(ref.url).hostname.replace(/^www\./, ""); } catch (_) {}
+        return `
+        <article class="kb-card" id="kb_${esc(ref.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(ref.name_zh)}<span class="kb-en">${esc(ref.name || "")}</span></h3>
+            <span class="kb-badge">${esc(ref.category_zh || "权威资料")}</span>
+          </div>
+          <div class="kb-meta">语种：${esc(ref.lang || "EN")} · 权威外部溯源</div>
+          <div class="kb-body">${esc(ref.focus || "")}</div>
+          ${(ref.best_for || []).length ? `<ul class="ref-best-list">${ref.best_for.map((tip) => `<li>${esc(tip)}</li>`).join("")}</ul>` : ""}
+          <div class="ref-footer">
+            <span class="ref-host">${esc(host)}</span>
+            <a class="ref-link-btn" href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+          </div>
+        </article>`;
+      }).join("");
     }
 
-    document.getElementById("libCountMeta").textContent = `共 ${items.length} 条知识卡`;
+    document.getElementById("libCountMeta").textContent = activeLib === "references"
+      ? `共 ${items.length} 份权威溯源资料`
+      : `共 ${items.length} 条知识卡`;
     if (!items.length) {
       listEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1">没有找到匹配的知识词条。</div>`;
     }

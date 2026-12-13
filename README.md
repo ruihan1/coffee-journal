@@ -6,7 +6,7 @@
 
 [![Live Site](https://img.shields.io/badge/Live%20Archive-豆卡馆%20·%20轨迹%20·%20图书馆-191613?style=flat-square)](https://ruihan1.github.io/coffee-journal/)
 [![Beans](https://img.shields.io/badge/Beans-17%20支（9%20在喝%20%2F%208%20空袋）-E59C38?style=flat-square)](./data/beans.json)
-[![Knowledge](https://img.shields.io/badge/Knowledge-59%20份风土与口味手账-558E74?style=flat-square)](./knowledge)
+[![Knowledge](https://img.shields.io/badge/Knowledge-60%20份风土与溯源手账-558E74?style=flat-square)](./knowledge)
 [![Cards](https://img.shields.io/badge/Cards-51%20张%203:4%20豆卡-DC4C35?style=flat-square)](./cards)
 [![Motifs](https://img.shields.io/badge/Motifs-11%20枚自生长剪纸图标-C84968?style=flat-square)](./.agents/skills/coffee-bean-card/assets/motifs)
 [![Skill](https://img.shields.io/badge/Agent%20Skill-coffee--bean--card-547F9F?style=flat-square)](./.agents/skills/coffee-bean-card/SKILL.md)
@@ -53,7 +53,7 @@
 传统记豆小程序像“流水账本”：字段死板、喝完的豆子堆满首页、既不好晒图也看不出自己的审美变化。**Coffee Journal** 是一个 **「AI 助理 + 会生长的个人手冲咖啡博物馆」**：
 
 - **视觉生长**：内置 11 枚 Risograph 手工剪纸风味 SVG，录入新豆遇到全新主风味时按统一规范自动补绘新图标。
-- **认知生长**：每次遇到新产区、处理站、豆种或烘焙商自动建卡，并标注**「首次解锁月份」**与跨豆处理法探索深度。
+- **认知生长**：每次遇到新产区、处理站、豆种或烘焙商自动建卡并联网核实权威公开资料，标注**「首次解锁月份」**与跨豆处理法探索深度，并内置 **13 份国际权威溯源学习书单**。
 - **时间生长**：豆卡馆默认聚焦**「在喝 / 养豆」**（一键切已空袋/全部）；**「轨迹 Journey」**专页用 4 张原生 SVG 趋势图 + 按月票根时间轴 + 自动里程碑完整记录你的味觉演变。
 - **助手生长**：维护活的**个人口味共识档案（`taste_profile.json`）**，下次录入新豆前结合你的过往偏好与避坑边界给出轻提示。
 
@@ -61,11 +61,11 @@
 丢一段商详 / 豆袋照 / 一句“喝完了” / 定期的咖记咔叽备份给 AI
       │
       ▼
-[ data/ 豆子、风土词典与个人口味共识 ]  ←── 唯一事实源（Schema 严格校验）
+[ data/ 豆子、风土词典、权威溯源清单与个人口味共识 ]  ←── 唯一事实源（Schema 严格校验）
       │
       ├──► cards/        （小红书左滑 / 相册收藏 / 未来打印的 3 图一组豆卡）
-      ├──► archive/      （PC & 手机三栏网页：豆卡馆 / 轨迹 / 图书馆，支持 Spread 下载）
-      ├──► knowledge/    （直接用 Obsidian 打开慢慢复习的 59 份风土与口味手账）
+      ├──► archive/      （PC & 手机三栏网页：豆卡馆 / 轨迹 / 图书馆含溯源书单，支持 Spread 下载）
+      ├──► knowledge/    （直接用 Obsidian 打开慢慢复习的 60 份风土、口味与溯源手账）
       └──► exports/      （无损回流导回「咖记咔叽」小程序的修正备份）
 ```
 
@@ -77,10 +77,10 @@
 
 | 场景 | 直接这样说 | 系统自动帮你完成 |
 | :--- | :--- | :--- |
-| **1. 录一支新豆** | *“帮我记一支新豆，淘宝 38 块买了 100g，商详文案是：……”* | 读口味共识给历史轻提示 → 清洗入库算克价与 T1–T4 → 补知识词条 → 遇新风味自动补绘 SVG → 出 3 图豆卡 → 刷网页推送 |
+| **1. 录一支新豆** | *“帮我记一支新豆，淘宝 38 块买了 100g，商详文案是：……”* | 读口味共识给历史轻提示 → 清洗入库算克价与 T1–T4 → 补知识词条并核实公开背景 → 遇新风味自动补绘 SVG → 出 3 图豆卡 → 刷网页推送 |
 | **2. 标记喝完 / 补碎碎念** | *“《苹果派》喝完了，凉了红糖栗子香很足，标成会回购”* | 切状态为 `finished`（首页清爽退场）→ 更新碎碎念与复购 → 必要时更新个人口味共识 → 刷新线上网页 |
 | **3. 克价与口味轨迹复盘** | *“盘点下我这几个月口味怎么变的？T1/T2 最推荐哪几支？”* | 运行确定性统计，结合「轨迹」趋势与个人口味共识输出复盘建议 |
-| **4. 喝豆顺便学风土** | *“我喝过哪些埃塞古吉的豆子？乌拉嘎、罕贝拉和安娜索拉有啥区别？”* | 调取图书馆风土笔记 + 串联你亲口喝过的豆子横向对比 |
+| **4. 喝豆顺便学风土** | *“我喝过哪些埃塞古吉的豆子？乌拉嘎、罕贝拉和安娜索拉有啥区别？”* | 调取图书馆风土笔记与权威溯源书单 + 串联你亲口喝过的豆子横向对比 |
 | **5. 定期同步咖记咔叽** | *“这是我新导出的咖记咔叽备份，帮我增量同步一下”* | 按 `legacy_id` 仅把 `remainingWeight == 0` 晋升为已空袋、抽取新豆建档，**绝不覆盖**已清洗风土，并回吐最新无损导入包 |
 | **6. 晒图与下载双联卡** | 在线打开 GitHub Pages 豆卡弹窗点 **「↓ 下载双联图」** | 直接下载 `2640×1840` 高清正反面黑底 Spread（脱离 `cards/` 离线单文件也自动 Canvas 兜底） |
 
@@ -90,18 +90,19 @@
 
 ```text
 coffee-journal/
-├── data/                              # 【① 单一事实源】6 张核心 JSON 表 + 个人口味共识
+├── data/                              # 【① 单一事实源】6 张核心 JSON 表 + 口味共识 + 权威溯源书单
 │   ├── beans.json                     #   豆子主库（单品 / 拼配 + status 生命周期）
 │   ├── origins.json                   #   4 级产地知识树（国家 → 产区 → 次产区 → 村）
 │   ├── producers.json                 #   处理站 / 庄园 / 合作社词典
 │   ├── varieties.json                 #   豆种词典（别名归并 + 血统风味）
 │   ├── processes.json                 #   处理与发酵工艺词典
-│   ├── roasters.json                  #   烘焙商词典（别名归并 + 风格印象）
-│   └── taste_profile.json             #   活的个人口味共识与阶段演进章节
+│   ├── roasters.json                  #   烘焙商词典（别名归并 + 公开背景 + 风格印象）
+│   ├── taste_profile.json             #   活的个人口味共识与阶段演进章节
+│   └── references.json                #   13 份国际权威精品咖啡溯源与学习书单
 │
-├── knowledge/                         # 【② 自动派生层】59 份双向反链 Obsidian 手账（含 taste-profile.md）
+├── knowledge/                         # 【② 自动派生层】60 份双向反链 Obsidian 手账（含 taste-profile.md & references.md）
 ├── cards/                             # 【② 自动派生层】全部 17 支豆子的 51 张高清 PNG（front/back/spread）
-├── archive/index.html                 # 【② 自动派生层】单文件响应式三栏网页（豆卡馆 / 轨迹 / 图书馆，约 206 KB）
+├── archive/index.html                 # 【② 自动派生层】单文件响应式三栏网页（豆卡馆 / 轨迹 / 图书馆，约 220 KB）
 ├── exports/                           # 【② 自动派生层】无损清洗后的「咖记咔叽」回流导入 JSON
 ├── index.html & .nojekyll             #   GitHub Pages 根入口与静态直出声明
 │

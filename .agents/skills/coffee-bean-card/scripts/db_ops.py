@@ -61,6 +61,7 @@ TABLE_FILES = {
 }
 
 TASTE_PROFILE_FILE = "taste_profile.json"
+REFERENCES_FILE = "references.json"
 
 
 def compute_price_tier(price_per_g: float | None) -> str | None:
@@ -83,6 +84,7 @@ class CoffeeDB:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.tables: dict[str, list[dict[str, Any]]] = {}
         self.taste_profile: dict[str, Any] | None = None
+        self.references: list[dict[str, Any]] = []
         self.load()
 
     def load(self) -> None:
@@ -97,6 +99,11 @@ class CoffeeDB:
             self.taste_profile = json.loads(tp_path.read_text(encoding="utf-8"))
         else:
             self.taste_profile = None
+        ref_path = self.data_dir / REFERENCES_FILE
+        if ref_path.exists():
+            self.references = json.loads(ref_path.read_text(encoding="utf-8"))
+        else:
+            self.references = []
 
     def save(self) -> None:
         for key, fname in TABLE_FILES.items():
@@ -108,6 +115,11 @@ class CoffeeDB:
         if self.taste_profile is not None:
             (self.data_dir / TASTE_PROFILE_FILE).write_text(
                 json.dumps(self.taste_profile, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        if self.references:
+            (self.data_dir / REFERENCES_FILE).write_text(
+                json.dumps(self.references, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
 
@@ -502,6 +514,37 @@ class CoffeeDB:
                 tp_md.append("")
             (self.knowledge_dir / "taste-profile.md").write_text("\n".join(tp_md).strip() + "\n", encoding="utf-8")
             counts["taste_profile"] = 1
+
+        # Curated Authoritative Specialty Coffee Reference List
+        if self.references:
+            ref_md = [
+                "# 精品咖啡权威溯源与学习书单（Reference Directory）",
+                "",
+                "> 由 `data/references.json` 自动生成，收录国际公认的品种谱系数据库、COE/TOH/BOP 赛事档案、生豆贸易商田野资料与烘焙商指南，供查阅豆袋溯源与系统学习使用。",
+                "",
+            ]
+            by_cat: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            cat_order: list[str] = []
+            for item in self.references:
+                cat_zh = item.get("category_zh") or item.get("category") or "其他资料"
+                if cat_zh not in by_cat:
+                    cat_order.append(cat_zh)
+                by_cat[cat_zh].append(item)
+
+            for idx, cat_zh in enumerate(cat_order, 1):
+                ref_md.append(f"## {idx}. {cat_zh}")
+                ref_md.append("")
+                for item in by_cat[cat_zh]:
+                    lang = item.get("lang") or "EN"
+                    ref_md.append(f"### [{item['name_zh']}]({item['url']})")
+                    ref_md.append(f"- **英文原名**：{item.get('name', '')} · **语种**：`{lang}`")
+                    ref_md.append(f"- **资料定位**：{item.get('focus', '')}")
+                    best = item.get("best_for") or []
+                    if best:
+                        ref_md.append("- **适合用来查什么**：" + "；".join(best))
+                    ref_md.append("")
+            (self.knowledge_dir / "references.md").write_text("\n".join(ref_md).strip() + "\n", encoding="utf-8")
+            counts["references"] = len(self.references)
 
         return counts
 

@@ -434,6 +434,7 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         "producers": enriched_producers,
         "varieties": enriched_varieties,
         "processes": enriched_processes,
+        "references": db.references or [],
         "motifs": motifs_map,
         "journey": journey_data,
         "builtAt": datetime.now().strftime("%Y-%m-%d %H:%M"),

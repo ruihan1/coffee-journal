@@ -5,10 +5,11 @@
     "name_zh": "Yaye-Testi 处理站",
     "name_en": "Yaye-Testi Washing Station",
     "origin_id": "et_sidama_arbegona",
-    "story_notes": "位于西达玛阿贝格纳高海拔（约 2300m）的精品处理站，隶属埃塞知名生豆体系 Testi，以高架床精致日晒与水洗微批次著称。",
+    "story_notes": "2021 年由 Testi Specialty Coffee（创始人 Faysel A. Yonis）建于西达玛阿贝格纳（Arbegona）Chericho 村附近、毗邻 Gelana 河，站址海拔约 1950–2230m，周边约 300–500 户有机小农（户均约 1 公顷）种植海拔最高可达 2300m。配备现代非洲高架床与密封厌氧发酵罐，标志批次“Masincho（马新乔）”得名于处理站正中央一棵地标大树。",
     "highlights": [
-      "高海拔 2300m",
-      "Testi 旗下微批次"
+      "2021 年新建现代处理站",
+      "海拔 1950–2300m · 300–500 户小农",
+      "标志批次 Masincho 得名于站内大树"
     ]
   },
   {
@@ -17,10 +18,11 @@
     "name_zh": "Testi 处理站体系",
     "name_en": "Testi Coffee / Trading",
     "origin_id": "et",
-    "story_notes": "埃塞俄比亚极具声誉的家族式精品生豆出口与处理站运营方，在西达玛、古吉、耶加雪菲拥有多座高海拔处理站，品控稳定，是众多国内精品烘焙商（如 BIG SUR）产地行杯测选品的重点合作方。",
+    "story_notes": "由 Faysel A. Yonis 创立的埃塞俄比亚家族式精品生豆出口与处理站体系，在西达玛、古吉、耶加雪菲运营 20 余座高海拔处理站。既擅长干净通透的经典水洗与高架床日晒，也以精确控温的聚氨酯发酵罐厌氧批次闻名；长期与生豆商（如 Cafe Imports 的 Odakko 项目）合作投入当地学校建设与社区教育，是国内精品烘焙商（如 BIG SUR）产地行杯测选品的重点合作方。",
     "highlights": [
-      "埃塞一线精品生豆体系",
-      "水洗与日晒品控极稳"
+      "运营 20+ 座埃塞高海拔处理站",
+      "经典水洗/日晒与可控厌氧兼修",
+      "长期资助产区学校与社区项目"
     ]
   },
   {
@@ -29,10 +31,11 @@
     "name_zh": "Buku Abel 处理站",
     "name_en": "Buku Abel Washing Station",
     "origin_id": "et_guji_hambela",
-    "story_notes": "位于古吉罕贝拉核心高海拔区域的明星处理站，因 2017 年在 TOH 夺冠并由国内引入命名为“花魁”而家喻户晓，日晒批次以草莓、水蜜桃、玫瑰花般的甜美果香闻名。",
+    "story_notes": "2019 年建于古吉罕贝拉（Hambela）红土高地（海拔约 2000–2350m，山风清凉、日照充沛），收购周边约 400 户半森林/庭院小农（每户 0.5–2 公顷）的完熟红果，高架床日晒干燥周期约 18–21 天。作为罕贝拉 Buku 产区核心代表与 AFCA TOH 赛事常客，承袭“花魁（Hua Kui）”经典甜美基因，以草莓、水蜜桃与玫瑰花香闻名。",
     "highlights": [
-      "经典“花魁”发源处理站",
-      "高海拔 2200–2350m"
+      "罕贝拉“花魁”核心产区处理站",
+      "海拔 2000–2350m · 约 400 户小农",
+      "18–21 天高架床慢速日晒"
     ]
   },
   {
@@ -41,9 +44,11 @@
     "name_zh": "Gelana 格拉纳庄园",
     "name_en": "Gelana Estate",
     "origin_id": "et_guji",
-    "story_notes": "位于埃塞俄比亚古吉产区的精品庄园，以高辨识度的埃塞本土瑰夏（Geisha）批次受到欢迎。",
+    "story_notes": "位于埃塞俄比亚古吉高海拔产区（Kercha / Gelana Abaya 一带，海拔约 1750–2000m），代表地块包括 Kerchanshe 旗下约 1.5 公顷采用温室控温管理与精细干燥的 Gelana Gesha 微园，以白花、伯爵茶、水蜜桃与明亮柑橘调性的埃塞本土瑰夏批次受到欢迎。",
     "highlights": [
-      "古吉瑰夏代表庄园"
+      "古吉 Kercha / Gelana 高地",
+      "埃塞本土瑰夏微园代表",
+      "白花、伯爵茶与明亮柑橘调性"
     ]
   },
   {
@@ -52,9 +57,11 @@
     "name_zh": "沃卡合作社",
     "name_en": "Worka Cooperative",
     "origin_id": "et_yirgacheffe_gedeb",
-    "story_notes": "耶加雪菲格德布（Gedeb）极负盛名的老牌咖啡农合作社，以极高海拔带来的干净白花、柑橘与优雅茶感著称。",
+    "story_notes": "成立于 2005 年，位于耶加雪菲最南端的格德布（Gedeb）高地，是耶加雪菲咖啡农合作社联盟（YCFCU）历史最悠久、规模最大的核心成员合作社之一。汇聚数百户 2 公顷以下庭院小农，主要种植 Kudhume、Welisho 等埃塞原生种，以极高海拔孕育的干净白花、柑橘与优雅茶感成为经典标杆。",
     "highlights": [
-      "埃塞老牌经典合作社"
+      "2005 年成立 · YCFCU 核心老牌合作社",
+      "格德布高地庭院小农体系",
+      "Kudhume / Welisho 经典白花茶感"
     ]
   },
   {
@@ -63,11 +70,11 @@
     "name_zh": "Lecho（荔秋）处理站",
     "name_en": "Lecho Washing Station",
     "origin_id": "et_guji_uraga",
-    "story_notes": "位于古吉乌拉嘎（Uraga）2200–2500m 超高海拔的明星处理站，曾凭水洗/日晒批次在埃塞 TOH（Taste of Harvest）收获季大赛斩获双冠军，以干净的蜜桃、莓果与花蜜调性闻名。",
+    "story_notes": "坐落于古吉乌拉嘎（Uraga）高海拔山地（常见海拔 1900–2300m+），得名于附近的 Lecho 村与 Lecho Torka 森林。向周边 1–2 公顷庭院小农收购以 JARC 74110、74112 及原生种为主的鲜果，多次在 AFCA TOH（Taste of Harvest）收获季大赛斩获冠军批次，既展现清澈利落的经典埃塞水洗风味，也出品细腻的蜜处理与厌氧微批次。",
     "highlights": [
-      "古吉乌拉嘎核心处理站",
-      "TOH 双冠军批次",
-      "超高海拔 2200–2500m"
+      "古吉乌拉嘎 · 毗邻 Lecho Torka 森林",
+      "AFCA TOH 多次冠军处理站",
+      "主产 JARC 74110/74112 与原生种"
     ]
   },
   {
