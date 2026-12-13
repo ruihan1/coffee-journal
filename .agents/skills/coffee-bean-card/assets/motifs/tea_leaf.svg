@@ -1,0 +1,24 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)">
+    <!-- Slender hand-cut tea twig -->
+    <path d="M84 224 C96 186, 114 148, 134 114" stroke="#3B2E26" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.86" />
+    <!-- Back softer leaf -->
+    <path d="M122 136 C82 128, 44 100, 38 66 C74 58, 112 80, 126 126 Z" fill="{{LEAF}}" opacity="0.88" />
+    <path d="M52 76 C76 92, 98 108, 118 128" stroke="#FAF7F0" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.45" />
+    <!-- Main hero tea leaf -->
+    <path d="M122 146 C128 88, 168 42, 214 38 C222 86, 188 142, 128 156 Z" fill="{{PRIMARY}}" />
+    <path d="M202 52 C176 82, 152 112, 130 146" stroke="#FAF7F0" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.48" />
+    <path d="M168 92 L188 86 M152 112 L176 108" stroke="#FAF7F0" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.38" />
+    <!-- Contrasting tea bud / dew drop -->
+    <path d="M114 166 C138 164, 166 176, 178 198 C154 208, 126 196, 114 166 Z" fill="{{SECONDARY}}" opacity="0.92" />
+    <circle cx="154" cy="186" r="3" fill="#FAF7F0" opacity="0.6" />
+  </g>
+</svg>

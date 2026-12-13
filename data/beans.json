@@ -40,7 +40,9 @@
     "price_per_100g": 17.0,
     "cost_per_cup_15g": 2.55,
     "price_tier": "T1",
-    "search_key": "[IRIS COFFEE] 淡雪白桃 | 埃塞俄比亚 | 水洗 | 74110"
+    "search_key": "[IRIS COFFEE] 淡雪白桃 | 埃塞俄比亚 | 水洗 | 74110",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202609-001",
@@ -88,7 +90,9 @@
     "price_per_100g": 8.7,
     "cost_per_cup_15g": 1.31,
     "price_tier": "T1",
-    "search_key": "[moorimoto] 耶加雪菲 SOE | 埃塞俄比亚·耶加雪菲 | 水洗 | Heirloom 埃塞原生种"
+    "search_key": "[moorimoto] 耶加雪菲 SOE | 埃塞俄比亚·耶加雪菲 | 水洗 | Heirloom 埃塞原生种",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202609-002",
@@ -173,7 +177,9 @@
     "price_per_100g": 10.6,
     "cost_per_cup_15g": 1.59,
     "price_tier": "T1",
-    "search_key": "[小飞机咖啡] 野地温泉 | 埃塞俄比亚+哥伦比亚+中国·云南拼配"
+    "search_key": "[小飞机咖啡] 野地温泉 | 埃塞俄比亚+哥伦比亚+中国·云南拼配",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202609-003",
@@ -216,7 +222,9 @@
     "price_per_100g": 11.2,
     "cost_per_cup_15g": 1.68,
     "price_tier": "T1",
-    "search_key": "[YE COFFEE] 花魁 SOE | 埃塞俄比亚 | 日晒"
+    "search_key": "[YE COFFEE] 花魁 SOE | 埃塞俄比亚 | 日晒",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202609-004",
@@ -266,7 +274,9 @@
     "price_per_100g": 13.9,
     "cost_per_cup_15g": 2.09,
     "price_tier": "T1",
-    "search_key": "[IRIS COFFEE] 话梅糖 | 卢旺达·北部省·吉昆比县 | 水洗 | 波旁"
+    "search_key": "[IRIS COFFEE] 话梅糖 | 卢旺达·北部省·吉昆比县 | 水洗 | 波旁",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202609-005",
@@ -314,7 +324,9 @@
     "price_per_100g": 32.0,
     "cost_per_cup_15g": 4.8,
     "price_tier": "T2",
-    "search_key": "[FLYING HIPPO] 格拉纳瑰夏 SOE | 埃塞俄比亚·古吉 | 水洗 | 瑰夏"
+    "search_key": "[FLYING HIPPO] 格拉纳瑰夏 SOE | 埃塞俄比亚·古吉 | 水洗 | 瑰夏",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202609-006",
@@ -365,7 +377,9 @@
     "price_per_100g": 58.7,
     "cost_per_cup_15g": 8.8,
     "price_tier": "T3",
-    "search_key": "[BIG SUR] 水洗希尔达 | 埃塞俄比亚 | 水洗 | Heirloom 埃塞原生种 | 25/26"
+    "search_key": "[BIG SUR] 水洗希尔达 | 埃塞俄比亚 | 水洗 | Heirloom 埃塞原生种 | 25/26",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202609-007",
@@ -411,7 +425,9 @@
     "price_per_100g": 58.7,
     "cost_per_cup_15g": 8.8,
     "price_tier": "T3",
-    "search_key": "[BIG SUR] 日晒马森秋 | 埃塞俄比亚·西达玛·阿贝格纳 | 日晒 | 74158 | 2026-01"
+    "search_key": "[BIG SUR] 日晒马森秋 | 埃塞俄比亚·西达玛·阿贝格纳 | 日晒 | 74158 | 2026-01",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202610-001",
@@ -457,7 +473,9 @@
     "price_per_100g": 95.0,
     "cost_per_cup_15g": 14.25,
     "price_tier": "T4",
-    "search_key": "[日光城] 米兰西瓜 | 哥伦比亚·里萨拉尔达·佩雷拉 | 氮气定向发酵 | 卡杜拉"
+    "search_key": "[日光城] 米兰西瓜 | 哥伦比亚·里萨拉尔达·佩雷拉 | 氮气定向发酵 | 卡杜拉",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202610-002",
@@ -502,7 +520,9 @@
     "price_per_100g": 41.2,
     "cost_per_cup_15g": 6.17,
     "price_tier": "T2",
-    "search_key": "[PINCLE] 杏桃软糖 | 埃塞俄比亚·古吉 | 日晒 | 25/26"
+    "search_key": "[PINCLE] 杏桃软糖 | 埃塞俄比亚·古吉 | 日晒 | 25/26",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202610-003",
@@ -547,7 +567,9 @@
     "price_per_100g": 29.9,
     "cost_per_cup_15g": 4.49,
     "price_tier": "T2",
-    "search_key": "[河川水流] Gedeb 74110 | 埃塞俄比亚·耶加雪菲·格德布 | 水洗 | 74110 | 2026-01"
+    "search_key": "[河川水流] Gedeb 74110 | 埃塞俄比亚·耶加雪菲·格德布 | 水洗 | 74110 | 2026-01",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202610-004",
@@ -592,7 +614,9 @@
     "price_per_100g": 26.4,
     "cost_per_cup_15g": 3.96,
     "price_tier": "T2",
-    "search_key": "[辛鹿] 辛鹿花野（极浅） | 埃塞俄比亚·古吉·乌拉嘎 | 水洗 | Heirloom 埃塞原生种"
+    "search_key": "[辛鹿] 辛鹿花野（极浅） | 埃塞俄比亚·古吉·乌拉嘎 | 水洗 | Heirloom 埃塞原生种",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202610-005",
@@ -637,7 +661,9 @@
     "price_per_100g": 26.4,
     "cost_per_cup_15g": 3.96,
     "price_tier": "T2",
-    "search_key": "[辛鹿] 辛鹿花野（浅度） | 埃塞俄比亚·古吉·乌拉嘎 | 水洗 | Heirloom 埃塞原生种"
+    "search_key": "[辛鹿] 辛鹿花野（浅度） | 埃塞俄比亚·古吉·乌拉嘎 | 水洗 | Heirloom 埃塞原生种",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202611-001",
@@ -683,7 +709,9 @@
     "price_per_100g": 18.9,
     "cost_per_cup_15g": 2.83,
     "price_tier": "T1",
-    "search_key": "[Quinn coffee] 花魁 11 定制日晒 | 埃塞俄比亚·古吉·罕贝拉 | 日晒 | Heirloom 埃塞原生种"
+    "search_key": "[Quinn coffee] 花魁 11 定制日晒 | 埃塞俄比亚·古吉·罕贝拉 | 日晒 | Heirloom 埃塞原生种",
+    "status": "finished",
+    "finished_date": null
   },
   {
     "id": "202611-002",
@@ -728,7 +756,9 @@
     "price_per_100g": 15.4,
     "cost_per_cup_15g": 2.32,
     "price_tier": "T1",
-    "search_key": "[HANGCUI COFFEE] 古吉瑰夏 | 埃塞俄比亚·古吉 | 水洗 | 瑰夏"
+    "search_key": "[HANGCUI COFFEE] 古吉瑰夏 | 埃塞俄比亚·古吉 | 水洗 | 瑰夏",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202611-003",
@@ -774,7 +804,9 @@
     "price_per_100g": 15.2,
     "cost_per_cup_15g": 2.28,
     "price_tier": "T1",
-    "search_key": "[共生咖啡] 柑橘茉莉 | 埃塞俄比亚·古吉·安娜索拉 | 水洗 | Heirloom 埃塞原生种"
+    "search_key": "[共生咖啡] 柑橘茉莉 | 埃塞俄比亚·古吉·安娜索拉 | 水洗 | Heirloom 埃塞原生种",
+    "status": "drinking",
+    "finished_date": null
   },
   {
     "id": "202612-001",
@@ -847,6 +879,8 @@
     "price_per_100g": 23.5,
     "cost_per_cup_15g": 3.53,
     "price_tier": "T2",
-    "search_key": "[PINCLE] 苹果派（手冲版） | 卢旺达 | 蜜处理 | 红波旁"
+    "search_key": "[PINCLE] 苹果派（手冲版） | 卢旺达 | 蜜处理 | 红波旁",
+    "status": "drinking",
+    "finished_date": null
   }
 ]

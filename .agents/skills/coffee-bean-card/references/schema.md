@@ -84,13 +84,18 @@ coffee-journal/data/
 
 ---
 
-## 四、5 张实体知识表规范
+## 四、5 张实体知识表 + 个人口味共识档案规范
 
 1. **`roasters.json`**：`{id, canonical_name, aliases[], city, country, typical_channels[], style_tags[], notes}`
 2. **`origins.json`**：`{id, level ("country"|"region"|"subregion"|"village"), name_zh, name_en, parent_id, altitude_range, typical_flavors[], terroir_notes}`
 3. **`producers.json`**：`{id, producer_type ("washing_station"|"estate"|"cooperative"|"exporter"), name_zh, name_en, origin_id, story_notes, highlights[]}`
 4. **`varieties.json`**：`{id, canonical_name, name_en, aliases[], lineage_notes, typical_flavors[]}`
 5. **`processes.json`**：`{id, category ("washed"|"natural"|"honey"|"experimental"), category_zh, name_zh, name_en, aliases[], method_notes, flavor_impact}`
+6. **`taste_profile.json`（活的个人口味共识）**：`{updated_at, headline, preferred_traits[], caution_traits[], chapters[{period, title, summary}]}`，由 `db_ops.py sync-md` 自动渲染至 `knowledge/taste-profile.md` 并接入前端「轨迹」页。
+
+### 单豆生命周期字段（Schema v1.2 增量）
+- **`status`**（枚举，默认 `"drinking"`）：`"resting"`（养豆中）| `"drinking"`（在喝）| `"frozen"`（冷冻分装）| `"finished"`（已空袋）。豆卡馆默认展示活跃态（`resting`/`drinking`/`frozen`），一键切换查看 `finished` 或全部。
+- **`finished_date`**（可选，`YYYY-MM-DD`）：喝完日期，无需强迫填写；与咖记咔叽增量同步时仅将 `remainingWeight <= 0` 作为晋升 `finished` 的布尔信号，不展示失真的实时剩余克重。
 
 ---
 
@@ -100,3 +105,4 @@ coffee-journal/data/
 - **过滤噪声文本**：自动剔除“本产品页面所示水果并非实物水果……”等免责声明。
 - **风味词与口感词分离**：`花香/水蜜桃/甜橙` 入 `flavor_notes`；`酸度柔和/口感干净/body 扎实` 入 `mouthfeel_notes`。
 - **品牌/品种归一化**：写入前优先匹配各词典的 `canonical_name` 和 `aliases`，避免重复建实体。
+

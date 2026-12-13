@@ -1,0 +1,31 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)" transform="rotate(-6 130 135)">
+    <!-- Hand-cut spiky pineapple crown -->
+    <path d="M130 98 C122 68, 120 40, 132 24 C144 40, 142 68, 134 98 Z" fill="{{LEAF}}" />
+    <path d="M126 100 C104 76, 86 60, 74 48 C96 50, 114 66, 130 96 Z" fill="{{LEAF}}" opacity="0.92" />
+    <path d="M134 100 C154 74, 174 58, 188 48 C166 52, 148 68, 132 96 Z" fill="{{LEAF}}" opacity="0.92" />
+    <path d="M120 104 C98 92, 78 86, 66 84 C84 78, 106 84, 124 98 Z" fill="{{LEAF}}" opacity="0.84" />
+    <path d="M140 104 C162 92, 182 86, 194 84 C176 78, 154 84, 136 98 Z" fill="{{LEAF}}" opacity="0.84" />
+    <!-- Organic paper-cut pineapple body -->
+    <path d="M130 92
+             C166 92, 194 122, 192 166
+             C190 206, 166 232, 130 232
+             C94 232, 70 206, 68 166
+             C66 122, 94 92, 130 92 Z" fill="{{PRIMARY}}" />
+    <!-- Risograph cutout diamond weave -->
+    <path d="M90 124 L172 198 M78 152 L148 218 M112 108 L184 172" stroke="#FAF7F0" stroke-width="4.5" stroke-linecap="round" opacity="0.38" />
+    <path d="M170 124 L88 198 M182 152 L112 218 M148 108 L76 172" stroke="#FAF7F0" stroke-width="4.5" stroke-linecap="round" opacity="0.38" />
+    <!-- Subtle warm highlight -->
+    <circle cx="104" cy="148" r="3.4" fill="#FAF7F0" opacity="0.58" />
+    <circle cx="130" cy="166" r="3.2" fill="#FAF7F0" opacity="0.52" />
+    <circle cx="154" cy="148" r="3.4" fill="#FAF7F0" opacity="0.58" />
+  </g>
+</svg>
