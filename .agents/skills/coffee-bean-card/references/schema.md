@@ -1,6 +1,6 @@
-# 手冲咖啡豆档案与知识库数据契约（Schema v1.0）
+# 手冲咖啡豆档案与知识库数据契约（Schema v1.2）
 
-本文档定义 `coffee-journal/data/` 下全部 6 张表的字段规范、必填底线、枚举口径与数据清洗规则。所有写入操作必须通过 `scripts/db_ops.py` 校验。
+本文档定义 `coffee-journal/data/` 下全部 6 张核心数据表及个人口味共识档案（`taste_profile.json`）的字段规范、必填底线、枚举口径与数据清洗规则。所有写入操作必须通过 `scripts/db_ops.py` 校验。
 
 ---
 
@@ -8,12 +8,13 @@
 
 ```text
 coffee-journal/data/
-├── beans.json        # 豆子主表（数组）
-├── roasters.json     # 烘焙商词典（数组）
-├── origins.json      # 产地层级树（数组，parent_id 自引用）
-├── producers.json    # 处理站 / 庄园 / 合作社词典（数组）
-├── varieties.json    # 品种词典（数组）
-└── processes.json    # 处理法词典（数组）
+├── beans.json         # 豆子主表（数组，含 status 生命周期）
+├── roasters.json      # 烘焙商词典（数组）
+├── origins.json       # 产地层级树（数组，parent_id 自引用）
+├── producers.json     # 处理站 / 庄园 / 合作社词典（数组）
+├── varieties.json     # 品种词典（数组）
+├── processes.json     # 处理法词典（数组）
+└── taste_profile.json # 活的个人口味共识与阶段演进章节（对象）
 ```
 
 ---

@@ -1,10 +1,12 @@
 # M3 & M4 交付总览：Archive 网页、全量 51 张豆卡、Skill 安装与咖记咔叽回流备份
 
+> **阶段说明**：本文档记录 M3 & M4 里程碑的首发交付基线；后续「豆卡馆（在喝豆架）/ 轨迹 / 图书馆」三栏架构、11 枚自生长图标与咖记咔叽增量同步升级详见 [06-m5-living-growth-prd.md](./06-m5-living-growth-prd.md)。
+
 ## 一、M3：单文件响应式归档页（`archive/index.html`）
 - **生成脚本**：`.agents/skills/coffee-bean-card/scripts/build_archive.py`
 - **模板源码**：`.agents/skills/coffee-bean-card/assets/templates/archive-blog.html`
 - **核心特性**：
-  - 单文件自包含（约 133 KB），零外部网络请求，手机（iOS 文件 / Safari / 微信 / Android）与电脑浏览器离线双击即可浏览；同时已通过 GitHub Pages 公开部署至 [https://ruihan1.github.io/coffee-journal/](https://ruihan1.github.io/coffee-journal/)。
+  - 单文件自包含（M3 首发版约 133 KB，M5 升级三栏后约 206 KB），零外部网络请求，手机（iOS 文件 / Safari / 微信 / Android）与电脑浏览器离线双击即可浏览；同时已通过 GitHub Pages 公开部署至 [https://ruihan1.github.io/coffee-journal/](https://ruihan1.github.io/coffee-journal/)。
   - **豆卡馆（Archive）**：按 v3.0 暖白底 + Risograph 剪纸图形 + 双色风味贴纸实时渲染全部 17 支豆卡；支持关键词检索、克价档位（T1–T4）、烘焙商、处理法、排序及“仅看会回购”筛选；点击卡片弹出双面详情抽屉（支持「正面封面 / 反面小票」切换 + 完整故事/碎碎念 + 点击知识标签直达图书馆）。
   - **图书馆（Library）**：分为「产地风土（国家→产区→次产区树状缩进）」「处理站与庄园」「咖啡品种」「处理方式」「烘焙商图鉴」5 个子视图；每条词条底部自动聚合“喝过的相关豆子”，点击豆子芯片直接跳回豆卡馆并打开对应卡片。
 - **双端验证**：已通过无头 Chrome 对 PC（`1440×900`）与手机窄屏（`390×844`）进行实机截图检查，零 JS 报错、零横向溢出。
