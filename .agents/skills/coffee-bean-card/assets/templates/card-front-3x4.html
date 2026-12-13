@@ -8,11 +8,10 @@
   :root {
     --paper: {{PAPER_BG}};
     --ink: #191613;
-    --ink-soft: rgba(25, 22, 19, 0.72);
-    --ink-muted: rgba(25, 22, 19, 0.52);
+    --ink-soft: rgba(25, 22, 19, 0.74);
+    --ink-muted: rgba(25, 22, 19, 0.54);
     --hole-color: #161514;
-    --font-display: "Noto Sans CJK SC", "Liberation Sans", sans-serif;
-    --font-serif: "Noto Serif CJK SC", "Bitstream Charter", "Liberation Serif", serif;
+    --font-serif: "Bitstream Charter", "Liberation Serif", "Noto Serif CJK SC", Georgia, serif;
     --font-mono: "Noto Sans Mono CJK SC", "Courier 10 Pitch", "DejaVu Sans Mono", monospace;
   }
 
@@ -28,7 +27,7 @@
     overflow: hidden;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--font-display);
+    font-family: var(--font-serif);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -36,12 +35,12 @@
     position: relative;
     width: 1200px;
     height: 1600px;
-    padding: 72px 86px 68px 86px;
+    padding: 70px 84px 66px 84px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     background:
-      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.24), transparent 48%),
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.25), transparent 48%),
       radial-gradient(circle at 86% 90%, rgba(25, 22, 19, 0.055), transparent 52%),
       var(--paper);
   }
@@ -54,14 +53,14 @@
     z-index: 30;
   }
 
-  /* Top breathing zone: punch hole left, quiet archive tag right */
+  /* Top breathing zone: crisp hole punch + quiet serif/mono archive tag */
   .top-bar {
     position: relative;
     z-index: 5;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    min-height: 250px;
+    min-height: 175px;
   }
 
   .punch-hole {
@@ -74,9 +73,9 @@
 
   .top-meta {
     text-align: right;
-    font-family: var(--font-mono);
-    font-size: 16px;
-    line-height: 1.55;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.5;
     letter-spacing: 0.14em;
     color: var(--ink-soft);
     text-transform: uppercase;
@@ -87,6 +86,12 @@
     color: var(--ink);
   }
 
+  .top-meta .meta-type {
+    font-style: italic;
+    letter-spacing: 0.1em;
+    font-size: 16px;
+  }
+
   .content-stack {
     position: relative;
     z-index: 5;
@@ -94,45 +99,45 @@
     flex-direction: column;
   }
 
-  /* Roaster-First Hero */
+  /* Commanding Editorial Serif Roaster-First Hero */
   .hero {
-    padding-bottom: 34px;
+    padding-bottom: 36px;
   }
 
   .roaster-name {
-    font-family: var(--font-display);
+    font-family: var(--font-serif);
     font-size: {{ROASTER_FONT_SIZE}}px;
     font-weight: 900;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    text-transform: uppercase;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
+    text-shadow: 0.8px 0 0 currentColor;
   }
 
   .bean-subtitle-row {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 14px 20px;
+    gap: 12px 22px;
   }
 
   .bean-name-zh {
     font-family: var(--font-serif);
     font-size: {{BEAN_FONT_SIZE}}px;
     font-weight: 700;
-    line-height: 1.18;
+    line-height: 1.15;
     color: var(--ink);
     letter-spacing: 0.02em;
   }
 
   .bean-name-en {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
     color: var(--ink-soft);
-    text-transform: uppercase;
   }
 
   .rule {
@@ -141,7 +146,7 @@
     background: var(--ink);
   }
 
-  /* Terroir Summary (Unboxed, Bilingual Separated) */
+  /* Terroir Summary (Unboxed, Unified Editorial Serif, Bilingual Separated) */
   .terroir-block {
     padding: 32px 0;
     display: flex;
@@ -156,17 +161,17 @@
   }
 
   .origin-en {
-    font-family: var(--font-mono);
-    font-size: 21px;
+    font-family: var(--font-serif);
+    font-size: 23px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.09em;
     color: var(--ink);
     text-transform: uppercase;
   }
 
   .origin-zh {
     font-family: var(--font-serif);
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--ink);
@@ -185,26 +190,27 @@
   }
 
   .t-label {
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-family: var(--font-serif);
+    font-size: 13.5px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     color: var(--ink-muted);
     text-transform: uppercase;
   }
 
   .t-val-zh {
     font-family: var(--font-serif);
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 700;
     line-height: 1.25;
     color: var(--ink);
   }
 
   .t-val-en {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.06em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: 0.02em;
     color: var(--ink-soft);
   }
 
@@ -230,30 +236,31 @@
   }
 
   .blend-num {
-    font-family: var(--font-mono);
-    font-size: 16px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 19px;
     font-weight: 700;
     color: var(--ink-muted);
   }
 
   .blend-name {
     font-family: var(--font-serif);
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 700;
     color: var(--ink);
   }
 
   .blend-right {
-    font-family: var(--font-mono);
-    font-size: 16px;
+    font-family: var(--font-serif);
+    font-size: 18px;
     color: var(--ink-soft);
     text-align: right;
     flex-shrink: 0;
   }
 
-  /* Taste Profile Sticker Box (RATIO inspired) */
+  /* Taste Profile Sticker Box (Elegant Editorial Serif Stickers) */
   .taste-section {
-    padding-top: 30px;
+    padding-top: 28px;
   }
 
   .taste-header {
@@ -264,17 +271,17 @@
   }
 
   .taste-title {
-    font-family: var(--font-mono);
-    font-size: 17px;
+    font-family: var(--font-serif);
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     color: var(--ink);
     text-transform: uppercase;
   }
 
   .taste-title-zh {
     font-family: var(--font-serif);
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--ink-soft);
     letter-spacing: 0.1em;
@@ -282,7 +289,7 @@
 
   .sticker-box {
     border: 2px solid var(--ink);
-    min-height: 295px;
+    min-height: 285px;
     padding: 34px 44px;
     display: flex;
     flex-wrap: wrap;
@@ -297,8 +304,8 @@
     display: inline-flex;
     align-items: center;
     padding: 14px 30px;
-    font-family: var(--font-mono);
-    font-size: 37px;
+    font-family: var(--font-serif);
+    font-size: 38px;
     font-weight: 700;
     letter-spacing: 0.03em;
     color: #191613;
@@ -310,15 +317,20 @@
   .front-footer {
     position: relative;
     z-index: 5;
-    padding-top: 28px;
+    padding-top: 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.14em;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    letter-spacing: 0.12em;
     color: var(--ink-muted);
     text-transform: uppercase;
+  }
+
+  .front-footer .footer-hint {
+    font-style: italic;
+    letter-spacing: 0.08em;
   }
 </style>
 </head>
@@ -336,7 +348,7 @@
       <div class="punch-hole"></div>
       <div class="top-meta">
         <div class="meta-id">NO. {{BEAN_ID}}</div>
-        <div>{{TYPE_EN}}</div>
+        <div class="meta-type">{{TYPE_EN}}</div>
       </div>
     </div>
 
@@ -370,7 +382,7 @@
 
     <div class="front-footer">
       <span>POUR-OVER ARCHIVE · {{ROAST_SHORT}}</span>
-      <span>RECEIPT ON BACK →</span>
+      <span class="footer-hint">Receipt Spec on Back →</span>
     </div>
   </div>
 </body>

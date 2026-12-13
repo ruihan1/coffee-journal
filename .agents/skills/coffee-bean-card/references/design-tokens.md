@@ -62,26 +62,23 @@
 
 ---
 
-## 五、字体选型与中英混排原则（Typography System）
+## 五、字体选型与中英混排原则（Typography System · v2.1 定稿）
 
-字体是“精品豆袋小票 × 独立咖啡手账”气质的核心骨架，无论 PNG 豆卡、未来实体打印版还是 Archive 网页，均须遵守以下 **三字体职责分离 + 四条混排铁律**：
+字体采用 **「正面全衬线优雅装帧 × 反面等宽小票档案」** 的双面反差体系——正面像精品豆袋与独立杂志封面，反面像咖啡馆热敏小票与图书馆藏书签：
 
-### 1. 三类字体职责分离（Role-Based Type Triplet）
+### 1. 双面字体职责分离
 
-| 角色 | 字体性格 | 负责区域 | 离线/跨端字体栈 |
+| 区域 | 字体性格 | 负责元素 | 离线/跨端字体栈 |
 | :--- | :--- | :--- | :--- |
-| **Display Sans（粗黑无衬线）** | 现代、几何、高辨识度（`800–900` 字重、偏紧字距 `-0.02em`） | 正面超大**烘焙商名**（如 `BIG SUR`、`PINCLE`） | `"Noto Sans CJK SC", "PingFang SC", "Helvetica Neue", "Liberation Sans", sans-serif` |
-| **Editorial Serif（人文衬线体）** | 温润、手账感、有风土故事温度（标题 `700`、正文 `400`、宽行高 `1.65`） | 豆名中文副标题、中文产地路径、风土中文主值、反面**豆子故事与碎碎念**、英文斜体轻分组标 `(Origin Story)` | `"Noto Serif CJK SC", "Songti SC", "Bitstream Charter", "Liberation Serif", serif` |
-| **Receipt Mono（小票等宽体）** | 工业档案、标签机质感、数字纵向齐整（`tabular-nums`） | 档案编号、风味贴纸 `#杏桃`、反面 **Dot Leader 英文主键**、海拔/日期/克价数字、条码编号、英文微标 | `"Noto Sans Mono CJK SC", "IBM Plex Mono", "Courier 10 Pitch", "Menlo", "DejaVu Sans Mono", monospace` |
-
-> **为什么这么配？**
-> 用 **粗黑无衬线** 撑住烘焙商品牌的现代门面，用 **小票等宽体** 制造参数与价格的理性档案感，再用 **人文衬线体** 柔和中文豆名与故事——三者形成“现代包装 × 工业小票 × 手账温度”的克制张力。
+| **正面 · 优雅中英衬线体（Editorial Serif）** | 雕塑感衬线、克制优雅、强视觉层次（主标 `92–132px` 醒目大字、豆名 `50–58px`） | 正面**烘焙商超大主标**、**豆名副标题**、中英文产地与风土信息、风味贴纸 `#杏桃` | `"Bitstream Charter", "Liberation Serif", "Noto Serif CJK SC", "Songti SC", Georgia, serif` |
+| **反面 · 小票等宽体（Receipt Mono）** | 工业票据、标签机质感、数字纵向齐整（`tabular-nums`） | 反面 **Dot Leader 英文主键**、海拔/日期/克价数字、条码编号、档案号微标 | `"Noto Sans Mono CJK SC", "IBM Plex Mono", "Courier 10 Pitch", "Menlo", "DejaVu Sans Mono", monospace` |
+| **反面 · 叙事衬线体（Story Serif）** | 温润手账感（正文 `21px`、宽行高 `1.65`） | 反面顶部 `(Origin Story)` / `(Tasting Memo)` 精简故事与碎碎念 | `"Bitstream Charter", "Noto Serif CJK SC", "Songti SC", serif` |
 
 ### 2. 中英混排与排版四条铁律
-1. **结构归英文，语义归中文，分层不混挤**：英文等宽负责建立视觉节律与对齐基准（如反面 `origin` `20px` Bold），中文小号（`12.5px` Muted）紧贴其正下方作语义注脚；正面产地亦采取英文大写在上、中文衬线在下的独立分行。
-2. **拉开字号梯度（≥ 1.5× 阶差）**：超大主标（`66–96px`）→ 风味贴纸与豆名（`36–42px`）→ 正文与小票键值（`20–24px`）→ 微标与中文注脚（`12–15px`），严禁所有字号集中在同一区间导致画面发闷。
-3. **斜体克制原则**：轻盈斜体仅用于英文分组标签（如 `(Origin Story)`、`(Tasting Memo)`，致敬独立咖啡馆菜单印物气质）；**中文一律保持端正字形**，避免系统伪斜体发糊。
+1. **正面标题强对比（醒目第一眼）**：正面烘焙商超大衬线主标（`92–132px`）+ 紧随其下的中文豆名大副标（`50–58px`），确保在小红书信息流缩略图与手机相册里 0.5 秒锁住视线。
+2. **结构归英文，语义归中文，分层不混挤**：反面小票保留英文等宽主键在上（`20px` Bold）、中文小号注脚紧贴正下方（`12.5px` Muted）的经典点阵排版；正面产地采取优雅衬线英文大写在上、中文衬线在下的独立分行。
+3. **斜体克制原则**：轻盈斜体仅用于英文分组标签与批次副标（如 `(Origin Story)`、英文 Lot 名），**中文一律保持端正衬线**避免机器伪斜体发糊。
 4. **离线确定性与跨端优雅降级**：
-   - PNG 豆卡渲染仅调用本地已安装的开源思源全套（`Noto Sans/Serif/Mono CJK SC`），零网络依赖、零缺字；
-   - M3 单文件 Archive HTML 在手机/PC 上自动回落至各系统原生优雅栈（iOS 苹方/宋体/Menlo、Android 思源/Roboto Mono、PC 思源/Consolas），打开即刻保持一致气质。
+   - PNG 渲染锁死本机开源衬线 + 等宽全套（`Bitstream Charter` / `Noto Serif CJK SC` / `Noto Sans Mono CJK SC`），零网络依赖、零缺字；
+   - M3 单文件 Archive HTML 在手机/PC 上自动回落至各系统优雅衬线与等宽栈（iOS 宋体/Georgia/Menlo、Android 思源宋体/Roboto Mono）。
 

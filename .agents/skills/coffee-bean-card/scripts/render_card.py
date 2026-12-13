@@ -137,17 +137,16 @@ def build_front_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
     roaster = roasters.get(bean["roaster_id"], {})
     roaster_name = roaster.get("canonical_name", "UNKNOWN")
 
-    # Roaster is the BIG hero headline
+    # Roaster is the BIG commanding editorial serif headline
     rlen = len(roaster_name)
-    if rlen <= 7:
-        roaster_font = 96
-    elif rlen <= 11:
-        roaster_font = 80
+    is_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in roaster_name)
+    if is_cjk:
+        roaster_font = 122 if rlen <= 4 else (106 if rlen <= 6 else 88)
     else:
-        roaster_font = 66
+        roaster_font = 134 if rlen <= 7 else (112 if rlen <= 11 else 92)
 
     bean_name = bean.get("display_title") or bean["product_name"]
-    bean_font = 42 if len(bean_name) <= 9 else 36
+    bean_font = 56 if len(bean_name) <= 8 else (48 if len(bean_name) <= 12 else 42)
 
     # Optional English subtitle for bean name (lot_name if Latin/concise)
     lot = bean.get("lot_name")
