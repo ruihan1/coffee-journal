@@ -4,13 +4,15 @@
 
 **个人手冲咖啡豆卡档案馆 · 3:4 Risograph 剪纸双面小票 · 风土知识 Obsidian Vault**
 
-[![Beans](https://img.shields.io/badge/Beans-17%20支-191613?style=flat-square)](./data/beans.json)
+[![Live Site](https://img.shields.io/badge/Live%20Archive-豆卡馆%20%26%20图书馆-191613?style=flat-square)](https://ruihan1.github.io/coffee-journal/)
+[![Beans](https://img.shields.io/badge/Beans-17%20支-E59C38?style=flat-square)](./data/beans.json)
 [![Knowledge](https://img.shields.io/badge/Knowledge-58%20条风土笔记-558E74?style=flat-square)](./knowledge)
-[![Cards](https://img.shields.io/badge/Cards-51%20张%203:4%20豆卡-E59C38?style=flat-square)](./cards)
-[![Archive](https://img.shields.io/badge/Web%20Archive-PC%20%26%20Mobile-DC4C35?style=flat-square)](./archive/index.html)
+[![Cards](https://img.shields.io/badge/Cards-51%20张%203:4%20豆卡-DC4C35?style=flat-square)](./cards)
 [![Skill](https://img.shields.io/badge/Agent%20Skill-coffee--bean--card-547F9F?style=flat-square)](./.agents/skills/coffee-bean-card/SKILL.md)
 
 *把每一袋喝过的手冲咖啡，沉淀成一张有呼吸感的双面小票豆卡、一份可跨豆串联的风土图书馆，和一个手机随时翻阅的极简归档博客。*
+
+👉 **在线浏览（PC & 手机自适应）**：[**https://ruihan1.github.io/coffee-journal/**](https://ruihan1.github.io/coffee-journal/)
 
 </div>
 
@@ -45,13 +47,35 @@
 
 ---
 
-## 🧩 核心特性
+## 💡 为什么做它？
 
-- **双面低密度小票美学**：正面暖白棉纸 + 醒目衬线烘焙商大主标 + 可扩展 Risograph 剪纸 SVG 图形库 + 14 芒星烘焙/档位小章 + 双色倾斜风味贴纸；反面等宽字体中英分行 Dot Leader 点阵参数清单 + 居中条形码，实体打印省墨、小红书左滑惊艳。
-- **信息详略弹性兼容**：4 个核心字段即可建档出卡，缺省项自动优雅跳过绝不留白行；同时原生支持**单品**与**单国/多产国手冲拼配**。
-- **可生长的风土知识图谱**：按 **产地树（国家→产区→次产区→村）/ 处理站与庄园 / 咖啡品种 / 处理方式 / 烘焙商** 5 大实体解耦沉淀，自动双向反链你喝过的每一支豆子。
-- **单文件响应式网页（豆卡馆 + 图书馆）**：[`archive/index.html`](./archive/index.html) 零依赖离线自包含（约 133 KB），手机与电脑直接打开，支持克价分档（T1–T4）筛选、正反翻卡与豆卡↔图书馆双向跳转。
-- **克价档位复盘 & 咖记咔叽回流**：自动派生克价（`¥/g`）、百克价与 `15g` 单杯豆本钱；支持无损回流导出至「咖记咔叽」小程序。
+传统记豆小程序像“流水账本”：字段死板、各家烘焙商信息详略差异极大、喝完一袋就沉底，既不好晒图，也学不到产地与处理站知识。**Coffee Journal** 是一个 **「AI 助理 + 个人手冲咖啡博物馆」**：
+
+```text
+丢一段商详 / 豆袋照 / 几句碎碎念给 AI
+      │
+      ▼
+[ data/ 豆子与知识库 ]  ←── 唯一事实源（Schema 严格校验）
+      │
+      ├──► cards/        （小红书左滑 / 相册收藏 / 未来双面打印的 3 图一组豆卡）
+      ├──► archive/      （PC & 手机随时逛的「豆卡馆 + 图书馆」单文件网页）
+      ├──► knowledge/    （直接用 Obsidian 打开慢慢复习的 58 份风土手账）
+      └──► exports/      （无损回流导回「咖记咔叽」小程序的修正备份）
+```
+
+---
+
+## 💬 日常怎么用？（5 个真实对话场景）
+
+配合已安装的 `coffee-bean-card` Skill，日常完全不需要手改 JSON 或敲命令，直接用大白话跟 AI 对话即可：
+
+| 场景 | 直接这样说 | 系统自动帮你完成 |
+| :--- | :--- | :--- |
+| **1. 录一支新豆** | *“帮我记一支新豆，淘宝 38 块买了 100g，商详文案是：……”* | 清洗去噪 → 入库算克价与 T1–T4 档位 → 补新产区/处理站知识卡 → 出 3 张豆卡 → 刷新网页并推送 |
+| **2. 补碎碎念/回购** | *“给《苹果派》补一句碎碎念：凉了红糖栗子香很足，标成会回购”* | 更新短评与复购标签 → 重绘反面小票 → 同步刷新线上网页 |
+| **3. 克价与烘焙商复盘** | *“盘点下 T1 和 T2 档位里我最推荐回购的豆子与烘焙商”* | 运行确定性统计，输出各克价档位清单与烘焙商画像 |
+| **4. 喝豆顺便学风土** | *“我喝过哪些埃塞古吉的豆子？乌拉嘎、罕贝拉和安娜索拉有啥区别？”* | 调取图书馆风土笔记 + 串联你亲口喝过的豆子横向对比 |
+| **5. 晒图与回流小程序** | *“导出一版最新的咖记咔叽备份”* | 从 `cards/` 取图发小红书，从 `exports/` 取无损修正备份导回小程序 |
 
 ---
 
@@ -59,35 +83,33 @@
 
 ```text
 coffee-journal/
-├── data/                              # 【① 单一事实源】6 张结构化 JSON 表（所有脚本与网页的唯一真源）
+├── data/                              # 【① 单一事实源】6 张结构化 JSON 表（唯一真源）
 │   ├── beans.json                     #   豆子主库（支持单品 & blend_components 拼配）
-│   ├── origins.json                   #   4 级产地知识树（parent_id 自引用）
+│   ├── origins.json                   #   4 级产地知识树（国家 → 产区 → 次产区 → 村）
 │   ├── producers.json                 #   处理站 / 庄园 / 合作社词典
 │   ├── varieties.json                 #   豆种词典（别名归并 + 血统风味）
 │   ├── processes.json                 #   处理与发酵工艺词典
 │   └── roasters.json                  #   烘焙商词典（别名归并 + 风格印象）
 │
-├── knowledge/                         # 【① 人类阅读层 / Obsidian Vault】由脚本自动同步的 58 份 Markdown 笔记
-│   ├── origins/  producers/  varieties/  processes/  roasters/
+├── knowledge/                         # 【② 自动派生层】58 份双向反链 Obsidian Markdown 手账
+├── cards/                             # 【② 自动派生层】全部 17 支豆子的 51 张高清 PNG（front/back/spread）
+├── archive/index.html                 # 【② 自动派生层】单文件响应式网页（豆卡馆 + 图书馆，约 133 KB）
+├── exports/                           # 【② 自动派生层】无损清洗后的「咖记咔叽」回流导入 JSON
+├── index.html & .nojekyll             #   GitHub Pages 根入口与静态直出声明
 │
-├── cards/                             # 【② 成品输出层】全部豆子的 3 图一组高清 PNG（front / back / spread）
-├── archive/                           # 【② 网页展示层】单文件响应式极简博客（index.html：豆卡馆 + 图书馆）
-├── exports/                           # 【② 外部回流层】无损清洗后的「咖记咔叽」可导入备份 JSON
-├── index.html                         #   GitHub Pages 根入口（自动跳转至 ./archive/）
-│
-├── docs/                              # 【③ 工程决策档案】Schema 蓝图、PRD、迁移审计、风格调研与参考图
+├── docs/                              # 【③ 工程决策档案】设计蓝图、PRD、迁移记录、视觉调研与参考图
 │   ├── 01-schema-blueprint.md
 │   ├── 02-prd-and-spec.md
 │   ├── 03-m1-migration-audit.md
 │   ├── 04-card-style-research-and-spec.md
 │   ├── 05-m3-m4-delivery-summary.md
-│   └── assets/                        #   5 张原始风格参考图
+│   └── assets/
 │
 └── .agents/skills/coffee-bean-card/   # 【④ 自动化引擎层】完整 Agent Skill（Obsidian 默认隐藏）
-    ├── SKILL.md                       #   LLM 端到端工作流指令
+    ├── SKILL.md                       #   端到端工作流指令
     ├── references/                    #   运行时精简规范（schema / design-tokens / knowledge-guide）
-    ├── assets/                        #   HTML 渲染模板 + 7 枚 Risograph 剪纸 SVG 图形库
-    └── scripts/                       #   5 个确定性 Python CLI（建库校验 / 出图 / 编网页 / 迁移 / 回流）
+    ├── assets/                        #   双面/双联/网页模板 + 7 枚 Risograph 剪纸 SVG 图形库
+    └── scripts/                       #   5 个确定性 Python CLI（建库校验 / 出图 / 编网页 / 回流导出）
 ```
 
 > **维护铁律**：`data/*.json` 是唯一事实源；`knowledge/`、`cards/`、`archive/index.html` 全部由脚本确定性自动生成，**永不手工改渲染产物**。
@@ -105,45 +127,29 @@ coffee-journal/
 
 ---
 
-## 🛠️ 本地使用与常用命令
+## 🛠️ 本地 Vault 与脚本速查
 
-### 1. 作为 Obsidian Vault 本地管理
 ```bash
+# 拉取到本地直接用 Obsidian 打开作为咖啡风土 Vault
 git clone https://github.com/ruihan1/coffee-journal.git
-```
-直接用 Obsidian 打开克隆下来的 `coffee-journal` 文件夹，即可浏览 `knowledge/` 下的 58 份风土笔记（`.agents/` 隐藏目录不会被 Obsidian 显示；如也不想看到 `docs/`，可在 Obsidian 设置中将其加入“排除文件”）。
 
-### 2. 确定性脚本速查
-```bash
-# 校验全部 JSON 数据契约 & 同步更新 Markdown 知识手账
+# 校验数据契约 & 同步 Markdown 知识手账
 python3 .agents/skills/coffee-bean-card/scripts/db_ops.py validate
 python3 .agents/skills/coffee-bean-card/scripts/db_ops.py sync-md
 
-# 查看按 T1–T4 克价档位与烘焙商聚合的统计数据
+# 查看 T1–T4 克价与烘焙商统计
 python3 .agents/skills/coffee-bean-card/scripts/db_ops.py stats
 
 # 渲染单支或全部豆子的三图一组（front / back / spread）
 python3 .agents/skills/coffee-bean-card/scripts/render_card.py 202609-007
 python3 .agents/skills/coffee-bean-card/scripts/render_card.py --all
 
-# 重新编译单文件响应式归档网页 archive/index.html
+# 重新编译单文件响应式网页 archive/index.html（推送后自动同步至 GitHub Pages）
 python3 .agents/skills/coffee-bean-card/scripts/build_archive.py
 
 # 导出无损清洗后的「咖记咔叽」回流导入 JSON
 python3 .agents/skills/coffee-bean-card/scripts/export_cajicaji.py
 ```
-
----
-
-## 🌐 发布至 GitHub Pages（手机随时访问）
-
-本仓库已内置根目录跳转页 [`index.html`](./index.html)，开启 GitHub Pages 后即可通过 `https://ruihan1.github.io/coffee-journal/` 直接访问「豆卡馆 + 图书馆」：
-
-1. 若为 GitHub 免费账号，先在仓库 `Settings → General → Danger Zone → Change visibility` 切换为 **Public**（GitHub Pro 账号私有库也可直接开启）；
-2. 前往 `Settings → Pages → Build and deployment`：
-   - **Source** 选择 `Deploy from a branch`
-   - **Branch** 选择 `main`，目录选择 `/ (root)`，点击 **Save**；
-3. 等待约 30–60 秒，即可在手机或电脑浏览器直接打开你的个人咖啡档案馆。
 
 ---
 
