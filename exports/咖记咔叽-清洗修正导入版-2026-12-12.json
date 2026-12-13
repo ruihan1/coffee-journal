@@ -1,0 +1,5080 @@
+{
+  "version": 1,
+  "exportDate": "2026-12-13T02:19:11.000Z",
+  "appName": "咖记咔叽 Cajicaji",
+  "userMethods": [
+    {
+      "id": "user_1793747037090_721",
+      "ratio": "1:16",
+      "method": "辛鹿花野杯测",
+      "grounds": "15",
+      "brewTemp": 93,
+      "brewTime": 45,
+      "brewRatio": "1:16",
+      "createdAt": "2026-11-03T23:03:57.090Z",
+      "grindSize": "中等",
+      "updatedAt": "2026-11-03T23:03:57.090Z",
+      "complexity": 2,
+      "methodName": "辛鹿花野杯测",
+      "description": "粉水比1:16\n注水时长1’20\n总时长1’58\n53-188-240\n0/10/35-35/105-120",
+      "finalVolume": "240",
+      "temperature": 93,
+      "brewingSteps": [
+        {
+          "type": "bloom",
+          "title": "Bloom",
+          "stepNumber": 1,
+          "description": "加入少量热水让咖啡粉闷蒸。",
+          "targetWater": "53",
+          "pourDuration": "10",
+          "waterTemperature": 93
+        },
+        {
+          "type": "pour",
+          "title": "Pour",
+          "stepNumber": 2,
+          "description": "",
+          "targetWater": "188",
+          "pourDuration": "20",
+          "waterTemperature": "92"
+        },
+        {
+          "type": "wait",
+          "stepNumber": 3,
+          "description": "",
+          "waitDuration": 0
+        },
+        {
+          "type": "pour",
+          "title": "Pour",
+          "stepNumber": 4,
+          "description": "",
+          "targetWater": "240",
+          "pourDuration": "15",
+          "waterTemperature": "92"
+        }
+      ],
+      "brewDescription": "粉水比1:16\n注水时长1’20\n总时长1’58\n53-188-240\n0/10/35-35/105-120",
+      "selectedCategoryId": "handpour"
+    },
+    {
+      "id": "user_1791500606103_690",
+      "ratio": "1:17.8",
+      "method": "Cajicaji 方案",
+      "grounds": "15",
+      "brewTime": "127",
+      "brewRatio": "1:17.8",
+      "createdAt": "2026-10-08T23:03:26.103Z",
+      "grindSize": "Medium-Fine",
+      "updatedAt": "2026-10-08T23:03:26.103Z",
+      "methodName": "Cajicaji 方案",
+      "roastLevel": "",
+      "totalWater": "267",
+      "finalVolume": "267",
+      "temperature": "92℃",
+      "brewingSteps": [
+        {
+          "type": "bloom",
+          "stepNumber": 1,
+          "description": "闷蒸注水",
+          "pourDuration": 10,
+          "waitDuration": 0
+        },
+        {
+          "type": "wait",
+          "stepNumber": 2,
+          "description": "闷蒸静置",
+          "waitDuration": 25
+        },
+        {
+          "type": "pour",
+          "stepNumber": 3,
+          "description": "第二段香气与甜感注水",
+          "pourDuration": 27,
+          "waitDuration": 0
+        },
+        {
+          "type": "wait",
+          "stepNumber": 4,
+          "description": "第二段香气与甜感滴滤",
+          "waitDuration": 12
+        },
+        {
+          "type": "pour",
+          "stepNumber": 5,
+          "description": "第三段尾段收束注水",
+          "pourDuration": 29,
+          "waitDuration": 0
+        },
+        {
+          "type": "wait",
+          "stepNumber": 6,
+          "description": "第三段尾段收束滴滤",
+          "waitDuration": 24
+        }
+      ],
+      "recipeParams": [],
+      "selectedCategoryId": "handpour"
+    },
+    {
+      "id": "user_1789788018493_418",
+      "ratio": "1:12",
+      "method": "羊先森",
+      "grounds": "20",
+      "brewTemp": "",
+      "brewTime": 14400,
+      "brewRatio": "1:12",
+      "createdAt": "2026-09-19T03:20:18.493Z",
+      "grindSize": "Medium-Coarse",
+      "updatedAt": "2026-09-19T03:20:18.493Z",
+      "complexity": 2,
+      "methodName": "羊先森",
+      "description": "粉水冰的比例是：1-2-10。本次使用20克粉40克常温水润湿+200克冰滴滤",
+      "finalVolume": "240",
+      "temperature": "",
+      "brewingSteps": [
+        {
+          "note": "",
+          "type": "prepare",
+          "stepNumber": 1,
+          "description": "准备好器具与原料，预热器具并置入滤纸。"
+        },
+        {
+          "type": "wait",
+          "stepNumber": 2,
+          "description": "静置等待，让萃取或浸滤充分进行。",
+          "waitDuration": 14400
+        }
+      ],
+      "brewDescription": "粉水冰的比例是：1-2-10。本次使用20克粉40克常温水润湿+200克冰滴滤",
+      "selectedCategoryId": "cold-drip"
+    },
+    {
+      "id": "user_1789260272986_705",
+      "hidden": true,
+      "method": "Cajicaji 方案",
+      "grounds": "15",
+      "brewTemp": "93",
+      "brewTime": "112",
+      "brewRatio": "1:15.6",
+      "createdAt": "2026-09-13T00:44:32.986Z",
+      "grindSize": "Medium",
+      "updatedAt": "2026-09-13T00:44:32.986Z",
+      "methodName": "Cajicaji 方案",
+      "totalWater": "234",
+      "finalVolume": "234",
+      "brewingSteps": [
+        {
+          "end": 10,
+          "flow": 4.1,
+          "name": "闷蒸注水",
+          "note": "首段表面快速溶解窗口，优先处理前段酸与排气负担",
+          "pour": 41,
+          "temp": 93,
+          "point": "中心稳流",
+          "start": 0,
+          "method": "4.1g/s 快速润湿全部粉床，液位不要过高",
+          "cumulative": 41,
+          "endDisplay": "10s",
+          "startDisplay": "0s",
+          "compoundPhase": "有机酸+高挥发芳香物主导，CO₂逸出期",
+          "compoundShort": "有机酸·芳香"
+        },
+        {
+          "end": 30,
+          "flow": 0,
+          "name": "闷蒸静置",
+          "note": "不注水，让 CO₂ 充分逸出",
+          "pour": 0,
+          "temp": 93,
+          "point": "—",
+          "start": 10,
+          "method": "静置 20s 释放 CO₂，保持粉床温度",
+          "cumulative": 41,
+          "endDisplay": "30s",
+          "startDisplay": "10s"
+        },
+        {
+          "end": 51,
+          "flow": 4.8,
+          "name": "第二段香气与甜感注水",
+          "note": "注水阶段，关注水流稳定性和粉床扰流",
+          "pour": 98,
+          "temp": 92,
+          "point": "中心到中圈",
+          "start": 30,
+          "method": "4.8g/s 注水 98g，盯累计注水量",
+          "cumulative": 139,
+          "endDisplay": "51s",
+          "startDisplay": "30s",
+          "compoundPhase": "有机酸+高挥发芳香物",
+          "compoundShort": "有机酸·花果香"
+        },
+        {
+          "end": 63,
+          "flow": 0,
+          "name": "第二段香气与甜感滴滤",
+          "note": "不注水，让滤杯中液体滴完以保持萃取率稳定",
+          "pour": 0,
+          "temp": 92,
+          "point": "—",
+          "start": 51,
+          "method": "等待 12s，滤杯中余水滴滤完毕",
+          "cumulative": 139,
+          "endDisplay": "1m3s",
+          "startDisplay": "51s"
+        },
+        {
+          "end": 88,
+          "flow": 3.7,
+          "name": "第三段尾段收束注水",
+          "note": "注水阶段，关注水流稳定性和粉床扰流",
+          "pour": 95,
+          "temp": 90,
+          "point": "中心小圈",
+          "start": 63,
+          "method": "3.7g/s 注水 95g，盯累计注水量",
+          "cumulative": 234,
+          "endDisplay": "1m28s",
+          "startDisplay": "1m3s",
+          "compoundPhase": "类黑精+油脂+残留多糖",
+          "compoundShort": "醇厚·类黑精"
+        },
+        {
+          "end": 112,
+          "flow": 0,
+          "name": "第三段尾段收束滴滤",
+          "note": "不注水，让滤杯中液体滴完以保持萃取率稳定",
+          "pour": 0,
+          "temp": 90,
+          "point": "—",
+          "start": 88,
+          "method": "等待 24s，滤杯中余水滴滤完毕",
+          "cumulative": 234,
+          "endDisplay": "1m52s",
+          "startDisplay": "1m28s"
+        }
+      ],
+      "autoGenerated": true,
+      "selectedCategoryId": "handpour"
+    },
+    {
+      "id": "user_1789081255508_209",
+      "hidden": true,
+      "method": "Cajicaji 方案",
+      "grounds": "15",
+      "brewTemp": "93",
+      "brewTime": "112",
+      "brewRatio": "1:15.6",
+      "createdAt": "2026-09-10T23:00:55.508Z",
+      "grindSize": "Medium",
+      "updatedAt": "2026-09-10T23:00:55.508Z",
+      "methodName": "Cajicaji 方案",
+      "totalWater": "234",
+      "finalVolume": "234",
+      "brewingSteps": [
+        {
+          "end": 10,
+          "flow": 4.1,
+          "name": "闷蒸注水",
+          "note": "首段表面快速溶解窗口，优先处理前段酸与排气负担",
+          "pour": 41,
+          "temp": 93,
+          "point": "中心稳流",
+          "start": 0,
+          "method": "4.1g/s 快速润湿全部粉床，液位不要过高",
+          "cumulative": 41,
+          "endDisplay": "10s",
+          "startDisplay": "0s",
+          "compoundPhase": "有机酸+高挥发芳香物主导，CO₂逸出期",
+          "compoundShort": "有机酸·芳香"
+        },
+        {
+          "end": 30,
+          "flow": 0,
+          "name": "闷蒸静置",
+          "note": "不注水，让 CO₂ 充分逸出",
+          "pour": 0,
+          "temp": 93,
+          "point": "—",
+          "start": 10,
+          "method": "静置 20s 释放 CO₂，保持粉床温度",
+          "cumulative": 41,
+          "endDisplay": "30s",
+          "startDisplay": "10s"
+        },
+        {
+          "end": 51,
+          "flow": 4.8,
+          "name": "第二段香气与甜感注水",
+          "note": "注水阶段，关注水流稳定性和粉床扰流",
+          "pour": 98,
+          "temp": 92,
+          "point": "中心到中圈",
+          "start": 30,
+          "method": "4.8g/s 注水 98g，盯累计注水量",
+          "cumulative": 139,
+          "endDisplay": "51s",
+          "startDisplay": "30s",
+          "compoundPhase": "有机酸+高挥发芳香物",
+          "compoundShort": "有机酸·花果香"
+        },
+        {
+          "end": 63,
+          "flow": 0,
+          "name": "第二段香气与甜感滴滤",
+          "note": "不注水，让滤杯中液体滴完以保持萃取率稳定",
+          "pour": 0,
+          "temp": 92,
+          "point": "—",
+          "start": 51,
+          "method": "等待 12s，滤杯中余水滴滤完毕",
+          "cumulative": 139,
+          "endDisplay": "1m3s",
+          "startDisplay": "51s"
+        },
+        {
+          "end": 88,
+          "flow": 3.7,
+          "name": "第三段尾段收束注水",
+          "note": "注水阶段，关注水流稳定性和粉床扰流",
+          "pour": 95,
+          "temp": 90,
+          "point": "中心小圈",
+          "start": 63,
+          "method": "3.7g/s 注水 95g，盯累计注水量",
+          "cumulative": 234,
+          "endDisplay": "1m28s",
+          "startDisplay": "1m3s",
+          "compoundPhase": "类黑精+油脂+残留多糖",
+          "compoundShort": "醇厚·类黑精"
+        },
+        {
+          "end": 112,
+          "flow": 0,
+          "name": "第三段尾段收束滴滤",
+          "note": "不注水，让滤杯中液体滴完以保持萃取率稳定",
+          "pour": 0,
+          "temp": 90,
+          "point": "—",
+          "start": 88,
+          "method": "等待 24s，滤杯中余水滴滤完毕",
+          "cumulative": 234,
+          "endDisplay": "1m52s",
+          "startDisplay": "1m28s"
+        }
+      ],
+      "autoGenerated": true,
+      "selectedCategoryId": "handpour"
+    },
+    {
+      "id": "user_1788821891298_251",
+      "ratio": "1:15.6",
+      "method": "Cajicaji 方案",
+      "grounds": "15",
+      "brewTime": "150",
+      "brewRatio": "1:15.6",
+      "createdAt": "2026-09-07T22:58:11.298Z",
+      "grindSize": "Medium-Fine",
+      "updatedAt": "2026-09-07T22:58:11.298Z",
+      "methodName": "Cajicaji 方案",
+      "roastLevel": "",
+      "totalWater": "234",
+      "finalVolume": "234",
+      "temperature": "93℃",
+      "brewingSteps": [
+        {
+          "type": "bloom",
+          "stepNumber": 1,
+          "description": "闷蒸注水",
+          "pourDuration": 10,
+          "waitDuration": 0
+        },
+        {
+          "type": "wait",
+          "stepNumber": 2,
+          "description": "闷蒸静置",
+          "waitDuration": 19
+        },
+        {
+          "type": "pour",
+          "stepNumber": 3,
+          "description": "第二段香气与甜感注水",
+          "pourDuration": 21,
+          "waitDuration": 0
+        },
+        {
+          "type": "wait",
+          "stepNumber": 4,
+          "description": "第二段香气与甜感滴滤",
+          "waitDuration": 12
+        },
+        {
+          "type": "pour",
+          "stepNumber": 5,
+          "description": "第三段尾段收束注水",
+          "pourDuration": 26,
+          "waitDuration": 0
+        },
+        {
+          "type": "wait",
+          "stepNumber": 6,
+          "description": "第三段尾段收束滴滤",
+          "waitDuration": 62
+        }
+      ],
+      "recipeParams": [],
+      "selectedCategoryId": "handpour"
+    },
+    {
+      "id": "user_1788664625177_152",
+      "ratio": "1:16",
+      "method": "三段codex方法一",
+      "grounds": "15",
+      "brewTemp": 93,
+      "brewTime": 45,
+      "brewRatio": "1:16",
+      "createdAt": "2026-09-06T03:17:05.177Z",
+      "grindSize": "中等",
+      "updatedAt": "2026-09-06T03:21:12.239Z",
+      "complexity": 2,
+      "methodName": "三段codex方法一",
+      "description": "",
+      "finalVolume": "240",
+      "temperature": 93,
+      "brewingSteps": [
+        {
+          "note": "",
+          "type": "prepare",
+          "title": "Step 1",
+          "stepNumber": 1,
+          "description": "准备好器具与原料，预热器具并置入滤纸。"
+        },
+        {
+          "type": "bloom",
+          "title": "Bloom",
+          "stepNumber": 2,
+          "description": "加入少量热水让咖啡粉闷蒸。",
+          "targetWater": 30,
+          "pourDuration": "45",
+          "waterTemperature": 93
+        },
+        {
+          "type": "pour",
+          "title": "Pour",
+          "stepNumber": 3,
+          "description": "水流不要冲击滤纸边缘\n尽量在粉层范围内画圈",
+          "targetWater": "180",
+          "pourDuration": "",
+          "waterTemperature": "93"
+        },
+        {
+          "type": "stirring",
+          "stepNumber": 4,
+          "description": "",
+          "stirringDuration": 0
+        },
+        {
+          "type": "pour",
+          "title": "Pour",
+          "stepNumber": 5,
+          "description": "粉床未全暴露前开始第三段",
+          "targetWater": "240",
+          "pourDuration": "",
+          "waterTemperature": "93"
+        }
+      ],
+      "brewDescription": "",
+      "selectedCategoryId": "handpour"
+    }
+  ],
+  "userPreferences": {
+    "defaultTemperature": 90,
+    "defaultGrindSize": "medium",
+    "defaultRatio": "1:15",
+    "temperatureUnit": "celsius",
+    "weightUnit": "grams",
+    "timeFormat": "24h"
+  },
+  "lastSelectedCategory": "all",
+  "favorites": {
+    "methods": [],
+    "gears": [],
+    "supplies": []
+  },
+  "globalLowStockThreshold": 60,
+  "supplies": [
+    {
+      "id": "1797067258008_ab0inpk",
+      "soe": false,
+      "farm": "Mutovu 处理站 × Kanzu 坎祖处理厂",
+      "name": "PINCLE · 苹果派（手冲版）",
+      "note": "批次：Mutovu × Kanzu 单国拼配 | 质感：香甜且温暖\n卢旺达单一产国双处理站红波旁蜜处理拼配：融合了 2012 年由 10 位小农联合创立、后获卢旺达贸易公司持续发放 10 万颗新种更新老树的 Mutovu 处理站（1800m+），以及坐落于基伍湖畔 Nyamasheke、背靠纽恩威国家森林多雾火山小气候的 Kanzu 处理厂（2000–2200m+），呈现香甜温暖的苹果、栗子、红糖与红豆沙调性。",
+      "brand": "PINCLE",
+      "grind": "",
+      "price": 28.26,
+      "origin": "卢旺达",
+      "weight": 120,
+      "altitude": "1800-2100",
+      "beanMode": "blend",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-12-12T09:20:58.009Z",
+      "grindRefs": {},
+      "treatment": "蜜处理法",
+      "bakingDate": "2026-12-09",
+      "blendBeans": [
+        {
+          "origin": "卢旺达 · Mutovu 处理站",
+          "altitude": "1800",
+          "treatment": "蜜处理法",
+          "altitudeLow": "1800",
+          "altitudeHigh": "",
+          "beanVarieties": "红波旁"
+        },
+        {
+          "origin": "卢旺达 · Nyamasheke · Kanzu 处理厂",
+          "altitude": "2000-2200",
+          "treatment": "蜜处理法",
+          "altitudeLow": "2000",
+          "altitudeHigh": "2200",
+          "beanVarieties": "红波旁"
+        }
+      ],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "dict_苹果",
+          "name": "苹果",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "苹果",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "heur_栗子",
+          "name": "栗子",
+          "color": "#8B4513",
+          "categoryId": "nutty",
+          "displayName": "栗子",
+          "subcategoryId": "nutty"
+        },
+        {
+          "id": "dict_红糖",
+          "name": "红糖",
+          "color": "#FFC107",
+          "categoryId": "sweet",
+          "displayName": "红糖",
+          "subcategoryId": "brown_sugar"
+        },
+        {
+          "id": "custom_红豆沙",
+          "name": "红豆沙",
+          "color": "#8E8E93",
+          "categoryId": "sweet",
+          "displayName": "红豆沙",
+          "subcategoryId": "overall_sweet"
+        }
+      ],
+      "usedWeight": 0,
+      "beanRestDays": "14",
+      "brewingTypes": [
+        "handpour"
+      ],
+      "categoryIcon": "/images/icons/supply.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-12-09",
+      "usedQuantity": null,
+      "beanVarieties": "红波旁",
+      "currentWeight": 120,
+      "purchaseStore": "抖音商城",
+      "productionDate": null,
+      "roastingDegree": "cinnamon",
+      "currentQuantity": null,
+      "flavorRetention": "45",
+      "remainingWeight": 120,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mxk7eazi_g2pylh",
+      "remainingQuantity": null,
+      "roastColorValueSource": null,
+      "updatedAt": "2026-12-13T02:19:11.000Z"
+    },
+    {
+      "id": "1796305520785_co0jxbn",
+      "soe": true,
+      "farm": "沃卡合作社",
+      "name": "共生咖啡 · 柑橘茉莉",
+      "note": "",
+      "brand": "共生咖啡",
+      "grind": "",
+      "price": 19,
+      "origin": "埃塞俄比亚 · 古吉 · 安娜索拉",
+      "weight": 125,
+      "altitude": "1750-1800",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-12-03T13:45:20.785Z",
+      "grindRefs": {},
+      "treatment": "水洗法",
+      "bakingDate": "2026-11-30",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "custom_1796305459194",
+          "name": "茉莉",
+          "type": "flavor",
+          "color": "#AD1457",
+          "categoryId": "floral",
+          "displayName": "茉莉",
+          "subcategoryId": "floral"
+        },
+        {
+          "id": "custom_1796305461961",
+          "name": "柑橘",
+          "type": "flavor",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "柑橘",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "custom_1796305468455",
+          "name": "青苹果",
+          "type": "flavor",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "青苹果",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "custom_1796305481911",
+          "name": "红西柚",
+          "type": "flavor",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "红西柚",
+          "subcategoryId": "citrus_fruit"
+        }
+      ],
+      "usedWeight": 0,
+      "beanRestDays": "14",
+      "brewingTypes": [
+        "handpour"
+      ],
+      "categoryIcon": "/images/icons/supply.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-11-30",
+      "usedQuantity": null,
+      "beanVarieties": "Heirloom 埃塞原生种",
+      "currentWeight": 125,
+      "purchaseStore": "抖音商城",
+      "productionDate": null,
+      "roastingDegree": "cinnamon",
+      "currentQuantity": null,
+      "flavorRetention": "30",
+      "remainingWeight": 125,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mx7ltzx9_c3xjj5",
+      "remainingQuantity": null,
+      "roastColorValueSource": null,
+      "updatedAt": "2026-12-13T02:19:11.000Z"
+    },
+    {
+      "id": "1795042143406_10aaxq4",
+      "soe": true,
+      "farm": "Gelana 格拉纳庄园",
+      "name": "HANGCUI COFFEE · 古吉瑰夏",
+      "note": "批次：Gelana 庄园 | Agtron：#95.4\n来自古吉 Gelana 庄园的水洗埃塞瑰夏，极浅烘焙（Agtron 95.4），以亲民 T1 口粮价位提供清雅的玉兰花、柑橘与蜜桃调性。",
+      "brand": "HANGCUI COFFEE",
+      "grind": "",
+      "price": 38.6,
+      "origin": "埃塞俄比亚 · 古吉",
+      "weight": 250,
+      "altitude": "1350-1600",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-11-18T22:49:03.406Z",
+      "grindRefs": {},
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-11-08",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_玉兰花",
+          "name": "玉兰花",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "玉兰花",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "custom_1796305461961",
+          "name": "柑橘",
+          "type": "flavor",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "柑橘",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "custom_蜜桃",
+          "name": "蜜桃",
+          "color": "#FF5722",
+          "categoryId": "fruity",
+          "displayName": "蜜桃",
+          "subcategoryId": "other_fruit"
+        }
+      ],
+      "usedWeight": 45,
+      "beanRestDays": "14",
+      "brewingTypes": [],
+      "categoryIcon": "/images/icons/supply.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-11-09",
+      "usedQuantity": null,
+      "beanVarieties": "瑰夏",
+      "currentWeight": 205,
+      "purchaseStore": "抖音商城",
+      "productionDate": null,
+      "roastingDegree": "light",
+      "currentQuantity": null,
+      "flavorRetention": "60",
+      "remainingWeight": 205,
+      "roastColorValue": 95.4,
+      "visionSessionId": "vs_mwmppfkc_qcpewz",
+      "remainingQuantity": null,
+      "roastColorValueSource": "manual"
+    },
+    {
+      "id": "1793886291483_1f0saep",
+      "soe": true,
+      "farm": "Buku Abel 处理站",
+      "name": "Quinn coffee · 花魁 11 定制日晒",
+      "note": "批次：花魁 11 定制批次 | Agtron：#85\n出自古吉罕贝拉 2200–2350m 核心产区 Buku Abel 处理站的经典花魁系列定制日晒批次，甜美的玫瑰花、草莓糖与水蜜桃沙糖橘风味表现讨喜。",
+      "brand": "Quinn coffee",
+      "grind": "",
+      "price": 18.87,
+      "origin": "埃塞俄比亚 · 古吉 · 罕贝拉",
+      "weight": 100,
+      "altitude": "2200-2350",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-11-05T13:44:51.483Z",
+      "grindRefs": {},
+      "treatment": "日晒法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-11-02",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_玫瑰花",
+          "name": "玫瑰花",
+          "color": "#AD1457",
+          "categoryId": "floral",
+          "displayName": "玫瑰花",
+          "subcategoryId": "floral"
+        },
+        {
+          "id": "heur_草莓糖",
+          "name": "草莓糖",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "草莓糖",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "heur_水蜜桃",
+          "name": "水蜜桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "水蜜桃",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "custom_沙糖橘",
+          "name": "沙糖橘",
+          "color": "#FF9800",
+          "categoryId": "fruity",
+          "displayName": "沙糖橘",
+          "subcategoryId": "citrus_fruit"
+        }
+      ],
+      "usedWeight": 100,
+      "beanRestDays": "15",
+      "brewingTypes": [],
+      "categoryIcon": "/images/icons/supply.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-11-02",
+      "usedQuantity": null,
+      "beanVarieties": "Heirloom 埃塞原生种",
+      "currentWeight": 0,
+      "purchaseStore": "小程序·萃趣",
+      "productionDate": null,
+      "roastingDegree": "medium-light",
+      "currentQuantity": null,
+      "flavorRetention": "30",
+      "remainingWeight": 0,
+      "roastColorValue": 85,
+      "visionSessionId": "vs_mw3lhozw_tubzuw",
+      "remainingQuantity": null,
+      "roastColorValueSource": "manual"
+    },
+    {
+      "id": "1793746702966_j5uk827",
+      "soe": true,
+      "farm": "Lecho（荔秋）处理站",
+      "name": "辛鹿 · 辛鹿花野（浅度）",
+      "note": "批次：TOH 双冠军 · Lecho\n来自古吉乌拉嘎（Uraga）Lecho（荔秋）处理站 2200–2500m 超高海拔的 TOH 双冠军水洗批次（浅度烘焙版），呈现水蜜桃、覆盆子与甜润花蜜风味。",
+      "brand": "辛鹿",
+      "grind": "",
+      "price": 24.29,
+      "origin": "埃塞俄比亚 · 古吉 · 乌拉嘎",
+      "weight": 92,
+      "altitude": "2200-2500",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-11-03T22:58:22.966Z",
+      "grindRefs": {},
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-10-28",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_水蜜桃",
+          "name": "水蜜桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "水蜜桃",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "dict_覆盆子",
+          "name": "覆盆子",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "覆盆子",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "heur_花蜜",
+          "name": "花蜜",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "花蜜",
+          "subcategoryId": "berry"
+        }
+      ],
+      "usedWeight": 15,
+      "beanRestDays": "14",
+      "brewingTypes": [],
+      "categoryIcon": "/images/icons/supply.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-10-30",
+      "usedQuantity": null,
+      "beanVarieties": "Heirloom 埃塞原生种",
+      "currentWeight": 77,
+      "purchaseStore": "",
+      "productionDate": null,
+      "roastingDegree": "cinnamon",
+      "currentQuantity": null,
+      "flavorRetention": "90",
+      "remainingWeight": 77,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mw1afwed_clzrlt",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1793746073282_p1mn3o6",
+      "soe": true,
+      "farm": "Lecho（荔秋）处理站",
+      "name": "辛鹿 · 辛鹿花野（极浅）",
+      "note": "批次：TOH 双冠军 · Lecho\n来自古吉乌拉嘎（Uraga）Lecho（荔秋）处理站 2200–2500m 超高海拔的 TOH 双冠军水洗批次（极浅烘焙版），更突出清扬的玫瑰花香与蔓越莓果酸。",
+      "brand": "辛鹿",
+      "grind": "",
+      "price": 24.29,
+      "origin": "埃塞俄比亚 · 古吉 · 乌拉嘎",
+      "weight": 92,
+      "altitude": "2200-2500",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-11-03T22:47:53.283Z",
+      "grindRefs": {},
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-10-28",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_水蜜桃",
+          "name": "水蜜桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "水蜜桃",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "heur_蔓越莓",
+          "name": "蔓越莓",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "蔓越莓",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "heur_玫瑰花",
+          "name": "玫瑰花",
+          "color": "#AD1457",
+          "categoryId": "floral",
+          "displayName": "玫瑰花",
+          "subcategoryId": "floral"
+        }
+      ],
+      "usedWeight": 15,
+      "beanRestDays": "14",
+      "brewingTypes": [],
+      "categoryIcon": "/images/icons/supply.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-10-30",
+      "usedQuantity": null,
+      "beanVarieties": "Heirloom 埃塞原生种",
+      "currentWeight": 77,
+      "purchaseStore": "",
+      "productionDate": null,
+      "roastingDegree": "light",
+      "currentQuantity": null,
+      "flavorRetention": "540",
+      "remainingWeight": 77,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mw1a1v0v_7u2f8h",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1792795891181_kjoypaw",
+      "soe": true,
+      "farm": "",
+      "name": "河川水流 · Gedeb 74110",
+      "note": "采收季：2026-01 | Agtron：#97\n2026 年 1 月采收于耶加雪菲格德布 2349m 超高海拔的单一 74110 水洗批次，浅烘至 Agtron 97。官方建议养豆 20–30 天，用 V60 93–95℃、1:16–17 萃取细腻花朵与甜橙蜂蜜感。",
+      "brand": "河川水流",
+      "grind": "",
+      "price": 29.95,
+      "origin": "埃塞俄比亚 · 耶加雪菲 · 格德布",
+      "weight": 100,
+      "altitude": "2349",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-10-23T22:51:31.182Z",
+      "grindRefs": {},
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-10-21",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "custom_1792795841130",
+          "name": "细腻花朵",
+          "type": "flavor",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "细腻花朵",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "custom_1792795844427",
+          "name": "甜橙",
+          "type": "flavor",
+          "color": "#FF9800",
+          "categoryId": "fruity",
+          "displayName": "甜橙",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "custom_1792795846843",
+          "name": "蜂蜜",
+          "type": "flavor",
+          "color": "#A93226",
+          "categoryId": "fruity",
+          "displayName": "蜂蜜",
+          "subcategoryId": "dried_fruit"
+        }
+      ],
+      "usedWeight": 100,
+      "beanRestDays": "14",
+      "brewingTypes": [],
+      "categoryIcon": "/images/icons/supply.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-10-22",
+      "usedQuantity": null,
+      "beanVarieties": "74110",
+      "currentWeight": 0,
+      "purchaseStore": "淘宝店铺",
+      "productionDate": null,
+      "roastingDegree": "cinnamon",
+      "currentQuantity": null,
+      "flavorRetention": "35",
+      "remainingWeight": 0,
+      "roastColorValue": 97,
+      "visionSessionId": "vs_mvlk5pbq_2sssol",
+      "remainingQuantity": null,
+      "roastColorValueSource": "manual"
+    },
+    {
+      "id": "1791897664282_yq8vc7t",
+      "soe": true,
+      "farm": "Finca Milán 米兰庄园",
+      "name": "日光城 · 米兰西瓜",
+      "note": "批次：东京 Glitch 同款\n出自哥伦比亚里萨拉尔达省佩雷拉 Finca Milán（米兰庄园，1500–1650m），东京 Glitch 同款明星卡杜拉批次。采用庄园标志性的氮气定向培养发酵（Nitro Culturing Washed）工艺，带来炸裂的西瓜、哈密瓜、葡萄与石榴香气。\n【碎碎念】线下购入，很贵但确实好喝、西瓜味很足；不过后来了解属于高干预培养发酵，有点介意类似增味豆的风格。",
+      "brand": "日光城",
+      "grind": "",
+      "price": 95,
+      "origin": "哥伦比亚 · 里萨拉尔达 · 佩雷拉",
+      "weight": 100,
+      "altitude": "1500-1650",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-10-13T13:21:04.282Z",
+      "grindRefs": {},
+      "treatment": "氮气定向发酵",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-09-30",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_西瓜",
+          "name": "西瓜",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "西瓜",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "heur_哈密瓜",
+          "name": "哈密瓜",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "哈密瓜",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "dict_葡萄",
+          "name": "葡萄",
+          "color": "#A93226",
+          "categoryId": "fruity",
+          "displayName": "葡萄",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "dict_石榴",
+          "name": "石榴",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "石榴",
+          "subcategoryId": "other_fruit"
+        }
+      ],
+      "usedWeight": 45,
+      "beanRestDays": "17",
+      "brewingTypes": [],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-10-03",
+      "usedQuantity": null,
+      "beanVarieties": "卡杜拉",
+      "currentWeight": 55,
+      "purchaseStore": "线下门店·日光城线下",
+      "productionDate": null,
+      "roastingDegree": "medium-light",
+      "currentQuantity": null,
+      "flavorRetention": "27",
+      "remainingWeight": 55,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mv6pkyt9_ehfeyz",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1791897591851_5lltnb5",
+      "soe": true,
+      "farm": "Yaye-Testi 处理站",
+      "name": "BIG SUR · 日晒马森秋",
+      "note": "批次：Masincho Premium | 采收季：2026-01\n25/26 新产季 2026 年 1 月采收，来自西达玛阿贝格纳 2300m 超高海拔的 Masincho Premium 微批次，由 Yaye-Testi 处理站以精致日晒处理单一原生种 74158，呈现饱满的杏桃果肉与甜橙苹果汁调性。",
+      "brand": "BIG SUR",
+      "grind": "",
+      "price": 88,
+      "origin": "埃塞俄比亚 · 西达玛 · 阿贝格纳",
+      "weight": 150,
+      "altitude": "2300",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-10-13T13:19:51.852Z",
+      "grindRefs": {},
+      "treatment": "日晒法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-09-24",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_杏桃",
+          "name": "杏桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "杏桃",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "heur_桃子果肉",
+          "name": "桃子果肉",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "桃子果肉",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "custom_1792795844427",
+          "name": "甜橙",
+          "type": "flavor",
+          "color": "#FF9800",
+          "categoryId": "fruity",
+          "displayName": "甜橙",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "heur_苹果汁",
+          "name": "苹果汁",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "苹果汁",
+          "subcategoryId": "other_fruit"
+        }
+      ],
+      "usedWeight": 30,
+      "beanRestDays": "34",
+      "brewingTypes": [],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-09-26",
+      "usedQuantity": null,
+      "beanVarieties": "74158",
+      "currentWeight": 120,
+      "purchaseStore": "线下门店·BIG SUR 线下",
+      "productionDate": null,
+      "roastingDegree": "cinnamon",
+      "currentQuantity": null,
+      "flavorRetention": "35",
+      "remainingWeight": 120,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mv6pjcwx_byg9sn",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1791897528298_jcpxh7f",
+      "soe": true,
+      "farm": "",
+      "name": "PINCLE · 杏桃软糖",
+      "note": "采收季：25/26 | 质感：果肉饱满\n26 产季埃塞古吉 2350m 高海拔日晒浅烘，主打一咬一口果肉饱满的杏桃软糖感，收尾带黄糖与红茶甜韵。\n【碎碎念】酸，很有辨识度的典型埃塞味。",
+      "brand": "PINCLE",
+      "grind": "",
+      "price": 49.39,
+      "origin": "埃塞俄比亚 · 古吉",
+      "weight": 120,
+      "altitude": "2350",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-10-13T13:18:48.299Z",
+      "grindRefs": {},
+      "treatment": "日晒法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-10-09",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_杏桃",
+          "name": "杏桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "杏桃",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "custom_黄糖",
+          "name": "黄糖",
+          "color": "#FFC107",
+          "categoryId": "sweet",
+          "displayName": "黄糖",
+          "subcategoryId": "overall_sweet"
+        },
+        {
+          "id": "custom_红茶",
+          "name": "红茶",
+          "color": "#BF360C",
+          "categoryId": "spices",
+          "displayName": "红茶",
+          "subcategoryId": ""
+        }
+      ],
+      "usedWeight": 120,
+      "beanRestDays": "15",
+      "brewingTypes": [],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-10-11",
+      "usedQuantity": null,
+      "beanVarieties": "",
+      "currentWeight": 0,
+      "purchaseStore": "淘宝",
+      "productionDate": null,
+      "roastingDegree": "cinnamon",
+      "currentQuantity": null,
+      "flavorRetention": "30",
+      "remainingWeight": 0,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mv6phmey_l5pkrf",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1791413269832_za0gbbm",
+      "soe": true,
+      "farm": "Testi 处理站体系",
+      "name": "BIG SUR · 水洗希尔达",
+      "note": "批次：希尔达 Sewda | 采收季：25/26 | 质感：甜感与重量感高 / body扎实紧致 / 触感细腻干净\n2026 年 BIG SUR 埃塞产地行，在 Testi 精心准备的 28 支高水准水洗埃塞盲测中再次脱颖而出入选新产季豆单。延续希尔达标志性的优雅玉兰花香与甜美杏桃，今年甜感与重量感更上一层楼，兼具上扬明亮酸质与扎实紧致的细腻质感。\n【碎碎念】冲对了的时候好甜（5★）；研磨过细容易下水慢导致风味偏淡。",
+      "brand": "BIG SUR",
+      "grind": "",
+      "price": 88,
+      "origin": "埃塞俄比亚",
+      "weight": 150,
+      "altitude": "1900-2100",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-10-07T22:47:49.832Z",
+      "grindRefs": {},
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-09-22",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_玉兰花",
+          "name": "玉兰花",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "玉兰花",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "heur_水蜜桃",
+          "name": "水蜜桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "水蜜桃",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "heur_佛手柑",
+          "name": "佛手柑",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "佛手柑",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "heur_青柠",
+          "name": "青柠",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "青柠",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "heur_西瓜汁",
+          "name": "西瓜汁",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "西瓜汁",
+          "subcategoryId": "other_fruit"
+        }
+      ],
+      "usedWeight": 45,
+      "beanRestDays": "34",
+      "brewingTypes": [],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-09-26",
+      "usedQuantity": null,
+      "beanVarieties": "Heirloom 埃塞原生种",
+      "currentWeight": 105,
+      "purchaseStore": "线下门店·BIG SUR 门店",
+      "productionDate": null,
+      "roastingDegree": "medium-light",
+      "currentQuantity": null,
+      "flavorRetention": "27",
+      "remainingWeight": 105,
+      "roastColorValue": null,
+      "visionSessionId": "vs_muyp5xav_tvdb5e",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1790117201718_exxkbdr",
+      "soe": true,
+      "farm": "Gelana 格拉纳庄园",
+      "name": "FLYING HIPPO · 格拉纳瑰夏 SOE",
+      "note": "批次：Gelana | 质感：甜香",
+      "brand": "FLYING HIPPO",
+      "grind": "",
+      "price": 16,
+      "origin": "埃塞俄比亚 · 古吉",
+      "weight": 50,
+      "altitude": "",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-09-22T22:46:41.718Z",
+      "grindRefs": {},
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-08-31",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "heur_红莓",
+          "name": "红莓",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "红莓",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "custom_1796305461961",
+          "name": "柑橘",
+          "type": "flavor",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "柑橘",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "dict_可可",
+          "name": "可可",
+          "color": "#5D4037",
+          "categoryId": "nutty",
+          "displayName": "可可",
+          "subcategoryId": "cocoa"
+        },
+        {
+          "id": "dict_香料",
+          "name": "香料",
+          "color": "#BF360C",
+          "categoryId": "spices",
+          "displayName": "香料",
+          "subcategoryId": ""
+        }
+      ],
+      "usedWeight": 50,
+      "beanRestDays": "14",
+      "brewingTypes": [
+        "handpour"
+      ],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-09-21",
+      "usedQuantity": null,
+      "beanVarieties": "瑰夏",
+      "currentWeight": 0,
+      "purchaseStore": "京东",
+      "productionDate": null,
+      "roastingDegree": "medium-light",
+      "currentQuantity": null,
+      "flavorRetention": "30",
+      "remainingWeight": 0,
+      "roastColorValue": null,
+      "visionSessionId": null,
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1789915703870_fdu12d0",
+      "soe": true,
+      "farm": "NOVA Coffee 庄园",
+      "name": "IRIS COFFEE · 话梅糖",
+      "note": "批次：NOVA | Agtron：#95 | 质感：甜感足 / 风味清澈干净\n来自卢旺达北部吉昆比县 1800–2000m 火山山区的全女性运营庄园 Nova Coffee，集种植、处理与出口于一体，获 UTZ 与雨林联盟认证；庄园红波旁日晒曾以 91.86 分斩获 2024 Best of Rwanda 第一名。水洗批次清澈干净，带有深色水果、富士苹果与黑话梅焦糖甜感。\n【碎碎念】配 pd 巧克力司康赞，整体发挥稳定、好甜。",
+      "brand": "IRIS COFFEE",
+      "grind": "",
+      "price": 13.93,
+      "origin": "卢旺达 · 北部省 · 吉昆比县",
+      "weight": 100,
+      "altitude": "1800-2000",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-09-20T14:48:23.870Z",
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-09-19",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "custom_1789915684242",
+          "name": "富士苹果",
+          "type": "flavor",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "富士苹果",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "custom_1789915687833",
+          "name": "黑话梅",
+          "type": "flavor",
+          "color": "#A93226",
+          "categoryId": "fruity",
+          "displayName": "黑话梅",
+          "subcategoryId": "dried_fruit"
+        },
+        {
+          "id": "custom_黑色水果",
+          "name": "黑色水果",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "黑色水果",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "dict_黑巧克力",
+          "name": "黑巧克力",
+          "color": "#5D4037",
+          "categoryId": "nutty",
+          "displayName": "黑巧克力",
+          "subcategoryId": "cocoa"
+        },
+        {
+          "id": "custom_1789915691260",
+          "name": "焦糖",
+          "type": "flavor",
+          "color": "#A93226",
+          "categoryId": "fruity",
+          "displayName": "焦糖",
+          "subcategoryId": "dried_fruit"
+        }
+      ],
+      "usedWeight": 100,
+      "beanRestDays": "5",
+      "brewingTypes": [],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-09-19",
+      "usedQuantity": null,
+      "beanVarieties": "波旁",
+      "currentWeight": 0,
+      "purchaseStore": "抖音",
+      "productionDate": null,
+      "roastingDegree": "cinnamon",
+      "currentQuantity": null,
+      "flavorRetention": "45",
+      "remainingWeight": 0,
+      "roastColorValue": 95,
+      "visionSessionId": "vs_mu9xjgj3_tl2uht",
+      "remainingQuantity": null,
+      "roastColorValueSource": "manual"
+    },
+    {
+      "id": "1789810885313_r3porvs",
+      "soe": true,
+      "farm": "",
+      "name": "YE COFFEE · 花魁 SOE",
+      "note": "【碎碎念 · 不回购】刚入门时不懂 SOE（意式单品）和手冲豆的区别买错了；手冲表现一般，降温后杂味多、容易苦。",
+      "brand": "YE COFFEE",
+      "grind": "",
+      "price": 25.42,
+      "origin": "埃塞俄比亚",
+      "weight": 227,
+      "altitude": "",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-09-19T09:41:25.313Z",
+      "treatment": "日晒法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-09-14",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "dict_花香",
+          "name": "花香",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "花香",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "heur_水蜜桃",
+          "name": "水蜜桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "水蜜桃",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "heur_红酒",
+          "name": "红酒",
+          "color": "#6C3483",
+          "categoryId": "sour",
+          "displayName": "红酒",
+          "subcategoryId": "alcohol"
+        }
+      ],
+      "usedWeight": 104,
+      "beanRestDays": "7",
+      "brewingTypes": [
+        "handpour"
+      ],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-09-15",
+      "usedQuantity": null,
+      "beanVarieties": "",
+      "currentWeight": 123,
+      "purchaseStore": "",
+      "productionDate": null,
+      "roastingDegree": "city",
+      "currentQuantity": null,
+      "flavorRetention": "14",
+      "remainingWeight": 123,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mu875k50_9jzgi2",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1789437485985_qx2hjrd",
+      "soe": false,
+      "farm": "",
+      "name": "小飞机咖啡 · 野地温泉",
+      "note": "三产国拼配意式豆（埃塞俄比亚、哥伦比亚、云南），官方标称黑咖风味为橙花、红糖吐司、黑布林李子与生可可。\n【碎碎念】刚学手冲时没看清买成了意式豆；手冲略有甜感，有时酸感偏高、甜度不够。",
+      "tags": [],
+      "brand": "小飞机咖啡",
+      "grind": "",
+      "price": 21.24,
+      "origin": "埃塞俄比亚 / 哥伦比亚 / 中国",
+      "weight": 200,
+      "altitude": "",
+      "beanMode": "blend",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-09-15T01:58:05.985Z",
+      "treatment": "",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-09-04",
+      "blendBeans": [
+        {
+          "origin": "埃塞俄比亚",
+          "altitude": "1750",
+          "treatment": "厌氧日晒处理法",
+          "altitudeLow": "1750",
+          "altitudeHigh": "",
+          "beanVarieties": "Heirloom 埃塞原生种 / SL28 / SL32 / 卡蒂姆 / 铁皮卡"
+        },
+        {
+          "origin": "哥伦比亚",
+          "altitude": "1670",
+          "treatment": "水洗法",
+          "altitudeLow": "1670",
+          "altitudeHigh": "",
+          "beanVarieties": "卡杜拉"
+        },
+        {
+          "origin": "中国·云南",
+          "altitude": "1450",
+          "treatment": "水洗法",
+          "altitudeLow": "1450",
+          "altitudeHigh": "",
+          "beanVarieties": "卡蒂姆"
+        }
+      ],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "custom_橙花",
+          "name": "橙花",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "橙花",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "custom_红糖吐司",
+          "name": "红糖吐司",
+          "color": "#FFC107",
+          "categoryId": "sweet",
+          "displayName": "红糖吐司",
+          "subcategoryId": "overall_sweet"
+        },
+        {
+          "id": "custom_黑布林李子",
+          "name": "黑布林李子",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "黑布林李子",
+          "subcategoryId": "other_fruit"
+        },
+        {
+          "id": "custom_生可可",
+          "name": "生可可",
+          "color": "#5D4037",
+          "categoryId": "nutty",
+          "displayName": "生可可",
+          "subcategoryId": "cocoa"
+        }
+      ],
+      "usedWeight": 200,
+      "beanRestDays": "12",
+      "brewingTypes": [],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-09-11",
+      "usedQuantity": null,
+      "beanVarieties": "",
+      "currentWeight": 0,
+      "purchaseStore": "淘宝",
+      "productionDate": null,
+      "roastingDegree": "medium",
+      "currentQuantity": null,
+      "flavorRetention": "14",
+      "remainingWeight": 0,
+      "roastColorValue": null,
+      "visionSessionId": "vs_mu20uhfw_cw3ex3",
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1789052313120_vdsxq9n",
+      "soe": true,
+      "farm": "",
+      "name": "moorimoto · 耶加雪菲 SOE",
+      "note": "质感：酸度柔和 / 口感干净\n【碎碎念】酸度明亮，入口带一点酸和酒酿感，冰滴/长滴滤酸度高且明亮。",
+      "brand": "moorimoto",
+      "grind": "",
+      "price": 8.74,
+      "origin": "埃塞俄比亚 · 耶加雪菲",
+      "weight": 100,
+      "altitude": "1950-2000",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-09-10T14:58:33.120Z",
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "2026-09-06",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "dict_花香",
+          "name": "花香",
+          "color": "#E74C3C",
+          "categoryId": "fruity",
+          "displayName": "花香",
+          "subcategoryId": "berry"
+        },
+        {
+          "id": "heur_佛手柑",
+          "name": "佛手柑",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "佛手柑",
+          "subcategoryId": "citrus_fruit"
+        },
+        {
+          "id": "heur_柠檬柑橘",
+          "name": "柠檬柑橘",
+          "color": "#7D3C98",
+          "categoryId": "fruity",
+          "displayName": "柠檬柑橘",
+          "subcategoryId": "citrus_fruit"
+        }
+      ],
+      "usedWeight": 100,
+      "beanRestDays": "10",
+      "brewingTypes": [],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-09-06",
+      "usedQuantity": null,
+      "beanVarieties": "Heirloom 埃塞原生种",
+      "currentWeight": 0,
+      "purchaseStore": "",
+      "productionDate": null,
+      "roastingDegree": "medium",
+      "currentQuantity": null,
+      "flavorRetention": "21",
+      "remainingWeight": 0,
+      "roastColorValue": null,
+      "visionSessionId": null,
+      "remainingQuantity": null,
+      "roastColorValueSource": null
+    },
+    {
+      "id": "1788663954461_toi1s80",
+      "soe": true,
+      "farm": "",
+      "name": "IRIS COFFEE · 淡雪白桃",
+      "note": "Agtron：#89.2\n【碎碎念 · 会回购】随便冲冲都能及格，回味甜感明显，整体表现不错、会考虑回购。",
+      "tags": [],
+      "brand": "IRIS COFFEE",
+      "grind": "",
+      "price": 17.02,
+      "origin": "埃塞俄比亚",
+      "weight": 100,
+      "altitude": "1950-2150",
+      "beanMode": "soe",
+      "category": "Coffee Beans",
+      "currency": "CNY",
+      "quantity": null,
+      "createdAt": "2026-09-06T03:05:54.461Z",
+      "treatment": "水洗法",
+      "updatedAt": "2026-12-13T02:19:11.000Z",
+      "bakingDate": "",
+      "blendBeans": [],
+      "categoryId": "coffee_beans",
+      "expiryDate": null,
+      "scaFlavors": [
+        {
+          "id": "custom_白桃",
+          "name": "白桃",
+          "color": "#922B21",
+          "categoryId": "fruity",
+          "displayName": "白桃",
+          "subcategoryId": "other_fruit"
+        }
+      ],
+      "usedWeight": 100,
+      "beanRestDays": "10",
+      "brewingTypes": [
+        "handpour"
+      ],
+      "categoryIcon": "/images/supply/coffee-beans.svg",
+      "categoryName": "咖啡豆",
+      "purchaseDate": "2026-08-28",
+      "usedQuantity": null,
+      "beanVarieties": "74110",
+      "currentWeight": 0,
+      "purchaseStore": "抖音·IRISCOFFEE 直播间",
+      "productionDate": null,
+      "roastingDegree": "medium-light",
+      "currentQuantity": null,
+      "flavorRetention": "21",
+      "remainingWeight": 0,
+      "roastColorValue": 89.2,
+      "visionSessionId": null,
+      "remainingQuantity": null,
+      "roastColorValueSource": "manual"
+    }
+  ],
+  "particleAnalysisResults": [],
+  "brewingRecords": [
+    {
+      "id": "1796971899457",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793746702966_j5uk827",
+      "selectedBeanName": "辛鹿 · 辛鹿花野（浅度）",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796971899458,
+      "timestamp": 1796971899458,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1796827961014",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793746702966_j5uk827",
+      "selectedBeanName": "辛鹿 · 辛鹿花野（浅度）",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796827961014,
+      "timestamp": 1796827961014,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1796827938075",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1795042143406_10aaxq4",
+      "selectedBeanName": "HANGCUI COFFEE · 古吉瑰夏",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796827938075,
+      "timestamp": 1796827938075,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1796519929726",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1795042143406_10aaxq4",
+      "selectedBeanName": "HANGCUI COFFEE · 古吉瑰夏",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796519929726,
+      "timestamp": 1796519929726,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1796338958408",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793886291483_1f0saep",
+      "selectedBeanName": "Quinn coffee · 花魁 11 定制日晒",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796338958408,
+      "timestamp": 1796338958408,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1796305327918",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793886291483_1f0saep",
+      "selectedBeanName": "Quinn coffee · 花魁 11 定制日晒",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796305327918,
+      "timestamp": 1796305327918,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1796165807846",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793886291483_1f0saep",
+      "selectedBeanName": "Quinn coffee · 花魁 11 定制日晒",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796165807846,
+      "timestamp": 1796165807846,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1796080747153",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793886291483_1f0saep",
+      "selectedBeanName": "Quinn coffee · 花魁 11 定制日晒",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1796080747153,
+      "timestamp": 1796080747153,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795994221654",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1795042143406_10aaxq4",
+      "selectedBeanName": "HANGCUI COFFEE · 古吉瑰夏",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1795994221654,
+      "timestamp": 1795994221654,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795827066389",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793886291483_1f0saep",
+      "selectedBeanName": "Quinn coffee · 花魁 11 定制日晒",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 5,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1795827066389,
+      "timestamp": 1795827066389,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795825935978",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897591851_5lltnb5",
+      "selectedBeanName": "BIG SUR · 日晒马森秋",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1795825935978,
+      "timestamp": 1795825935978,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795647350608",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1792795891181_kjoypaw",
+      "selectedBeanName": "河川水流 · Gedeb 74110",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1795647350608,
+      "timestamp": 1795647350608,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795560492487",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1792795891181_kjoypaw",
+      "selectedBeanName": "河川水流 · Gedeb 74110",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1795560492487,
+      "timestamp": 1795560492487,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795388554873",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1795042143406_10aaxq4",
+      "selectedBeanName": "HANGCUI COFFEE · 古吉瑰夏",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "strength": "ok"
+      },
+      "selectedEquipment": [
+        {
+          "id": "1795230207204",
+          "name": "聪明杯hario",
+          "gearType": "聪明杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1795388554873,
+      "timestamp": 1795388554873,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795229241464",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897664282_yq8vc7t",
+      "selectedBeanName": "日光城 · 米兰西瓜",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1795229241464,
+      "timestamp": 1795229241464,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1795042659490",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1792795891181_kjoypaw",
+      "selectedBeanName": "河川水流 · Gedeb 74110",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1795042659490,
+      "timestamp": 1795042659490,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1794874425209",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793746073282_p1mn3o6",
+      "selectedBeanName": "辛鹿 · 辛鹿花野（极浅）",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1794874425209,
+      "timestamp": 1794874425209,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1794783439220",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1792795891181_kjoypaw",
+      "selectedBeanName": "河川水流 · Gedeb 74110",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1794783439220,
+      "timestamp": 1794783439220,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1794521145555",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897664282_yq8vc7t",
+      "selectedBeanName": "日光城 · 米兰西瓜",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1794521145555,
+      "timestamp": 1794521145555,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1794520374295",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1793746073282_p1mn3o6",
+      "selectedBeanName": "辛鹿 · 辛鹿花野（极浅）",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1794520374295,
+      "timestamp": 1794520374295,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1794351024798",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897528298_jcpxh7f",
+      "selectedBeanName": "PINCLE · 杏桃软糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1794351024798,
+      "timestamp": 1794351024798,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1794178278284",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897528298_jcpxh7f",
+      "selectedBeanName": "PINCLE · 杏桃软糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "slightlySour",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1794178278284,
+      "timestamp": 1794178278284,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1794093105096",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1792795891181_kjoypaw",
+      "selectedBeanName": "河川水流 · Gedeb 74110",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1794093105096,
+      "timestamp": 1794093105096,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793919333298",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897528298_jcpxh7f",
+      "selectedBeanName": "PINCLE · 杏桃软糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 2,
+        "review": "粉墙有点散，然后这一杯似乎有一点点捋不下去，可能研磨的问题或者滤纸不贴合",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1793919333298,
+      "timestamp": 1793919333298,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793833585591",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1792795891181_kjoypaw",
+      "selectedBeanName": "河川水流 · Gedeb 74110",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1793833585591,
+      "timestamp": 1793833585591,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793746584449",
+      "methodId": "auto",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791413269832_za0gbbm",
+      "selectedBeanName": "BIG SUR · 水洗希尔达",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:20",
+        "servings": 1,
+        "brewRatio": "1:17.45",
+        "grindSize": "Medium",
+        "waterTemp": "93",
+        "finalVolume": "262",
+        "brewTimeSeconds": "140"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1793746584449,
+      "timestamp": 1793746584449,
+      "tasteProfile": {
+        "ratio": 17.45,
+        "savedAt": 1793746584447,
+        "acidBias": 0.721,
+        "bodyBias": 0.56,
+        "brewTemp": 93,
+        "cupModel": {
+          "body": 6.3,
+          "aroma": 8.6,
+          "acidity": 7.8,
+          "clarity": 7.3,
+          "sweetness": 6.6,
+          "bitterness": 2.9,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 19.3,
+        "sweetBias": 0.58,
+        "waterModel": {
+          "ca": 0.5,
+          "mg": 2,
+          "tds": 65,
+          "hco3": 5,
+          "_source": "brand:kangshifu_mineral",
+          "modelLabel": "明亮果酸型",
+          "bufferPower": 0.1,
+          "clarityBoost": 0.43,
+          "ionSelectivity": {
+            "caBodyBoost": 0,
+            "mgAcidBoost": 0.01,
+            "caSweetBoost": 0,
+            "mgAromaBoost": 0.01,
+            "hco3BodyBoost": 0.01,
+            "hco3ClarityPenalty": 0.03,
+            "hco3AcidSuppression": 0.03
+          },
+          "sweetnessBoost": 0.12,
+          "extractionPower": 0.18
+        },
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": 0.1,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": true
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793498581407",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1789810885313_r3porvs",
+      "selectedBeanName": "YE COFFEE · 花魁 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "0:45",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "45"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1793498581407,
+      "timestamp": 1793498581407,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793404588581",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1791897591851_5lltnb5",
+      "selectedBeanName": "BIG SUR · 日晒马森秋",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "0:45",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "45"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "slightlyWeaker",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1793404588581,
+      "timestamp": 1793404588581,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793228425828",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897528298_jcpxh7f",
+      "selectedBeanName": "PINCLE · 杏桃软糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1793228425828,
+      "timestamp": 1793228425828,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793142115012",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897528298_jcpxh7f",
+      "selectedBeanName": "PINCLE · 杏桃软糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1793142115012,
+      "timestamp": 1793142115012,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1793054924315",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897528298_jcpxh7f",
+      "selectedBeanName": "PINCLE · 杏桃软糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1793054924315,
+      "timestamp": 1793054924315,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1792797257849",
+      "methodId": "auto",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897528298_jcpxh7f",
+      "selectedBeanName": "PINCLE · 杏桃软糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:17.8",
+        "grindSize": "Medium",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "酸 埃塞味",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1792797257849,
+      "timestamp": 1792797257849,
+      "tasteProfile": {
+        "ratio": 17.8,
+        "savedAt": 1792797257847,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 92,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.5,
+          "acidity": 7.1,
+          "clarity": 6.9,
+          "sweetness": 6.5,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 20.11,
+        "sweetBias": 0.58,
+        "waterModel": {
+          "ca": 8,
+          "mg": 2.5,
+          "tds": 51,
+          "hco3": 18,
+          "_source": "brand:nongfu_spring",
+          "modelLabel": "均衡标定",
+          "bufferPower": 0.38,
+          "clarityBoost": 0.33,
+          "ionSelectivity": {
+            "caBodyBoost": 0.02,
+            "mgAcidBoost": 0.01,
+            "caSweetBoost": 0.01,
+            "mgAromaBoost": 0.01,
+            "hco3BodyBoost": 0.03,
+            "hco3ClarityPenalty": 0.09,
+            "hco3AcidSuppression": 0.11
+          },
+          "sweetnessBoost": 0.12,
+          "extractionPower": 0.18
+        },
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1792364234979",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789810885313_r3porvs",
+      "selectedBeanName": "YE COFFEE · 花魁 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "这个豆子是真一般",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1792364234979,
+      "timestamp": 1792364234979,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1792280336505",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789915703870_fdu12d0",
+      "selectedBeanName": "IRIS COFFEE · 话梅糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "配pd巧克力司康赞",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1792280336505,
+      "timestamp": 1792280336505,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1792280265393",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789810885313_r3porvs",
+      "selectedBeanName": "YE COFFEE · 花魁 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1792280265393,
+      "timestamp": 1792280265393,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1792201466100",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791897664282_yq8vc7t",
+      "selectedBeanName": "日光城 · 米兰西瓜",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "用百合绿杯没有用注水住手，冲了这支米来西瓜\n整体上西瓜的风味是很足的，喝起来甜酸感也比较平衡，但是总觉得比店里的有点寡淡，另外这次研磨度调的是14+2格，感觉下水有点慢",
+        "balance": "ok",
+        "strength": "slightlyWeaker",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1792201466100,
+      "timestamp": 1792201466100,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1792201407857",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789810885313_r3porvs",
+      "selectedBeanName": "YE COFFEE · 花魁 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1792201407857,
+      "timestamp": 1792201407857,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1791897446851",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789915703870_fdu12d0",
+      "selectedBeanName": "IRIS COFFEE · 话梅糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1791897446851,
+      "timestamp": 1791897446851,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1791718626113",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791413269832_za0gbbm",
+      "selectedBeanName": "BIG SUR · 水洗希尔达",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "这次研磨度调到了14盒半，感觉太细了，一个是下水速度太慢，另外一个就是萃取的程度不太够，整体的风味比较清淡",
+        "balance": "",
+        "strength": "slightlyWeaker",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1791718626113,
+      "timestamp": 1791718626113,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1791586674340",
+      "methodId": "user_1791500606103_690",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789915703870_fdu12d0",
+      "selectedBeanName": "IRIS COFFEE · 话梅糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Fine",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1791586674340,
+      "timestamp": 1791586674340,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1791500803441",
+      "methodId": "auto",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1791413269832_za0gbbm",
+      "selectedBeanName": "BIG SUR · 水洗希尔达",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:07",
+        "servings": 1,
+        "brewRatio": "1:17.8",
+        "grindSize": "Medium",
+        "waterTemp": "92",
+        "finalVolume": "267",
+        "brewTimeSeconds": "127"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 5,
+        "review": "好甜",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1791500803441,
+      "timestamp": 1791500803441,
+      "tasteProfile": {
+        "ratio": 17.8,
+        "savedAt": 1791500803437,
+        "acidBias": 0.721,
+        "bodyBias": 0.56,
+        "brewTemp": 92,
+        "cupModel": {
+          "body": 6.3,
+          "aroma": 8.6,
+          "acidity": 7.8,
+          "clarity": 7.3,
+          "sweetness": 6.4,
+          "bitterness": 3.1,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 20.13,
+        "sweetBias": 0.58,
+        "waterModel": {
+          "ca": 0.5,
+          "mg": 2,
+          "tds": 65,
+          "hco3": 5,
+          "_source": "brand:kangshifu_mineral",
+          "modelLabel": "明亮果酸型",
+          "bufferPower": 0.1,
+          "clarityBoost": 0.43,
+          "ionSelectivity": {
+            "caBodyBoost": 0,
+            "mgAcidBoost": 0.01,
+            "caSweetBoost": 0,
+            "mgAromaBoost": 0.01,
+            "hco3BodyBoost": 0.01,
+            "hco3ClarityPenalty": 0.03,
+            "hco3AcidSuppression": 0.03
+          },
+          "sweetnessBoost": 0.12,
+          "extractionPower": 0.18
+        },
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1791413794583",
+      "methodId": "preset_2",
+      "methodName": "三段式注水法",
+      "recordName": "",
+      "selectedBeanId": "1789915703870_fdu12d0",
+      "selectedBeanName": "IRIS COFFEE · 话梅糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "3:40",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "medium",
+        "waterTemp": "92",
+        "finalVolume": 330,
+        "brewTimeSeconds": "220"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "243.1收尾 正常发挥",
+        "balance": "",
+        "strength": "muchStronger",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1791413794583,
+      "timestamp": 1791413794583,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1790636356814",
+      "methodId": "preset_2",
+      "methodName": "三段式注水法",
+      "recordName": "",
+      "selectedBeanId": "1789915703870_fdu12d0",
+      "selectedBeanName": "IRIS COFFEE · 话梅糖",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "3:40",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "medium",
+        "waterTemp": "92",
+        "finalVolume": 330,
+        "brewTimeSeconds": "220"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "Haotian ",
+        "balance": "",
+        "strength": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1790636356814,
+      "timestamp": 1790636356814,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1790549675006",
+      "methodId": "champion_captain_george",
+      "methodName": "乔治队长 · 无差别冲煮法",
+      "recordName": "",
+      "selectedBeanId": "1790117201718_exxkbdr",
+      "selectedBeanName": "FLYING HIPPO · 格拉纳瑰夏 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "18",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "mediumCoarse",
+        "waterTemp": "92",
+        "finalVolume": 234,
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 18,
+      "evaluation": {
+        "rating": 3,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1790549675006,
+      "timestamp": 1790549675006,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1790549675003,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1790549259242",
+      "methodId": "preset_2",
+      "methodName": "三段式注水法",
+      "recordName": "",
+      "selectedBeanId": "1789810885313_r3porvs",
+      "selectedBeanName": "YE COFFEE · 花魁 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "22",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "medium",
+        "waterTemp": "92",
+        "finalVolume": 330,
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 22,
+      "evaluation": {
+        "rating": 1,
+        "review": "难喝 好苦 这个豆子不好喝",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1790549259242,
+      "timestamp": 1790549259242,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1790549259239,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1790118058812",
+      "methodId": "preset_2",
+      "methodName": "三段式注水法",
+      "recordName": "",
+      "selectedBeanId": "1790117201718_exxkbdr",
+      "selectedBeanName": "FLYING HIPPO · 格拉纳瑰夏 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "22",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "medium",
+        "waterTemp": "92",
+        "finalVolume": 330,
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 22,
+      "evaluation": {
+        "rating": 5,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1790118058812,
+      "timestamp": 1790118058812,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1790118058812,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1790031449497",
+      "methodId": "preset_2",
+      "methodName": "三段式注水法",
+      "recordName": "",
+      "selectedBeanId": "1788663954461_toi1s80",
+      "selectedBeanName": "IRIS COFFEE · 淡雪白桃",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "22",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "medium",
+        "waterTemp": "92",
+        "finalVolume": 330,
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 22,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1790031449497,
+      "timestamp": 1790031449497,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1790031449496,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789946210093",
+      "methodId": "preset_2",
+      "methodName": "三段式注水法",
+      "recordName": "",
+      "selectedBeanId": "1789810885313_r3porvs",
+      "selectedBeanName": "YE COFFEE · 花魁 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "22",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "medium",
+        "waterTemp": "92",
+        "finalVolume": 330,
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 22,
+      "evaluation": {
+        "rating": 4,
+        "review": "虽然是中深的豆子，但是酸感还是蛮明显的，不过这只豆子在温度降下去以后咋味比较多？",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1789946210093,
+      "timestamp": 1789946210093,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1789946210092,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789858895561",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1788663954461_toi1s80",
+      "selectedBeanName": "IRIS COFFEE · 淡雪白桃",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1789858895561,
+      "timestamp": 1789858895561,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1789858895561,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789806854215",
+      "methodId": "user_1789788018493_418",
+      "methodName": "羊先森",
+      "recordName": "",
+      "selectedBeanId": "1789052313120_vdsxq9n",
+      "selectedBeanName": "moorimoto · 耶加雪菲 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "20",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "Medium-Coarse",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 20,
+      "evaluation": {
+        "rating": 4,
+        "review": "大概滴了至少有四个小时，非常的酸度很高，挺明亮的",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1789097185782",
+          "name": "v60滤杯",
+          "gearType": "V60滤杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789806854215,
+      "timestamp": 1789806854215,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1789806854214,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789787865679",
+      "methodId": "auto",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789437485985_qx2hjrd",
+      "selectedBeanName": "小飞机咖啡 · 野地温泉",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:03",
+        "servings": 1,
+        "brewRatio": "1:16.4",
+        "grindSize": "Medium",
+        "waterTemp": "94",
+        "finalVolume": "246",
+        "brewTimeSeconds": "123"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "匹配都充足，还是感觉甜度不够，酸感太高",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789787865679,
+      "timestamp": 1789787865679,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1789787865677,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789599842115",
+      "methodId": "auto",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789437485985_qx2hjrd",
+      "selectedBeanName": "小飞机咖啡 · 野地温泉",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "2:03",
+        "servings": 1,
+        "brewRatio": "1:16.4",
+        "grindSize": "Medium",
+        "waterTemp": "94",
+        "finalVolume": "246",
+        "brewTimeSeconds": "123"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "不很酸 略有甜感",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789599842115,
+      "timestamp": 1789599842115,
+      "tasteProfile": {
+        "ratio": 16.4,
+        "savedAt": 1789599842112,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 94,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.3,
+          "acidity": 6.9,
+          "clarity": 6.8,
+          "sweetness": 6.6,
+          "bitterness": 3.3,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.79,
+        "sweetBias": 0.58,
+        "archetypeId": "fallback_africa",
+        "grindOffset": -0.2,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789512696757",
+      "methodId": "auto",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1788663954461_toi1s80",
+      "selectedBeanName": "IRIS COFFEE · 淡雪白桃",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "1:56",
+        "servings": 1,
+        "brewRatio": "1:15.6",
+        "grindSize": "Medium",
+        "waterTemp": "93",
+        "finalVolume": "234",
+        "brewTimeSeconds": "116"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "这个豆子感觉随便冲冲都能及格",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789512696757,
+      "timestamp": 1789512696757,
+      "tasteProfile": {
+        "ratio": 15.6,
+        "savedAt": 1789512696756,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 93,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.1,
+          "acidity": 6.7,
+          "clarity": 6.8,
+          "sweetness": 6.4,
+          "bitterness": 3.7,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.46,
+        "sweetBias": 0.58,
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": true
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789426681081",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1789052313120_vdsxq9n",
+      "selectedBeanName": "moorimoto · 耶加雪菲 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 3,
+        "review": "水温高了，第二段的时候粉床没控制好，有一点苦",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789426681081,
+      "timestamp": 1789426681081,
+      "tasteProfile": {
+        "ratio": 15.6,
+        "savedAt": 1789426681079,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 93,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.1,
+          "acidity": 6.7,
+          "clarity": 6.8,
+          "sweetness": 6.4,
+          "bitterness": 3.7,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.46,
+        "sweetBias": 0.58,
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789339966640",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1789052313120_vdsxq9n",
+      "selectedBeanName": "moorimoto · 耶加雪菲 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 5,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789339966640,
+      "timestamp": 1789339966640,
+      "tasteProfile": {
+        "ratio": 15.6,
+        "savedAt": 1789339966639,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 93,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.1,
+          "acidity": 6.7,
+          "clarity": 6.8,
+          "sweetness": 6.4,
+          "bitterness": 3.7,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.46,
+        "sweetBias": 0.58,
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789260272992",
+      "methodId": "user_1789260272986_705",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789052313120_vdsxq9n",
+      "selectedBeanName": "moorimoto · 耶加雪菲 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "1:52",
+        "servings": 1,
+        "brewRatio": "1:15.6",
+        "grindSize": "Medium",
+        "waterTemp": "93",
+        "finalVolume": "234",
+        "brewTimeSeconds": "112"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789260272992,
+      "timestamp": 1789260272992,
+      "tasteProfile": {
+        "ratio": 15.6,
+        "savedAt": 1789260272983,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 93,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.1,
+          "acidity": 6.7,
+          "clarity": 6.8,
+          "sweetness": 6.4,
+          "bitterness": 3.7,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.46,
+        "sweetBias": 0.58,
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789172218795",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1789052312315_wfm9g0i",
+      "selectedBeanName": "莫里曼托 耶加雪菲 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "略微有一点苦，今天的粉床很漂亮，但是第二段的时候很明显，感觉中心注水的时候冲得有点高",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789172218795,
+      "timestamp": 1789172218795,
+      "tasteProfile": {
+        "ratio": 15.6,
+        "savedAt": 1789172218794,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 93,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.1,
+          "acidity": 6.7,
+          "clarity": 6.8,
+          "sweetness": 6.4,
+          "bitterness": 3.7,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.46,
+        "sweetBias": 0.58,
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789081255513",
+      "methodId": "user_1789081255508_209",
+      "methodName": "Cajicaji 方案",
+      "recordName": "",
+      "selectedBeanId": "1789052313120_vdsxq9n",
+      "selectedBeanName": "moorimoto · 耶加雪菲 SOE",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "1:52",
+        "servings": 1,
+        "brewRatio": "1:15.6",
+        "grindSize": "Medium",
+        "waterTemp": "93",
+        "finalVolume": "234",
+        "brewTimeSeconds": "112"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "酸比较明显，闻上去其实有一点点烟熏的味道，但是刚入口的话是酸和酒酿感",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789081255513,
+      "timestamp": 1789081255513,
+      "tasteProfile": {
+        "ratio": 15.6,
+        "savedAt": 1789081255507,
+        "acidBias": 0.697,
+        "bodyBias": 0.5800000000000001,
+        "brewTemp": 93,
+        "cupModel": {
+          "body": 6.7,
+          "aroma": 8.1,
+          "acidity": 6.7,
+          "clarity": 6.8,
+          "sweetness": 6.4,
+          "bitterness": 3.7,
+          "compoundPhases": {
+            "acid": "有机酸主导（柠檬酸/苹果酸/奎宁酸）",
+            "tail": "类黑精+油脂+残留多糖",
+            "aroma": "咖啡因+绿原酸+葫芦巴碱+蔗糖"
+          }
+        },
+        "targetEY": 18.46,
+        "sweetBias": 0.58,
+        "archetypeId": "ethiopia_washed_floral",
+        "grindOffset": -1.9,
+        "bitterRestraint": 0.55,
+        "feedbackApplied": false
+      },
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1789052111695",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1788663954461_toi1s80",
+      "selectedBeanName": "IRIS COFFEE · 淡雪白桃",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 5,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1789052111695,
+      "timestamp": 1789052111695,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1788821953594",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1788663954461_toi1s80",
+      "selectedBeanName": "IRIS COFFEE · 淡雪白桃",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "入口的甜感消失了，但回味的甜感挺明显的\n我分析是因为我一段注水的量变少了，只注水30毫升，焖蒸大约20秒之后开成二段",
+        "recordName": ""
+      },
+      "selectedEquipment": [
+        {
+          "id": "1788664124242",
+          "name": "泰摩栗子C5磨豆机",
+          "gearType": "磨豆机"
+        },
+        {
+          "id": "1788664208478",
+          "name": "Sinloy辛鹿O2手冲咖啡秤计时秤",
+          "gearType": "电子秤"
+        },
+        {
+          "id": "1788664282955",
+          "name": "b75平底滤杯",
+          "gearType": "蛋糕杯"
+        },
+        {
+          "id": "1788664367866",
+          "name": "钻石分享壶",
+          "gearType": "分享壶"
+        },
+        {
+          "id": "1788664476284",
+          "name": "y1手冲壶550ml",
+          "gearType": "手冲壶"
+        }
+      ],
+      "methodCategory": "handpour",
+      "brewDate": 1788821953594,
+      "timestamp": 1788821953594,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    },
+    {
+      "id": "1788664968145",
+      "methodId": "user_1788664625177_152",
+      "methodName": "三段codex方法一",
+      "recordName": "",
+      "selectedBeanId": "1788663954461_toi1s80",
+      "selectedBeanName": "IRIS COFFEE · 淡雪白桃",
+      "colorValue": "",
+      "tdsValue": "",
+      "parameters": {
+        "grounds": "15",
+        "brewTime": "4:00",
+        "servings": 1,
+        "brewRatio": "1:15",
+        "grindSize": "中等",
+        "waterTemp": "92",
+        "finalVolume": "240",
+        "brewTimeSeconds": "240"
+      },
+      "servings": 1,
+      "totalGroundsUsed": 15,
+      "evaluation": {
+        "rating": 4,
+        "review": "",
+        "recordName": ""
+      },
+      "selectedEquipment": [],
+      "methodCategory": "handpour",
+      "brewDate": 1788664968145,
+      "timestamp": 1788664968145,
+      "tasteProfile": null,
+      "dualScaleMode": false,
+      "targetWaterAmount": 0,
+      "maxFlowRate": 0,
+      "preciseDose": false
+    }
+  ]
+}

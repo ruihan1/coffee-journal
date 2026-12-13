@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Coffee Journal — 豆卡馆 &amp; 风土图书馆</title>
+<style>
+  :root {
+    --bg: #F3EFE7;
+    --paper: #FAF7F0;
+    --paper-soft: #EFEAE0;
+    --ink: #191613;
+    --ink-soft: #5A534B;
+    --ink-muted: #8C8378;
+    --rule: #DDD5C7;
+    --rule-dark: #2A241F;
+    --font-serif: "Bitstream Charter", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "Noto Sans CJK SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-mono: "Noto Sans Mono CJK SC", "Menlo", "Consolas", "Courier 10 Pitch", monospace;
+    --radius: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* Minimalist Editorial Blog Header */
+  header.masthead {
+    padding: 48px 0 24px;
+    border-bottom: 1.5px solid var(--rule-dark);
+    margin-bottom: 28px;
+  }
+
+  .masthead-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .brand-sub {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .stats-line {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .stats-line strong {
+    color: var(--ink);
+  }
+
+  /* Main Two-Tab Blog Navigation */
+  nav.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 26px;
+  }
+
+  .nav-tab {
+    background: none;
+    border: none;
+    padding: 8px 2px 10px;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .nav-tab .tab-en {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .nav-tab:hover { color: var(--ink); }
+
+  /* Sections */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .search-input {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .search-input:focus { border-color: var(--ink); }
+
+  .filter-select {
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .tier-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pill-btn {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .pill-btn:hover:not(.active) {
+    border-color: var(--ink-soft);
+    color: var(--ink);
+  }
+
+  .result-meta {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Bean Card Grid (v3.0 Warm-White Risograph Front Cards) */
+  .bean-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .bean-card {
+    background: var(--paper);
+    border: 1px solid #DFD8CB;
+    box-shadow: 0 6px 20px rgba(25, 22, 19, 0.055);
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    min-height: 455px;
+  }
+
+  .bean-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(25, 22, 19, 0.11);
+  }
+
+  .bc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .bc-top-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .bc-hole {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #1B1816;
+  }
+
+  .bc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .bc-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .bc-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    min-height: 118px;
+  }
+
+  .bc-titles {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bc-roaster {
+    font-family: var(--font-serif);
+    font-size: 29px;
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    word-break: break-word;
+    margin-bottom: 6px;
+  }
+
+  .bc-name {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .bc-motif-wrap {
+    position: relative;
+    width: 102px;
+    height: 102px;
+    flex-shrink: 0;
+  }
+
+  .bc-motif-wrap svg.motif-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .bc-star {
+    position: absolute;
+    top: -10px;
+    left: -14px;
+    width: 48px;
+    height: 48px;
+    transform: rotate(-10deg);
+  }
+
+  .bc-rule {
+    height: 2px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .bc-origin-en {
+    font-family: var(--font-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .bc-origin-zh {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .bc-terroir-line {
+    font-family: var(--font-serif);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+
+  .bc-stickers {
+    border: 1.2px solid var(--ink);
+    padding: 12px 10px;
+    min-height: 74px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 9px;
+    background: rgba(255, 255, 255, 0.35);
+    margin-bottom: 14px;
+  }
+
+  .bc-sticker {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 9px;
+    color: var(--ink);
+    box-shadow: 0 1.5px 0 rgba(25, 22, 19, 0.1);
+    line-height: 1.2;
+  }
+
+  .bc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    padding-top: 8px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .bc-rep-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .bc-rep-tag.yes {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Knowledge Library */
+  .lib-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .lib-tab {
+    padding: 8px 15px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .lib-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .lib-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .lib-list.tree-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .kb-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .kb-card.highlight-pulse {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(25, 22, 19, 0.14);
+  }
+
+  .kb-card.tree-depth-1 { margin-left: 24px; border-left: 3px solid #C8BFA9; }
+  .kb-card.tree-depth-2 { margin-left: 48px; border-left: 3px solid #D8D1C2; }
+  .kb-card.tree-depth-3 { margin-left: 72px; }
+
+  .kb-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .kb-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .kb-en {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-left: 8px;
+    font-weight: 400;
+  }
+
+  .kb-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 2px 8px;
+    background: var(--paper-soft);
+    color: var(--ink-soft);
+    border-radius: 3px;
+  }
+
+  .kb-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .kb-body {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .kb-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .kb-tag {
+    font-size: 12px;
+    padding: 2px 9px;
+    background: var(--paper-soft);
+    color: var(--ink-soft);
+    border-radius: 3px;
+  }
+
+  .kb-beans {
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kb-beans-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .bean-link-chip {
+    background: none;
+    border: 1px solid var(--rule-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .bean-link-chip:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Modal / Drawer for Double-Sided Bean Detail */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 16, 14, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-shell {
+    background: var(--bg);
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .side-switch {
+    display: inline-flex;
+    background: var(--paper-soft);
+    padding: 3px;
+    border-radius: 999px;
+  }
+
+  .side-btn {
+    border: none;
+    background: none;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .side-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .close-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    padding: 24px;
+    align-items: start;
+  }
+
+  /* Live Card Preview inside Modal */
+  .modal-card-stage {
+    background: #171514;
+    padding: 18px;
+    border-radius: 6px;
+  }
+
+  .live-ticket {
+    background: var(--paper);
+    padding: 28px 26px 24px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Back Receipt Dot-Leader in Modal */
+  .dl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 18px 0 22px;
+  }
+
+  .dl-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .dl-k {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dl-k-en {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .dl-k-zh {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .dl-dots {
+    flex: 1;
+    min-width: 14px;
+    height: 13px;
+    border-bottom: 1.5px dotted #7A7167;
+  }
+
+  .dl-v {
+    flex-shrink: 0;
+    max-width: 60%;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dl-v-main {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .dl-v-sub {
+    font-size: 10.5px;
+    color: var(--ink-soft);
+  }
+
+  /* Right Narrative Column inside Modal */
+  .modal-detail-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .detail-section {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .detail-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .detail-text {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+
+  .kb-jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kb-jump-btn {
+    border: 1px solid var(--rule-dark);
+    background: var(--paper-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .kb-jump-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--ink-muted);
+    font-family: var(--font-serif);
+    font-size: 17px;
+  }
+
+  footer.site-footer {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Responsive Breakpoints (Tablet & Mobile Phone) */
+  @media (max-width: 960px) {
+    .bean-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .modal-body { grid-template-columns: 1fr; }
+    .lib-list { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 0 14px 60px; }
+    header.masthead { padding: 28px 0 16px; margin-bottom: 20px; }
+    .nav-tab { font-size: 18px; }
+    .bean-grid { grid-template-columns: 1fr; gap: 16px; }
+    .bean-card { min-height: 410px; padding: 20px 18px 16px; }
+    .bc-roaster { font-size: 27px; }
+    .kb-card { padding: 18px 16px; }
+    .kb-card.tree-depth-1 { margin-left: 14px; }
+    .kb-card.tree-depth-2 { margin-left: 28px; }
+    .modal-backdrop { padding: 10px; align-items: flex-end; }
+    .modal-shell { max-height: 94vh; border-radius: 12px 12px 0 0; }
+    .modal-body { padding: 14px; gap: 14px; }
+    .modal-card-stage { padding: 12px; }
+    .live-ticket { padding: 20px 18px; min-height: 440px; }
+    .result-meta { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <h1 class="brand-title">Coffee Journal</h1>
+          <div class="brand-sub">手冲咖啡豆卡档案与个人风土图书馆</div>
+        </div>
+        <div class="stats-line" id="statsLine"></div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-tab active" data-view="cards">豆卡馆 <span class="tab-en">Archive</span></button>
+        <button class="nav-tab" data-view="library">图书馆 <span class="tab-en">Library</span></button>
+      </nav>
+    </header>
+
+    <!-- View 1: 豆卡馆 -->
+    <section id="view-cards" class="view-section active">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input id="beanSearch" class="search-input" type="search" placeholder="搜索豆名、烘焙商、产区、处理站、风味或碎碎念…" />
+          <select id="roasterFilter" class="filter-select"><option value="">全部烘焙商</option></select>
+          <select id="processFilter" class="filter-select"><option value="">全部处理法</option></select>
+          <select id="sortSelect" class="filter-select">
+            <option value="date_desc">按购入时间（最新）</option>
+            <option value="price_asc">按克价（低 → 高）</option>
+            <option value="price_desc">按克价（高 → 低）</option>
+          </select>
+        </div>
+        <div class="toolbar-row">
+          <div class="tier-pills" id="tierPills">
+            <button class="pill-btn active" data-tier="">全部档位</button>
+            <button class="pill-btn" data-tier="T1">T1 口粮 ≤¥0.20</button>
+            <button class="pill-btn" data-tier="T2">T2 进阶 ¥0.21–0.45</button>
+            <button class="pill-btn" data-tier="T3">T3 精品 ¥0.46–0.80</button>
+            <button class="pill-btn" data-tier="T4">T4 高阶 &gt;¥0.80</button>
+            <button class="pill-btn" id="repurchaseOnlyBtn" data-rep="1">★ 仅看会回购</button>
+          </div>
+          <div class="result-meta" id="beanCountMeta"></div>
+        </div>
+      </div>
+
+      <div class="bean-grid" id="beanGrid"></div>
+    </section>
+
+    <!-- View 2: 图书馆 -->
+    <section id="view-library" class="view-section">
+      <div class="toolbar">
+        <div class="lib-tabs" id="libTabs">
+          <button class="lib-tab active" data-lib="origins">产地风土</button>
+          <button class="lib-tab" data-lib="producers">处理站与庄园</button>
+          <button class="lib-tab" data-lib="varieties">咖啡品种</button>
+          <button class="lib-tab" data-lib="processes">处理方式</button>
+          <button class="lib-tab" data-lib="roasters">烘焙商图鉴</button>
+        </div>
+        <div class="toolbar-row">
+          <input id="libSearch" class="search-input" type="search" placeholder="在图书馆中检索词条、风土、工艺或烘焙商…" />
+          <div class="result-meta" id="libCountMeta"></div>
+        </div>
+      </div>
+      <div class="lib-list" id="libList"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>POUR-OVER PERSONAL VAULT · SINGLE-FILE ARCHIVE</span>
+      <span id="buildStamp"></span>
+    </footer>
+  </div>
+
+  <!-- Interactive Double-Sided Card Modal -->
+  <div class="modal-backdrop" id="beanModal" role="dialog" aria-modal="true">
+    <div class="modal-shell">
+      <div class="modal-bar">
+        <div class="side-switch">
+          <button class="side-btn active" id="btnSideFront">正面封面</button>
+          <button class="side-btn" id="btnSideBack">反面小票</button>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
+
+(function () {
+  const { beans, roasters, origins, producers, varieties, processes, motifs, builtAt } = ARCHIVE_DATA;
+
+  const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
+  const R = byId(roasters);
+  const O = byId(origins);
+  const P = byId(producers);
+  const V = byId(varieties);
+  const PR = byId(processes);
+  const B = byId(beans);
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Stats header
+  const countriesCount = origins.filter((o) => o.level === "country").length;
+  const totalKb = roasters.length + origins.length + producers.length + varieties.length + processes.length;
+  document.getElementById("statsLine").innerHTML =
+    `<strong>${beans.length}</strong> 支豆子 · <strong>${roasters.length}</strong> 家烘焙商 · <strong>${countriesCount}</strong> 个产国 · <strong>${totalKb}</strong> 条知识`;
+  document.getElementById("buildStamp").textContent = `UPDATED ${builtAt}`;
+
+  // Populate dropdowns
+  const roasterSel = document.getElementById("roasterFilter");
+  [...roasters].sort((a, b) => a.canonical_name.localeCompare(b.canonical_name, "zh")).forEach((r) => {
+    const opt = document.createElement("option");
+    opt.value = r.id;
+    opt.textContent = r.canonical_name;
+    roasterSel.appendChild(opt);
+  });
+
+  const procSel = document.getElementById("processFilter");
+  processes.forEach((p) => {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.name_zh;
+    procSel.appendChild(opt);
+  });
+
+  // State
+  let activeView = "cards";
+  let activeTier = "";
+  let repurchaseOnly = false;
+  let activeLib = "origins";
+  let modalBeanId = null;
+  let modalSide = "front";
+
+  // Helper: SVG starburst
+  function starburstSvg(topTxt, subTxt, fillColor) {
+    const cx = 66, cy = 66, rOut = 60, rIn = 42, spikes = 14;
+    const pts = [];
+    for (let i = 0; i < spikes * 2; i++) {
+      const ang = (Math.PI * i) / spikes - Math.PI / 2;
+      const r = i % 2 === 0 ? rOut : rIn;
+      pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+    }
+    return `<svg viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="${pts.join(" ")}" fill="${fillColor}" opacity="0.9"/>
+      <text x="66" y="${subTxt ? 65 : 73}" text-anchor="middle" font-family="Georgia, Songti SC, serif" font-size="22" font-weight="700" fill="#191613">${esc(topTxt)}</text>
+      ${subTxt ? `<text x="66" y="84" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#191613" opacity="0.82">${esc(subTxt)}</text>` : ""}
+    </svg>`;
+  }
+
+  function renderMotifSvg(bean) {
+    const t = bean._theme;
+    const raw = motifs[t.svg] || "";
+    return raw
+      .replace(/id="riso"/g, `id="riso_${bean.id.replace(/[^a-zA-Z0-9]/g, "")}"`)
+      .replace(/url\(#riso\)/g, `url(#riso_${bean.id.replace(/[^a-zA-Z0-9]/g, "")})`)
+      .replace(/\{\{PRIMARY\}\}/g, t.primary)
+      .replace(/\{\{SECONDARY\}\}/g, t.secondary)
+      .replace(/\{\{LEAF\}\}/g, t.leaf);
+  }
+
+  function barcodeSvg(code) {
+    let h = 2166136261;
+    for (let i = 0; i < code.length; i++) { h ^= code.charCodeAt(i); h = Math.imul(h, 16777619); }
+    let x = 0, bars = "";
+    for (let i = 0; i < 42; i++) {
+      h = Math.imul(h ^ (i + 17), 2246822519);
+      const w = (h & 1) ? 2 : 4;
+      bars += `<rect x="${x}" y="0" width="${w}" height="46" fill="#191613"/>`;
+      x += w + ((h & 2) ? 2 : 3);
+    }
+    return `<svg width="${x}" height="46" viewBox="0 0 ${x} 46" xmlns="http://www.w3.org/2000/svg">${bars}</svg>`;
+  }
+
+  function renderBeanCards() {
+    const q = document.getElementById("beanSearch").value.trim().toLowerCase();
+    const rId = roasterSel.value;
+    const pId = procSel.value;
+    const sortBy = document.getElementById("sortSelect").value;
+
+    let list = beans.filter((b) => {
+      if (activeTier && b.price_tier !== activeTier) return false;
+      if (repurchaseOnly && b.repurchase !== "会回购") return false;
+      if (rId && b.roaster_id !== rId) return false;
+      if (pId) {
+        const matchDirect = b.process_id === pId;
+        const matchComp = (b.blend_components || []).some((c) => c.process_id === pId);
+        if (!matchDirect && !matchComp) return false;
+      }
+      if (q) {
+        const blob = [
+          b.id, b.product_name, b.search_key, b.story, b.personal_note,
+          (b.flavor_notes || []).join(" "),
+          b._origin_zh, b._origin_en, b._producer_zh,
+          (R[b.roaster_id] || {}).canonical_name
+        ].join(" ").toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (sortBy === "price_asc") return (a.price_per_g ?? 999) - (b.price_per_g ?? 999);
+      if (sortBy === "price_desc") return (b.price_per_g ?? -1) - (a.price_per_g ?? -1);
+      return (b.purchase_date || b.id).localeCompare(a.purchase_date || a.id);
+    });
+
+    document.getElementById("beanCountMeta").textContent = `显示 ${list.length} / ${beans.length} 支豆子`;
+    const grid = document.getElementById("beanGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">没有符合筛选条件的豆子，试试放宽条件。</div>`;
+      return;
+    }
+
+    const angles = [-2.0, 1.5, -1.2, 1.8, -1.5];
+    grid.innerHTML = list.map((b) => {
+      const t = b._theme;
+      const rName = (R[b.roaster_id] || {}).canonical_name || "";
+      const flavors = (b.flavor_notes && b.flavor_notes.length) ? b.flavor_notes : ["待解锁", "迷"];
+      const stickersHtml = flavors.slice(0, 5).map((f, idx) => {
+        const bg = t.stickers[idx % t.stickers.length];
+        const ang = angles[idx % angles.length];
+        return `<span class="bc-sticker" style="background:${bg};transform:rotate(${ang}deg)">#${esc(f)}</span>`;
+      }).join("");
+
+      const starMain = b.roast_level ? `${b.roast_level}烘` : "手冲";
+      const starSub = b.agtron != null ? `AG#${b.agtron}` : (b.price_tier || "");
+      const ppgStr = b.price_per_g != null ? `¥${b.price_per_g.toFixed(2)}/g · ${b.price_tier}` : "未记价";
+      const repHtml = b.repurchase
+        ? `<span class="bc-rep-tag ${b.repurchase === "会回购" ? "yes" : ""}">${esc(b.repurchase)}</span>`
+        : `<span>${esc(b.purchase_date || "")}</span>`;
+
+      return `<article class="bean-card" data-bean-id="${esc(b.id)}">
+        <div>
+          <div class="bc-top">
+            <div class="bc-top-left">
+              <span class="bc-hole"></span>
+              <span class="bc-dot" style="background:${t.primary}"></span>
+              <span class="bc-dot" style="background:${t.secondary}"></span>
+            </div>
+            <span class="bc-id">NO. ${esc(b.id)}</span>
+          </div>
+
+          <div class="bc-hero">
+            <div class="bc-titles">
+              <div class="bc-roaster">${esc(rName)}</div>
+              <div class="bc-name">${esc(b.product_name)}</div>
+            </div>
+            <div class="bc-motif-wrap">
+              <div class="bc-star">${starburstSvg(starMain, starSub, t.secondary)}</div>
+              <div class="motif-svg">${renderMotifSvg(b)}</div>
+            </div>
+          </div>
+
+          <div class="bc-rule" style="background:${t.primary}"></div>
+          ${b._origin_en ? `<div class="bc-origin-en" style="color:${t.primary}">${esc(b._origin_en)}</div>` : ""}
+          <div class="bc-origin-zh">${esc(b._origin_zh)}</div>
+          <div class="bc-terroir-line">${esc(b._terroir_summary)}</div>
+        </div>
+
+        <div>
+          <div class="bc-stickers">${stickersHtml}</div>
+          <div class="bc-footer">
+            <span>${esc(ppgStr)}</span>
+            ${repHtml}
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
+    grid.querySelectorAll(".bean-card").forEach((el) => {
+      el.addEventListener("click", () => openBeanModal(el.dataset.beanId, "front"));
+    });
+  }
+
+  // Render Modal Front or Back Live Preview + Full Narrative + Knowledge Jump Links
+  function renderModalContent() {
+    const b = B[modalBeanId];
+    if (!b) return;
+    const t = b._theme;
+    const r = R[b.roaster_id] || {};
+    const flavors = (b.flavor_notes && b.flavor_notes.length) ? b.flavor_notes : ["待解锁", "迷"];
+    const angles = [-2.0, 1.5, -1.2, 1.8, -1.5];
+
+    document.getElementById("btnSideFront").classList.toggle("active", modalSide === "front");
+    document.getElementById("btnSideBack").classList.toggle("active", modalSide === "back");
+
+    let cardHtml = "";
+    if (modalSide === "front") {
+      const starMain = b.roast_level ? `${b.roast_level}烘` : "手冲";
+      const starSub = b.agtron != null ? `AG#${b.agtron}` : (b.price_tier || "");
+      const stickersHtml = flavors.map((f, idx) =>
+        `<span class="bc-sticker" style="background:${t.stickers[idx % t.stickers.length]};transform:rotate(${angles[idx % angles.length]}deg);font-size:15px;padding:5px 12px">#${esc(f)}</span>`
+      ).join("");
+      cardHtml = `<div class="live-ticket">
+        <div>
+          <div class="bc-top">
+            <div class="bc-top-left">
+              <span class="bc-hole"></span>
+              <span class="bc-dot" style="background:${t.primary}"></span>
+              <span class="bc-dot" style="background:${t.secondary}"></span>
+            </div>
+            <span class="bc-id">NO. ${esc(b.id)} · ${b.bean_type === "blend" ? "BLEND" : "SINGLE ORIGIN"}</span>
+          </div>
+          <div class="bc-hero" style="min-height:130px">
+            <div class="bc-titles">
+              <div class="bc-roaster" style="font-size:34px">${esc(r.canonical_name || "")}</div>
+              <div class="bc-name" style="font-size:20px">${esc(b.product_name)}</div>
+              ${b.lot_name ? `<div style="font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--ink-soft);margin-top:4px">/ ${esc(b.lot_name)}</div>` : ""}
+            </div>
+            <div class="bc-motif-wrap" style="width:116px;height:116px">
+              <div class="bc-star">${starburstSvg(starMain, starSub, t.secondary)}</div>
+              <div class="motif-svg">${renderMotifSvg(b)}</div>
+            </div>
+          </div>
+          <div class="bc-rule" style="background:${t.primary}"></div>
+          ${b._origin_en ? `<div class="bc-origin-en" style="color:${t.primary};font-size:11.5px">${esc(b._origin_en)}</div>` : ""}
+          <div class="bc-origin-zh" style="font-size:17px">${esc(b._origin_zh)}</div>
+          <div class="bc-terroir-line" style="font-size:13.5px">${esc(b._terroir_summary)}</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-serif);font-size:12px;font-weight:700;margin-bottom:6px;letter-spacing:0.08em">
+            <span>TASTE PROFILE:</span><span style="color:var(--ink-soft);font-weight:500">风味轮廓</span>
+          </div>
+          <div class="bc-stickers" style="min-height:92px">${stickersHtml}</div>
+          <div class="bc-footer">
+            <span>POUR-OVER ARCHIVE · ${esc(b.roast_level ? b.roast_level + "烘" : "HANDPOUR")}</span>
+            <span>点击上方切换反面小票 →</span>
+          </div>
+        </div>
+      </div>`;
+    } else {
+      const rowsHtml = (b._receipt_rows || []).map((row) => `
+        <div class="dl-row">
+          <div class="dl-k"><span class="dl-k-en">${esc(row.en)}</span><span class="dl-k-zh">${esc(row.zh)}</span></div>
+          <div class="dl-dots"></div>
+          <div class="dl-v"><span class="dl-v-main">${esc(row.val)}</span>${row.sub ? `<span class="dl-v-sub">${esc(row.sub)}</span>` : ""}</div>
+        </div>`).join("");
+      cardHtml = `<div class="live-ticket">
+        <div>
+          <div class="bc-top">
+            <span class="bc-id"><strong>${esc(r.canonical_name || "")}</strong> · ${esc(b.product_name)}</span>
+            <span class="bc-hole"></span>
+          </div>
+          <div class="dl-list">${rowsHtml}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          ${barcodeSvg(b.id)}
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--ink-muted)">CJ-${esc(b.id)}</span>
+        </div>
+      </div>`;
+    }
+
+    // Build clickable knowledge links for bidirectional jumping
+    const jumps = [];
+    if (b.roaster_id && R[b.roaster_id]) jumps.push({ tab: "roasters", id: b.roaster_id, label: `烘焙商 · ${R[b.roaster_id].canonical_name}` });
+    (b._origin_chain_ids || []).forEach((oid) => {
+      if (O[oid]) jumps.push({ tab: "origins", id: oid, label: `产地 · ${O[oid].name_zh}` });
+    });
+    (b._producer_ids || []).forEach((pid) => {
+      if (P[pid]) jumps.push({ tab: "producers", id: pid, label: `处理站 · ${P[pid].name_zh}` });
+    });
+    (b._variety_ids || []).forEach((vid) => {
+      if (V[vid]) jumps.push({ tab: "varieties", id: vid, label: `豆种 · ${V[vid].canonical_name}` });
+    });
+    (b._process_ids || []).forEach((prid) => {
+      if (PR[prid]) jumps.push({ tab: "processes", id: prid, label: `处理法 · ${PR[prid].name_zh}` });
+    });
+
+    const priceSummary = b.price_per_g != null
+      ? `规格 ${b.weight_g}g · 实付 ¥${b.price_cny} · 克价 ¥${b.price_per_g.toFixed(2)}/g（${b.price_tier} · 15g 单杯约 ¥${b.cost_per_cup_15g.toFixed(2)}）`
+      : "暂未记录价格";
+
+    const detailCol = `<div class="modal-detail-col">
+      ${b.story ? `<div class="detail-section"><div class="detail-label">Origin Story · 完整豆子故事</div><div class="detail-text">${esc(b.story)}</div></div>` : ""}
+      ${b.personal_note || b.repurchase ? `<div class="detail-section"><div class="detail-label">My Tasting Memo · 我的碎碎念 ${b.repurchase ? `· ${esc(b.repurchase)}` : ""}</div><div class="detail-text">${b.personal_note ? `“${esc(b.personal_note)}”` : "暂无文字短评"}</div></div>` : ""}
+      <div class="detail-section">
+        <div class="detail-label">Price &amp; Source · 价格与渠道</div>
+        <div class="detail-text" style="font-family:var(--font-mono);font-size:13px">${esc(priceSummary)}${b._channel_str ? `<br/>购买渠道：${esc(b._channel_str)}` : ""}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Connected Knowledge · 点击直达图书馆词条</div>
+        <div class="kb-jump-list">
+          ${jumps.map((j) => `<button class="kb-jump-btn" data-tab="${j.tab}" data-id="${esc(j.id)}">${esc(j.label)} →</button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+    document.getElementById("modalBody").innerHTML = `<div class="modal-card-stage">${cardHtml}</div>${detailCol}`;
+    document.querySelectorAll(".kb-jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToKnowledge(btn.dataset.tab, btn.dataset.id));
+    });
+  }
+
+  function openBeanModal(beanId, side = "front") {
+    modalBeanId = beanId;
+    modalSide = side;
+    renderModalContent();
+    document.getElementById("beanModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    document.getElementById("beanModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  // Library Rendering
+  function renderBeanChips(beanIds) {
+    if (!beanIds || !beanIds.length) return `<span class="kb-beans-label">暂无关联豆子</span>`;
+    return `<span class="kb-beans-label">喝过的相关豆子（${beanIds.length} 支）：</span>` +
+      beanIds.map((bid) => {
+        const b = B[bid];
+        if (!b) return "";
+        const rn = (R[b.roaster_id] || {}).canonical_name || "";
+        return `<button class="bean-link-chip" data-bean-id="${esc(bid)}">${esc(rn)} · ${esc(b.product_name)}</button>`;
+      }).join("");
+  }
+
+  function renderLibrary(focusId = null) {
+    const q = document.getElementById("libSearch").value.trim().toLowerCase();
+    const listEl = document.getElementById("libList");
+    listEl.classList.toggle("tree-mode", activeLib === "origins" && !q);
+
+    const levelZh = { country: "国家", region: "产区", subregion: "次产区/区域", village: "村/微产区" };
+    const ptypeZh = { washing_station: "处理站", estate: "庄园", cooperative: "合作社", exporter: "生豆出口/体系" };
+
+    let items = [];
+    if (activeLib === "origins") {
+      // Depth-first tree ordering for clean hierarchy
+      const ordered = [];
+      const walk = (pid, depth) => {
+        origins.filter((o) => (o.parent_id || null) === pid).forEach((o) => {
+          ordered.push({ ...o, _depth: depth });
+          walk(o.id, depth + 1);
+        });
+      };
+      walk(null, 0);
+      items = ordered.filter((o) => !q || `${o.name_zh} ${o.name_en} ${o.terroir_notes} ${(o.typical_flavors || []).join(" ")}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((o) => `
+        <article class="kb-card ${!q ? `tree-depth-${Math.min(o._depth, 3)}` : ""}" id="kb_${esc(o.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(o.name_zh)}<span class="kb-en">${esc(o.name_en || "")}</span></h3>
+            <span class="kb-badge">${esc(levelZh[o.level] || o.level)}</span>
+          </div>
+          <div class="kb-meta">${esc(o._path_zh)}${o.altitude_range ? ` · 海拔 ${esc(o.altitude_range)}` : ""}</div>
+          <div class="kb-body">${esc(o.terroir_notes || "")}</div>
+          ${(o.typical_flavors || []).length ? `<div class="kb-tags">${o.typical_flavors.map((f) => `<span class="kb-tag">#${esc(f)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(o._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "producers") {
+      items = producers.filter((p) => !q || `${p.name_zh} ${p.name_en} ${p.story_notes} ${(p.highlights || []).join(" ")}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((p) => `
+        <article class="kb-card" id="kb_${esc(p.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(p.name_zh)}<span class="kb-en">${esc(p.name_en || "")}</span></h3>
+            <span class="kb-badge">${esc(ptypeZh[p.producer_type] || p.producer_type)}</span>
+          </div>
+          <div class="kb-meta">所属产地：${esc(p._origin_path || "未知")}</div>
+          <div class="kb-body">${esc(p.story_notes || "")}</div>
+          ${(p.highlights || []).length ? `<div class="kb-tags">${p.highlights.map((h) => `<span class="kb-tag">${esc(h)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(p._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "varieties") {
+      items = varieties.filter((v) => !q || `${v.canonical_name} ${v.name_en} ${(v.aliases || []).join(" ")} ${v.lineage_notes}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((v) => `
+        <article class="kb-card" id="kb_${esc(v.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(v.canonical_name)}<span class="kb-en">${esc(v.name_en || "")}</span></h3>
+            <span class="kb-badge">豆种</span>
+          </div>
+          <div class="kb-body">${esc(v.lineage_notes || "")}</div>
+          ${(v.typical_flavors || []).length ? `<div class="kb-tags">${v.typical_flavors.map((f) => `<span class="kb-tag">#${esc(f)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(v._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "processes") {
+      items = processes.filter((p) => !q || `${p.name_zh} ${p.name_en} ${p.method_notes} ${p.flavor_impact}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((p) => `
+        <article class="kb-card" id="kb_${esc(p.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(p.name_zh)}<span class="kb-en">${esc(p.name_en || "")}</span></h3>
+            <span class="kb-badge">${esc(p.category_zh || p.category)}</span>
+          </div>
+          <div class="kb-body">${esc(p.method_notes || "")}</div>
+          ${p.flavor_impact ? `<div class="kb-meta" style="color:var(--ink-soft)">杯中表现：${esc(p.flavor_impact)}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(p._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "roasters") {
+      items = [...roasters]
+        .sort((a, b) => (b._bean_ids.length - a._bean_ids.length) || a.canonical_name.localeCompare(b.canonical_name, "zh"))
+        .filter((r) => !q || `${r.canonical_name} ${(r.aliases || []).join(" ")} ${r.notes} ${(r.style_tags || []).join(" ")}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((r) => `
+        <article class="kb-card" id="kb_${esc(r.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(r.canonical_name)}</h3>
+            <span class="kb-badge">${r._bean_ids.length} 支${r._avg_ppg != null ? ` · 均价 ¥${r._avg_ppg.toFixed(2)}/g` : ""}</span>
+          </div>
+          <div class="kb-meta">${r.city ? `${esc(r.city)} · ` : ""}常用渠道：${esc((r.typical_channels || []).join(" / ") || "未知")}</div>
+          <div class="kb-body">${esc(r.notes || "")}</div>
+          ${(r.style_tags || []).length ? `<div class="kb-tags">${r.style_tags.map((s) => `<span class="kb-tag">${esc(s)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(r._bean_ids)}</div>
+        </article>`).join("");
+    }
+
+    document.getElementById("libCountMeta").textContent = `共 ${items.length} 条知识卡`;
+    if (!items.length) {
+      listEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1">没有找到匹配的知识词条。</div>`;
+    }
+
+    listEl.querySelectorAll(".bean-link-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        switchMainView("cards");
+        openBeanModal(chip.dataset.beanId, "front");
+      });
+    });
+
+    if (focusId) {
+      const target = document.getElementById(`kb_${focusId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("highlight-pulse");
+        setTimeout(() => target.classList.remove("highlight-pulse"), 2200);
+      }
+    }
+  }
+
+  function switchMainView(view) {
+    activeView = view;
+    document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
+    document.getElementById("view-cards").classList.toggle("active", view === "cards");
+    document.getElementById("view-library").classList.toggle("active", view === "library");
+  }
+
+  function jumpToKnowledge(tab, id) {
+    closeModal();
+    activeLib = tab;
+    document.getElementById("libSearch").value = "";
+    document.querySelectorAll(".lib-tab").forEach((t) => t.classList.toggle("active", t.dataset.lib === tab));
+    switchMainView("library");
+    renderLibrary(id);
+  }
+
+  // Event wiring
+  document.querySelectorAll(".nav-tab").forEach((t) => {
+    t.addEventListener("click", () => switchMainView(t.dataset.view));
+  });
+
+  document.getElementById("tierPills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn");
+    if (!btn) return;
+    if (btn.id === "repurchaseOnlyBtn") {
+      repurchaseOnly = !repurchaseOnly;
+      btn.classList.toggle("active", repurchaseOnly);
+    } else {
+      activeTier = btn.dataset.tier || "";
+      document.querySelectorAll("#tierPills .pill-btn:not(#repurchaseOnlyBtn)").forEach((p) => {
+        p.classList.toggle("active", (p.dataset.tier || "") === activeTier);
+      });
+    }
+    renderBeanCards();
+  });
+
+  ["beanSearch", "roasterFilter", "processFilter", "sortSelect"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", renderBeanCards);
+    document.getElementById(id).addEventListener("change", renderBeanCards);
+  });
+
+  document.querySelectorAll(".lib-tab").forEach((t) => {
+    t.addEventListener("click", () => {
+      activeLib = t.dataset.lib;
+      document.querySelectorAll(".lib-tab").forEach((x) => x.classList.toggle("active", x.dataset.lib === activeLib));
+      renderLibrary();
+    });
+  });
+
+  document.getElementById("libSearch").addEventListener("input", () => renderLibrary());
+  document.getElementById("btnSideFront").addEventListener("click", () => { modalSide = "front"; renderModalContent(); });
+  document.getElementById("btnSideBack").addEventListener("click", () => { modalSide = "back"; renderModalContent(); });
+  document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+  document.getElementById("beanModal").addEventListener("click", (e) => { if (e.target.id === "beanModal") closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  // Initial render
+  renderBeanCards();
+  renderLibrary();
+})();
+</script>
+</body>
+</html>

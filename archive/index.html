@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Coffee Journal — 豆卡馆 &amp; 风土图书馆</title>
+<style>
+  :root {
+    --bg: #F3EFE7;
+    --paper: #FAF7F0;
+    --paper-soft: #EFEAE0;
+    --ink: #191613;
+    --ink-soft: #5A534B;
+    --ink-muted: #8C8378;
+    --rule: #DDD5C7;
+    --rule-dark: #2A241F;
+    --font-serif: "Bitstream Charter", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "Noto Sans CJK SC", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --font-mono: "Noto Sans Mono CJK SC", "Menlo", "Consolas", "Courier 10 Pitch", monospace;
+    --radius: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* Minimalist Editorial Blog Header */
+  header.masthead {
+    padding: 48px 0 24px;
+    border-bottom: 1.5px solid var(--rule-dark);
+    margin-bottom: 28px;
+  }
+
+  .masthead-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .brand-sub {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .stats-line {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .stats-line strong {
+    color: var(--ink);
+  }
+
+  /* Main Two-Tab Blog Navigation */
+  nav.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 26px;
+  }
+
+  .nav-tab {
+    background: none;
+    border: none;
+    padding: 8px 2px 10px;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .nav-tab .tab-en {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .nav-tab:hover { color: var(--ink); }
+
+  /* Sections */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .search-input {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .search-input:focus { border-color: var(--ink); }
+
+  .filter-select {
+    padding: 10px 12px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .tier-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pill-btn {
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .pill-btn:hover:not(.active) {
+    border-color: var(--ink-soft);
+    color: var(--ink);
+  }
+
+  .result-meta {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Bean Card Grid (v3.0 Warm-White Risograph Front Cards) */
+  .bean-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .bean-card {
+    background: var(--paper);
+    border: 1px solid #DFD8CB;
+    box-shadow: 0 6px 20px rgba(25, 22, 19, 0.055);
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    min-height: 455px;
+  }
+
+  .bean-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(25, 22, 19, 0.11);
+  }
+
+  .bc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .bc-top-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .bc-hole {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #1B1816;
+  }
+
+  .bc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .bc-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .bc-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    min-height: 118px;
+  }
+
+  .bc-titles {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bc-roaster {
+    font-family: var(--font-serif);
+    font-size: 29px;
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    word-break: break-word;
+    margin-bottom: 6px;
+  }
+
+  .bc-name {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .bc-motif-wrap {
+    position: relative;
+    width: 102px;
+    height: 102px;
+    flex-shrink: 0;
+  }
+
+  .bc-motif-wrap svg.motif-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .bc-star {
+    position: absolute;
+    top: -10px;
+    left: -14px;
+    width: 48px;
+    height: 48px;
+    transform: rotate(-10deg);
+  }
+
+  .bc-rule {
+    height: 2px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .bc-origin-en {
+    font-family: var(--font-serif);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .bc-origin-zh {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .bc-terroir-line {
+    font-family: var(--font-serif);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+
+  .bc-stickers {
+    border: 1.2px solid var(--ink);
+    padding: 12px 10px;
+    min-height: 74px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 9px;
+    background: rgba(255, 255, 255, 0.35);
+    margin-bottom: 14px;
+  }
+
+  .bc-sticker {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 9px;
+    color: var(--ink);
+    box-shadow: 0 1.5px 0 rgba(25, 22, 19, 0.1);
+    line-height: 1.2;
+  }
+
+  .bc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    padding-top: 8px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .bc-rep-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .bc-rep-tag.yes {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Knowledge Library */
+  .lib-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .lib-tab {
+    padding: 8px 15px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .lib-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .lib-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .lib-list.tree-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .kb-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .kb-card.highlight-pulse {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(25, 22, 19, 0.14);
+  }
+
+  .kb-card.tree-depth-1 { margin-left: 24px; border-left: 3px solid #C8BFA9; }
+  .kb-card.tree-depth-2 { margin-left: 48px; border-left: 3px solid #D8D1C2; }
+  .kb-card.tree-depth-3 { margin-left: 72px; }
+
+  .kb-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .kb-title {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .kb-en {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-left: 8px;
+    font-weight: 400;
+  }
+
+  .kb-badge {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 2px 8px;
+    background: var(--paper-soft);
+    color: var(--ink-soft);
+    border-radius: 3px;
+  }
+
+  .kb-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .kb-body {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .kb-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .kb-tag {
+    font-size: 12px;
+    padding: 2px 9px;
+    background: var(--paper-soft);
+    color: var(--ink-soft);
+    border-radius: 3px;
+  }
+
+  .kb-beans {
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kb-beans-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .bean-link-chip {
+    background: none;
+    border: 1px solid var(--rule-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .bean-link-chip:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Modal / Drawer for Double-Sided Bean Detail */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 16, 14, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-shell {
+    background: var(--bg);
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .side-switch {
+    display: inline-flex;
+    background: var(--paper-soft);
+    padding: 3px;
+    border-radius: 999px;
+  }
+
+  .side-btn {
+    border: none;
+    background: none;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  .side-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .close-btn {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    padding: 24px;
+    align-items: start;
+  }
+
+  /* Live Card Preview inside Modal */
+  .modal-card-stage {
+    background: #171514;
+    padding: 18px;
+    border-radius: 6px;
+  }
+
+  .live-ticket {
+    background: var(--paper);
+    padding: 28px 26px 24px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Back Receipt Dot-Leader in Modal */
+  .dl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 18px 0 22px;
+  }
+
+  .dl-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .dl-k {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dl-k-en {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .dl-k-zh {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .dl-dots {
+    flex: 1;
+    min-width: 14px;
+    height: 13px;
+    border-bottom: 1.5px dotted #7A7167;
+  }
+
+  .dl-v {
+    flex-shrink: 0;
+    max-width: 60%;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dl-v-main {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .dl-v-sub {
+    font-size: 10.5px;
+    color: var(--ink-soft);
+  }
+
+  /* Right Narrative Column inside Modal */
+  .modal-detail-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .detail-section {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .detail-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .detail-text {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+
+  .kb-jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kb-jump-btn {
+    border: 1px solid var(--rule-dark);
+    background: var(--paper-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .kb-jump-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--ink-muted);
+    font-family: var(--font-serif);
+    font-size: 17px;
+  }
+
+  footer.site-footer {
+    margin-top: 64px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Responsive Breakpoints (Tablet & Mobile Phone) */
+  @media (max-width: 960px) {
+    .bean-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .modal-body { grid-template-columns: 1fr; }
+    .lib-list { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 0 14px 60px; }
+    header.masthead { padding: 28px 0 16px; margin-bottom: 20px; }
+    .nav-tab { font-size: 18px; }
+    .bean-grid { grid-template-columns: 1fr; gap: 16px; }
+    .bean-card { min-height: 410px; padding: 20px 18px 16px; }
+    .bc-roaster { font-size: 27px; }
+    .kb-card { padding: 18px 16px; }
+    .kb-card.tree-depth-1 { margin-left: 14px; }
+    .kb-card.tree-depth-2 { margin-left: 28px; }
+    .modal-backdrop { padding: 10px; align-items: flex-end; }
+    .modal-shell { max-height: 94vh; border-radius: 12px 12px 0 0; }
+    .modal-body { padding: 14px; gap: 14px; }
+    .modal-card-stage { padding: 12px; }
+    .live-ticket { padding: 20px 18px; min-height: 440px; }
+    .result-meta { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <h1 class="brand-title">Coffee Journal</h1>
+          <div class="brand-sub">手冲咖啡豆卡档案与个人风土图书馆</div>
+        </div>
+        <div class="stats-line" id="statsLine"></div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-tab active" data-view="cards">豆卡馆 <span class="tab-en">Archive</span></button>
+        <button class="nav-tab" data-view="library">图书馆 <span class="tab-en">Library</span></button>
+      </nav>
+    </header>
+
+    <!-- View 1: 豆卡馆 -->
+    <section id="view-cards" class="view-section active">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input id="beanSearch" class="search-input" type="search" placeholder="搜索豆名、烘焙商、产区、处理站、风味或碎碎念…" />
+          <select id="roasterFilter" class="filter-select"><option value="">全部烘焙商</option></select>
+          <select id="processFilter" class="filter-select"><option value="">全部处理法</option></select>
+          <select id="sortSelect" class="filter-select">
+            <option value="date_desc">按购入时间（最新）</option>
+            <option value="price_asc">按克价（低 → 高）</option>
+            <option value="price_desc">按克价（高 → 低）</option>
+          </select>
+        </div>
+        <div class="toolbar-row">
+          <div class="tier-pills" id="tierPills">
+            <button class="pill-btn active" data-tier="">全部档位</button>
+            <button class="pill-btn" data-tier="T1">T1 口粮 ≤¥0.20</button>
+            <button class="pill-btn" data-tier="T2">T2 进阶 ¥0.21–0.45</button>
+            <button class="pill-btn" data-tier="T3">T3 精品 ¥0.46–0.80</button>
+            <button class="pill-btn" data-tier="T4">T4 高阶 &gt;¥0.80</button>
+            <button class="pill-btn" id="repurchaseOnlyBtn" data-rep="1">★ 仅看会回购</button>
+          </div>
+          <div class="result-meta" id="beanCountMeta"></div>
+        </div>
+      </div>
+
+      <div class="bean-grid" id="beanGrid"></div>
+    </section>
+
+    <!-- View 2: 图书馆 -->
+    <section id="view-library" class="view-section">
+      <div class="toolbar">
+        <div class="lib-tabs" id="libTabs">
+          <button class="lib-tab active" data-lib="origins">产地风土</button>
+          <button class="lib-tab" data-lib="producers">处理站与庄园</button>
+          <button class="lib-tab" data-lib="varieties">咖啡品种</button>
+          <button class="lib-tab" data-lib="processes">处理方式</button>
+          <button class="lib-tab" data-lib="roasters">烘焙商图鉴</button>
+        </div>
+        <div class="toolbar-row">
+          <input id="libSearch" class="search-input" type="search" placeholder="在图书馆中检索词条、风土、工艺或烘焙商…" />
+          <div class="result-meta" id="libCountMeta"></div>
+        </div>
+      </div>
+      <div class="lib-list" id="libList"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>POUR-OVER PERSONAL VAULT · SINGLE-FILE ARCHIVE</span>
+      <span id="buildStamp"></span>
+    </footer>
+  </div>
+
+  <!-- Interactive Double-Sided Card Modal -->
+  <div class="modal-backdrop" id="beanModal" role="dialog" aria-modal="true">
+    <div class="modal-shell">
+      <div class="modal-bar">
+        <div class="side-switch">
+          <button class="side-btn active" id="btnSideFront">正面封面</button>
+          <button class="side-btn" id="btnSideBack">反面小票</button>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+const ARCHIVE_DATA = {"beans": [{"id": "202608-001", "bean_type": "single_origin", "product_name": "淡雪白桃", "display_title": "淡雪白桃", "roaster_id": "roaster_iris", "origin_id": "et", "producer_id": null, "lot_name": null, "variety_ids": ["var_74110"], "altitude_min": 1950, "altitude_max": 2150, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "中浅", "agtron": 89.2, "roast_date": null, "rest_days": 10, "flavor_notes": ["白桃"], "mouthfeel_notes": [], "weight_g": 100, "price_cny": 17.02, "purchase_channel": "抖音", "purchase_store_note": "IRISCOFFEE 直播间", "purchase_date": "2026-08-28", "story": null, "card_story": null, "rating": null, "repurchase": "会回购", "personal_note": "随便冲冲都能及格，回味甜感明显，整体表现不错、会考虑回购。", "brew_count": 0, "legacy_id": "1788663954461_toi1s80", "price_per_g": 0.1702, "price_per_100g": 17.0, "cost_per_cup_15g": 2.55, "price_tier": "T1", "search_key": "[IRIS COFFEE] 淡雪白桃 | 埃塞俄比亚 | 水洗 | 74110", "_theme": {"id": "apricot-sun", "svg": "peach_apricot.svg", "primary": "#E59C38", "secondary": "#C69FD8", "leaf": "#699173", "stickers": ["#F6D69E", "#E2CDE9", "#EFE8DC", "#F0BA77"]}, "_origin_zh": "埃塞俄比亚", "_origin_en": "Ethiopia", "_producer_zh": "", "_terroir_summary": "74110 · 水洗", "_channel_str": "抖音 · IRISCOFFEE 直播间", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚", "sub": "Ethiopia"}, {"en": "altitude", "zh": "海拔", "val": "1950–2150 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "74110", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#中浅烘", "sub": "Agtron #89.2"}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "IRIS COFFEE", "sub": "抖音 · IRISCOFFEE 直播间"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-08-28", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "100 g · ¥17.02", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.17 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥2.55"}], "_origin_chain_ids": ["et"], "_producer_ids": [], "_variety_ids": ["var_74110"], "_process_ids": ["proc_washed"]}, {"id": "202609-001", "bean_type": "single_origin", "product_name": "耶加雪菲 SOE", "display_title": "耶加雪菲 SOE", "roaster_id": "roaster_moorimoto", "origin_id": "et_yirgacheffe", "producer_id": null, "lot_name": null, "variety_ids": ["var_heirloom"], "altitude_min": 1950, "altitude_max": 2000, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "中", "agtron": null, "roast_date": "2026-09-06", "rest_days": 10, "flavor_notes": ["花香", "佛手柑", "柠檬柑橘"], "mouthfeel_notes": ["酸度柔和", "口感干净"], "weight_g": 100, "price_cny": 8.74, "purchase_channel": null, "purchase_store_note": null, "purchase_date": "2026-09-06", "story": null, "card_story": null, "rating": null, "repurchase": null, "personal_note": "酸度明亮，入口带一点酸和酒酿感，冰滴/长滴滤酸度高且明亮。", "brew_count": 0, "legacy_id": "1789052313120_vdsxq9n", "price_per_g": 0.0874, "price_per_100g": 8.7, "cost_per_cup_15g": 1.31, "price_tier": "T1", "search_key": "[moorimoto] 耶加雪菲 SOE | 埃塞俄比亚·耶加雪菲 | 水洗 | Heirloom 埃塞原生种", "_theme": {"id": "floral-botanical", "svg": "blossom.svg", "primary": "#558E74", "secondary": "#E7A384", "leaf": "#4A7D65", "stickers": ["#C6DFD2", "#F3CEBC", "#EFE8DC", "#A8CEBC"]}, "_origin_zh": "埃塞俄比亚 · 耶加雪菲", "_origin_en": "Ethiopia · Yirgacheffe", "_producer_zh": "", "_terroir_summary": "Heirloom 埃塞原生种 · 水洗", "_channel_str": "", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 耶加雪菲", "sub": "Ethiopia · Yirgacheffe"}, {"en": "altitude", "zh": "海拔", "val": "1950–2000 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "Heirloom 埃塞原生种", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#中烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "moorimoto", "sub": ""}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-09-06", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "100 g · ¥8.74", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.09 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥1.31"}], "_origin_chain_ids": ["et", "et_yirgacheffe"], "_producer_ids": [], "_variety_ids": ["var_heirloom"], "_process_ids": ["proc_washed"]}, {"id": "202609-002", "bean_type": "blend", "product_name": "野地温泉", "display_title": "野地温泉", "roaster_id": "roaster_xiaofeiji", "origin_id": null, "producer_id": null, "lot_name": null, "variety_ids": [], "altitude_min": null, "altitude_max": null, "harvest_period": null, "process_id": null, "blend_components": [{"origin_id": "et", "origin_label": "埃塞俄比亚", "producer_id": null, "process_id": "proc_anaerobic_natural", "variety_ids": ["var_heirloom", "var_sl28", "var_sl32", "var_catimor", "var_typica"], "altitude_min": 1750, "altitude_max": null, "ratio_pct": null}, {"origin_id": "co", "origin_label": "哥伦比亚", "producer_id": null, "process_id": "proc_washed", "variety_ids": ["var_caturra"], "altitude_min": 1670, "altitude_max": null, "ratio_pct": null}, {"origin_id": "cn_yunnan", "origin_label": "中国·云南", "producer_id": null, "process_id": "proc_washed", "variety_ids": ["var_catimor"], "altitude_min": 1450, "altitude_max": null, "ratio_pct": null}], "roast_level": "中", "agtron": null, "roast_date": "2026-09-04", "rest_days": 12, "flavor_notes": ["橙花", "红糖吐司", "黑布林李子", "生可可"], "mouthfeel_notes": [], "weight_g": 200, "price_cny": 21.24, "purchase_channel": "淘宝", "purchase_store_note": null, "purchase_date": "2026-09-11", "story": "三产国拼配意式豆（埃塞俄比亚、哥伦比亚、云南），官方标称黑咖风味为橙花、红糖吐司、黑布林李子与生可可。", "card_story": "三产国拼配意式豆（埃塞/哥伦比亚/云南），官方黑咖风味指向橙花、红糖吐司、黑布林李子与生可可。", "rating": null, "repurchase": null, "personal_note": "刚学手冲时没看清买成了意式豆；手冲略有甜感，有时酸感偏高、甜度不够。", "brew_count": 0, "legacy_id": "1789437485985_qx2hjrd", "price_per_g": 0.1062, "price_per_100g": 10.6, "cost_per_cup_15g": 1.59, "price_tier": "T1", "search_key": "[小飞机咖啡] 野地温泉 | 埃塞俄比亚+哥伦比亚+中国·云南拼配", "_theme": {"id": "apple-vermilion", "svg": "apple.svg", "primary": "#DC4C35", "secondary": "#94C3AA", "leaf": "#618E74", "stickers": ["#F3BDB4", "#CDE3D6", "#EFE7DA", "#EAB88C"]}, "_origin_zh": "埃塞俄比亚 × 哥伦比亚 × 中国 手冲拼配", "_origin_en": "Ethiopia × Colombia × China · BLEND", "_producer_zh": "", "_terroir_summary": "埃塞俄比亚 / 哥伦比亚 / 中国·云南", "_channel_str": "淘宝", "_receipt_rows": [{"en": "blend 01", "zh": "拼配成分 01", "val": "埃塞俄比亚", "sub": "Heirloom / SL28 / SL32 / 卡蒂姆 / 铁皮卡 · 厌氧日晒 · 1750 m"}, {"en": "blend 02", "zh": "拼配成分 02", "val": "哥伦比亚", "sub": "卡杜拉 · 水洗 · 1670 m"}, {"en": "blend 03", "zh": "拼配成分 03", "val": "中国·云南", "sub": "卡蒂姆 · 水洗 · 1450 m"}, {"en": "roast profile", "zh": "烘焙度", "val": "#中烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "小飞机咖啡", "sub": "淘宝"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-09-04", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "200 g · ¥21.24", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.11 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥1.59"}], "_origin_chain_ids": ["co", "et", "cn", "cn_yunnan"], "_producer_ids": [], "_variety_ids": ["var_heirloom", "var_sl28", "var_sl32", "var_catimor", "var_typica", "var_caturra"], "_process_ids": ["proc_anaerobic_natural", "proc_washed"]}, {"id": "202609-003", "bean_type": "single_origin", "product_name": "花魁 SOE", "display_title": "花魁 SOE", "roaster_id": "roaster_ye", "origin_id": "et", "producer_id": null, "lot_name": null, "variety_ids": [], "altitude_min": null, "altitude_max": null, "harvest_period": null, "process_id": "proc_natural", "blend_components": [], "roast_level": "中深", "agtron": null, "roast_date": "2026-09-14", "rest_days": 7, "flavor_notes": ["花香", "水蜜桃", "红酒"], "mouthfeel_notes": [], "weight_g": 227, "price_cny": 25.42, "purchase_channel": null, "purchase_store_note": null, "purchase_date": "2026-09-15", "story": null, "card_story": null, "rating": null, "repurchase": "不回购", "personal_note": "刚入门时不懂 SOE（意式单品）和手冲豆的区别买错了；手冲表现一般，降温后杂味多、容易苦。", "brew_count": 0, "legacy_id": "1789810885313_r3porvs", "price_per_g": 0.112, "price_per_100g": 11.2, "cost_per_cup_15g": 1.68, "price_tier": "T1", "search_key": "[YE COFFEE] 花魁 SOE | 埃塞俄比亚 | 日晒", "_theme": {"id": "floral-botanical", "svg": "blossom.svg", "primary": "#558E74", "secondary": "#E7A384", "leaf": "#4A7D65", "stickers": ["#C6DFD2", "#F3CEBC", "#EFE8DC", "#A8CEBC"]}, "_origin_zh": "埃塞俄比亚", "_origin_en": "Ethiopia", "_producer_zh": "", "_terroir_summary": "日晒", "_channel_str": "", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚", "sub": "Ethiopia"}, {"en": "process", "zh": "处理方式", "val": "日晒", "sub": "Natural"}, {"en": "roast profile", "zh": "烘焙度", "val": "#中深烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "YE COFFEE", "sub": ""}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-09-14", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "227 g · ¥25.42", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.11 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥1.68"}], "_origin_chain_ids": ["et"], "_producer_ids": [], "_variety_ids": [], "_process_ids": ["proc_natural"]}, {"id": "202609-004", "bean_type": "single_origin", "product_name": "话梅糖", "display_title": "话梅糖", "roaster_id": "roaster_iris", "origin_id": "rw_north_gicumbi", "producer_id": "prod_nova", "lot_name": "NOVA", "variety_ids": ["var_bourbon"], "altitude_min": 1800, "altitude_max": 2000, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "浅", "agtron": 95, "roast_date": "2026-09-19", "rest_days": 5, "flavor_notes": ["富士苹果", "黑话梅", "黑色水果", "黑巧克力", "焦糖"], "mouthfeel_notes": ["甜感足", "风味清澈干净"], "weight_g": 100, "price_cny": 13.93, "purchase_channel": "抖音", "purchase_store_note": null, "purchase_date": "2026-09-19", "story": "来自卢旺达北部吉昆比县 1800–2000m 火山山区的全女性运营庄园 Nova Coffee，集种植、处理与出口于一体，获 UTZ 与雨林联盟认证；庄园红波旁日晒曾以 91.86 分斩获 2024 Best of Rwanda 第一名。水洗批次清澈干净，带有深色水果、富士苹果与黑话梅焦糖甜感。", "card_story": "卢旺达北部全女性运营庄园 Nova Coffee（2024 Best of Rwanda 冠军庄园），1800–2000m 火山红土孕育的水洗波旁，清澈干净且带深色水果与黑话梅焦糖甜。", "rating": null, "repurchase": null, "personal_note": "配 pd 巧克力司康赞，整体发挥稳定、好甜。", "brew_count": 0, "legacy_id": "1789915703870_fdu12d0", "price_per_g": 0.1393, "price_per_100g": 13.9, "cost_per_cup_15g": 2.09, "price_tier": "T1", "search_key": "[IRIS COFFEE] 话梅糖 | 卢旺达·北部省·吉昆比县 | 水洗 | 波旁", "_theme": {"id": "apple-vermilion", "svg": "apple.svg", "primary": "#DC4C35", "secondary": "#94C3AA", "leaf": "#618E74", "stickers": ["#F3BDB4", "#CDE3D6", "#EFE7DA", "#EAB88C"]}, "_origin_zh": "卢旺达 · 北部省 · 吉昆比县", "_origin_en": "Rwanda · Northern Province · Gicumbi", "_producer_zh": "NOVA Coffee 庄园", "_terroir_summary": "NOVA Coffee 庄园 · 波旁 · 水洗", "_channel_str": "抖音", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "卢旺达 · 北部省 · 吉昆比县", "sub": "Rwanda · Northern Province · Gicumbi"}, {"en": "station", "zh": "处理站 / 庄园", "val": "NOVA Coffee 庄园", "sub": "Nova Coffee Estate"}, {"en": "lot", "zh": "批次名", "val": "NOVA", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "1800–2000 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "波旁", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#浅烘", "sub": "Agtron #95"}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "IRIS COFFEE", "sub": "抖音"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-09-19", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "100 g · ¥13.93", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.14 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥2.09"}], "_origin_chain_ids": ["rw_north", "rw_north_gicumbi", "rw"], "_producer_ids": ["prod_nova"], "_variety_ids": ["var_bourbon"], "_process_ids": ["proc_washed"]}, {"id": "202609-005", "bean_type": "single_origin", "product_name": "格拉纳瑰夏 SOE", "display_title": "格拉纳瑰夏 SOE", "roaster_id": "roaster_flying_hippo", "origin_id": "et_guji", "producer_id": "prod_gelana", "lot_name": "Gelana", "variety_ids": ["var_geisha"], "altitude_min": null, "altitude_max": null, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "中浅", "agtron": null, "roast_date": "2026-08-31", "rest_days": 14, "flavor_notes": ["红莓", "柑橘", "可可", "香料"], "mouthfeel_notes": ["甜香"], "weight_g": 50, "price_cny": 16, "purchase_channel": "京东", "purchase_store_note": null, "purchase_date": "2026-09-21", "story": null, "card_story": null, "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1790117201718_exxkbdr", "price_per_g": 0.32, "price_per_100g": 32.0, "cost_per_cup_15g": 4.8, "price_tier": "T2", "search_key": "[FLYING HIPPO] 格拉纳瑰夏 SOE | 埃塞俄比亚·古吉 | 水洗 | 瑰夏", "_theme": {"id": "berry-rose", "svg": "berry_cluster.svg", "primary": "#C84968", "secondary": "#EBB962", "leaf": "#6B8F71", "stickers": ["#EBB4C2", "#F5DDA9", "#EFE8DC", "#DC8A9F"]}, "_origin_zh": "埃塞俄比亚 · 古吉", "_origin_en": "Ethiopia · Guji", "_producer_zh": "Gelana 格拉纳庄园", "_terroir_summary": "Gelana 格拉纳庄园 · 瑰夏 · 水洗", "_channel_str": "京东", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 古吉", "sub": "Ethiopia · Guji"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Gelana 格拉纳庄园", "sub": "Gelana Estate"}, {"en": "lot", "zh": "批次名", "val": "Gelana", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "瑰夏", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#中浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "FLYING HIPPO", "sub": "京东"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-08-31", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "50 g · ¥16", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.32 / g", "sub": "T2 进阶日常档 · 15g 单杯 ¥4.80"}], "_origin_chain_ids": ["et_guji", "et"], "_producer_ids": ["prod_gelana"], "_variety_ids": ["var_geisha"], "_process_ids": ["proc_washed"]}, {"id": "202609-006", "bean_type": "single_origin", "product_name": "水洗希尔达", "display_title": "水洗希尔达", "roaster_id": "roaster_bigsur", "origin_id": "et", "producer_id": "prod_testi", "lot_name": "希尔达 Sewda", "variety_ids": ["var_heirloom"], "altitude_min": 1900, "altitude_max": 2100, "harvest_period": "25/26", "process_id": "proc_washed", "blend_components": [], "roast_level": "中浅", "agtron": null, "roast_date": "2026-09-22", "rest_days": 34, "flavor_notes": ["玉兰花", "水蜜桃", "佛手柑", "青柠", "西瓜汁"], "mouthfeel_notes": ["甜感与重量感高", "body扎实紧致", "触感细腻干净"], "weight_g": 150, "price_cny": 88, "purchase_channel": "线下门店", "purchase_store_note": "BIG SUR 门店", "purchase_date": "2026-09-26", "story": "2026 年 BIG SUR 埃塞产地行，在 Testi 精心准备的 28 支高水准水洗埃塞盲测中再次脱颖而出入选新产季豆单。延续希尔达标志性的优雅玉兰花香与甜美杏桃，今年甜感与重量感更上一层楼，兼具上扬明亮酸质与扎实紧致的细腻质感。", "card_story": "BIG SUR 2026 埃塞产地行从 Testi 28 支水洗盲测中精选入单。玉兰花香扑鼻，兼具上扬明亮酸质、沁心甜感与紧致细腻的扎实 body。", "rating": null, "repurchase": null, "personal_note": "冲对了的时候好甜（5★）；研磨过细容易下水慢导致风味偏淡。", "brew_count": 0, "legacy_id": "1791413269832_za0gbbm", "price_per_g": 0.5867, "price_per_100g": 58.7, "cost_per_cup_15g": 8.8, "price_tier": "T3", "search_key": "[BIG SUR] 水洗希尔达 | 埃塞俄比亚 | 水洗 | Heirloom 埃塞原生种 | 25/26", "_theme": {"id": "floral-botanical", "svg": "blossom.svg", "primary": "#558E74", "secondary": "#E7A384", "leaf": "#4A7D65", "stickers": ["#C6DFD2", "#F3CEBC", "#EFE8DC", "#A8CEBC"]}, "_origin_zh": "埃塞俄比亚", "_origin_en": "Ethiopia", "_producer_zh": "Testi 处理站体系", "_terroir_summary": "Testi 处理站体系 · Heirloom 埃塞原生种 · 水洗", "_channel_str": "线下门店 · BIG SUR 门店", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚", "sub": "Ethiopia"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Testi 处理站体系", "sub": "Testi Coffee / Trading"}, {"en": "lot", "zh": "批次名", "val": "希尔达 Sewda", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "1900–2100 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "Heirloom 埃塞原生种", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "harvest", "zh": "采收季", "val": "25/26", "sub": ""}, {"en": "roast profile", "zh": "烘焙度", "val": "#中浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "BIG SUR", "sub": "线下门店 · BIG SUR 门店"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-09-22", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "150 g · ¥88", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.59 / g", "sub": "T3 精品微批档 · 15g 单杯 ¥8.80"}], "_origin_chain_ids": ["et"], "_producer_ids": ["prod_testi"], "_variety_ids": ["var_heirloom"], "_process_ids": ["proc_washed"]}, {"id": "202609-007", "bean_type": "single_origin", "product_name": "日晒马森秋", "display_title": "日晒马森秋", "roaster_id": "roaster_bigsur", "origin_id": "et_sidama_arbegona", "producer_id": "prod_yaye_testi", "lot_name": "Masincho Premium", "variety_ids": ["var_74158"], "altitude_min": 2300, "altitude_max": 2300, "harvest_period": "2026-01", "process_id": "proc_natural", "blend_components": [], "roast_level": "浅", "agtron": null, "roast_date": "2026-09-24", "rest_days": 34, "flavor_notes": ["杏桃", "桃子果肉", "甜橙", "苹果汁"], "mouthfeel_notes": [], "weight_g": 150, "price_cny": 88, "purchase_channel": "线下门店", "purchase_store_note": "BIG SUR 线下", "purchase_date": "2026-09-26", "story": "25/26 新产季 2026 年 1 月采收，来自西达玛阿贝格纳 2300m 超高海拔的 Masincho Premium 微批次，由 Yaye-Testi 处理站以精致日晒处理单一原生种 74158，呈现饱满的杏桃果肉与甜橙苹果汁调性。", "card_story": "西达玛阿贝格纳 2300m 超高海拔 25/26 新产季微批次，Yaye-Testi 处理站日晒单一原生种 74158，满口杏桃果肉与甜橙苹果汁。", "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1791897591851_5lltnb5", "price_per_g": 0.5867, "price_per_100g": 58.7, "cost_per_cup_15g": 8.8, "price_tier": "T3", "search_key": "[BIG SUR] 日晒马森秋 | 埃塞俄比亚·西达玛·阿贝格纳 | 日晒 | 74158 | 2026-01", "_theme": {"id": "apricot-sun", "svg": "peach_apricot.svg", "primary": "#E59C38", "secondary": "#C69FD8", "leaf": "#699173", "stickers": ["#F6D69E", "#E2CDE9", "#EFE8DC", "#F0BA77"]}, "_origin_zh": "埃塞俄比亚 · 西达玛 · 阿贝格纳", "_origin_en": "Ethiopia · Sidama · Arbegona", "_producer_zh": "Yaye-Testi 处理站", "_terroir_summary": "Yaye-Testi 处理站 · 74158 · 日晒", "_channel_str": "线下门店 · BIG SUR", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 西达玛 · 阿贝格纳", "sub": "Ethiopia · Sidama · Arbegona"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Yaye-Testi 处理站", "sub": "Yaye-Testi Washing Station"}, {"en": "lot", "zh": "批次名", "val": "Masincho Premium", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "2300 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "74158", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "日晒", "sub": "Natural"}, {"en": "harvest", "zh": "采收季", "val": "2026-01", "sub": ""}, {"en": "roast profile", "zh": "烘焙度", "val": "#浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "BIG SUR", "sub": "线下门店 · BIG SUR"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-09-24", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "150 g · ¥88", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.59 / g", "sub": "T3 精品微批档 · 15g 单杯 ¥8.80"}], "_origin_chain_ids": ["et_sidama", "et", "et_sidama_arbegona"], "_producer_ids": ["prod_yaye_testi"], "_variety_ids": ["var_74158"], "_process_ids": ["proc_natural"]}, {"id": "202610-001", "bean_type": "single_origin", "product_name": "米兰西瓜", "display_title": "米兰西瓜", "roaster_id": "roaster_riguangcheng", "origin_id": "co_risaralda_pereira", "producer_id": "prod_finca_milan", "lot_name": "东京 Glitch 同款", "variety_ids": ["var_caturra"], "altitude_min": 1500, "altitude_max": 1650, "harvest_period": null, "process_id": "proc_nitrogen_ferm", "blend_components": [], "roast_level": "中浅", "agtron": null, "roast_date": "2026-09-30", "rest_days": 17, "flavor_notes": ["西瓜", "哈密瓜", "葡萄", "石榴"], "mouthfeel_notes": [], "weight_g": 100, "price_cny": 95, "purchase_channel": "线下门店", "purchase_store_note": "日光城线下", "purchase_date": "2026-10-03", "story": "出自哥伦比亚里萨拉尔达省佩雷拉 Finca Milán（米兰庄园，1500–1650m），东京 Glitch 同款明星卡杜拉批次。采用庄园标志性的氮气定向培养发酵（Nitro Culturing Washed）工艺，带来炸裂的西瓜、哈密瓜、葡萄与石榴香气。", "card_story": "哥伦比亚里萨拉尔达 Finca Milán（1500–1650m）卡杜拉，东京 Glitch 同款氮气培养发酵批次，西瓜与哈密瓜果香辨识度拉满。", "rating": null, "repurchase": null, "personal_note": "线下购入，很贵但确实好喝、西瓜味很足；不过后来了解属于高干预培养发酵，有点介意类似增味豆的风格。", "brew_count": 0, "legacy_id": "1791897664282_yq8vc7t", "price_per_g": 0.95, "price_per_100g": 95.0, "cost_per_cup_15g": 14.25, "price_tier": "T4", "search_key": "[日光城] 米兰西瓜 | 哥伦比亚·里萨拉尔达·佩雷拉 | 氮气定向发酵 | 卡杜拉", "_theme": {"id": "melon-pop", "svg": "melon_slice.svg", "primary": "#DF5548", "secondary": "#78B494", "leaf": "#5B9476", "stickers": ["#F4B8B1", "#CBE4D6", "#EFE8DB", "#E5887E"]}, "_origin_zh": "哥伦比亚 · 里萨拉尔达 · 佩雷拉", "_origin_en": "Colombia · Risaralda · Pereira", "_producer_zh": "Finca Milán 米兰庄园", "_terroir_summary": "Finca Milán 米兰庄园 · 卡杜拉 · 氮气定向发酵", "_channel_str": "线下门店 · 日光城", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "哥伦比亚 · 里萨拉尔达 · 佩雷拉", "sub": "Colombia · Risaralda · Pereira"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Finca Milán 米兰庄园", "sub": "Finca Milán"}, {"en": "lot", "zh": "批次名", "val": "东京 Glitch 同款", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "1500–1650 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "卡杜拉", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "氮气定向发酵", "sub": "Nitrogen Directed Fermentation"}, {"en": "roast profile", "zh": "烘焙度", "val": "#中浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "日光城", "sub": "青岛 · 线下门店 · 日光城"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-09-30", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "100 g · ¥95", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.95 / g", "sub": "T4 高阶赏味档 · 15g 单杯 ¥14.25"}], "_origin_chain_ids": ["co", "co_risaralda", "co_risaralda_pereira"], "_producer_ids": ["prod_finca_milan"], "_variety_ids": ["var_caturra"], "_process_ids": ["proc_nitrogen_ferm"]}, {"id": "202610-002", "bean_type": "single_origin", "product_name": "杏桃软糖", "display_title": "杏桃软糖", "roaster_id": "roaster_pincle", "origin_id": "et_guji", "producer_id": null, "lot_name": null, "variety_ids": [], "altitude_min": 2350, "altitude_max": 2350, "harvest_period": "25/26", "process_id": "proc_natural", "blend_components": [], "roast_level": "浅", "agtron": null, "roast_date": "2026-10-09", "rest_days": 15, "flavor_notes": ["杏桃", "黄糖", "红茶"], "mouthfeel_notes": ["果肉饱满"], "weight_g": 120, "price_cny": 49.39, "purchase_channel": "淘宝", "purchase_store_note": null, "purchase_date": "2026-10-11", "story": "26 产季埃塞古吉 2350m 高海拔日晒浅烘，主打一咬一口果肉饱满的杏桃软糖感，收尾带黄糖与红茶甜韵。", "card_story": "26 产季古吉 2350m 高海拔日晒，像咬下一口果肉饱满的杏桃软糖，尾韵带黄糖与红茶感。", "rating": null, "repurchase": null, "personal_note": "酸，很有辨识度的典型埃塞味。", "brew_count": 0, "legacy_id": "1791897528298_jcpxh7f", "price_per_g": 0.4116, "price_per_100g": 41.2, "cost_per_cup_15g": 6.17, "price_tier": "T2", "search_key": "[PINCLE] 杏桃软糖 | 埃塞俄比亚·古吉 | 日晒 | 25/26", "_theme": {"id": "apricot-sun", "svg": "peach_apricot.svg", "primary": "#E59C38", "secondary": "#C69FD8", "leaf": "#699173", "stickers": ["#F6D69E", "#E2CDE9", "#EFE8DC", "#F0BA77"]}, "_origin_zh": "埃塞俄比亚 · 古吉", "_origin_en": "Ethiopia · Guji", "_producer_zh": "", "_terroir_summary": "日晒", "_channel_str": "淘宝", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 古吉", "sub": "Ethiopia · Guji"}, {"en": "altitude", "zh": "海拔", "val": "2350 masl", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "日晒", "sub": "Natural"}, {"en": "harvest", "zh": "采收季", "val": "25/26", "sub": ""}, {"en": "roast profile", "zh": "烘焙度", "val": "#浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "PINCLE", "sub": "淘宝"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-10-09", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "120 g · ¥49.39", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.41 / g", "sub": "T2 进阶日常档 · 15g 单杯 ¥6.17"}], "_origin_chain_ids": ["et_guji", "et"], "_producer_ids": [], "_variety_ids": [], "_process_ids": ["proc_natural"]}, {"id": "202610-003", "bean_type": "single_origin", "product_name": "Gedeb 74110", "display_title": "Gedeb 74110", "roaster_id": "roaster_hechuan", "origin_id": "et_yirgacheffe_gedeb", "producer_id": null, "lot_name": null, "variety_ids": ["var_74110"], "altitude_min": 2349, "altitude_max": 2349, "harvest_period": "2026-01", "process_id": "proc_washed", "blend_components": [], "roast_level": "浅", "agtron": 97, "roast_date": "2026-10-21", "rest_days": 14, "flavor_notes": ["细腻花朵", "甜橙", "蜂蜜"], "mouthfeel_notes": [], "weight_g": 100, "price_cny": 29.95, "purchase_channel": "淘宝", "purchase_store_note": "淘宝店铺", "purchase_date": "2026-10-22", "story": "2026 年 1 月采收于耶加雪菲格德布 2349m 超高海拔的单一 74110 水洗批次，浅烘至 Agtron 97。官方建议养豆 20–30 天，用 V60 93–95℃、1:16–17 萃取细腻花朵与甜橙蜂蜜感。", "card_story": "耶加雪菲格德布 2349m 超高海拔 2026.01 新采收水洗 74110，浅烘 Agtron 97，呈现细腻花朵、甜橙与蜂蜜甜感。", "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1792795891181_kjoypaw", "price_per_g": 0.2995, "price_per_100g": 29.9, "cost_per_cup_15g": 4.49, "price_tier": "T2", "search_key": "[河川水流] Gedeb 74110 | 埃塞俄比亚·耶加雪菲·格德布 | 水洗 | 74110 | 2026-01", "_theme": {"id": "floral-botanical", "svg": "blossom.svg", "primary": "#558E74", "secondary": "#E7A384", "leaf": "#4A7D65", "stickers": ["#C6DFD2", "#F3CEBC", "#EFE8DC", "#A8CEBC"]}, "_origin_zh": "埃塞俄比亚 · 耶加雪菲 · 格德布", "_origin_en": "Ethiopia · Yirgacheffe · Gedeb", "_producer_zh": "", "_terroir_summary": "74110 · 水洗", "_channel_str": "淘宝店铺", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 耶加雪菲 · 格德布", "sub": "Ethiopia · Yirgacheffe · Gedeb"}, {"en": "altitude", "zh": "海拔", "val": "2349 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "74110", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "harvest", "zh": "采收季", "val": "2026-01", "sub": ""}, {"en": "roast profile", "zh": "烘焙度", "val": "#浅烘", "sub": "Agtron #97"}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "河川水流", "sub": "淘宝店铺"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-10-21", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "100 g · ¥29.95", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.30 / g", "sub": "T2 进阶日常档 · 15g 单杯 ¥4.49"}], "_origin_chain_ids": ["et", "et_yirgacheffe", "et_yirgacheffe_gedeb"], "_producer_ids": [], "_variety_ids": ["var_74110"], "_process_ids": ["proc_washed"]}, {"id": "202610-004", "bean_type": "single_origin", "product_name": "辛鹿花野（极浅）", "display_title": "辛鹿花野（极浅）", "roaster_id": "roaster_xinlu", "origin_id": "et_guji_uraga", "producer_id": "prod_lecho", "lot_name": "TOH 双冠军 · Lecho", "variety_ids": ["var_heirloom"], "altitude_min": 2200, "altitude_max": 2500, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "极浅", "agtron": null, "roast_date": "2026-10-28", "rest_days": 14, "flavor_notes": ["水蜜桃", "蔓越莓", "玫瑰花"], "mouthfeel_notes": [], "weight_g": 92, "price_cny": 24.29, "purchase_channel": null, "purchase_store_note": null, "purchase_date": "2026-10-30", "story": "来自古吉乌拉嘎（Uraga）Lecho（荔秋）处理站 2200–2500m 超高海拔的 TOH 双冠军水洗批次（极浅烘焙版），更突出清扬的玫瑰花香与蔓越莓果酸。", "card_story": "古吉乌拉嘎 Lecho 处理站 2200–2500m 超高海拔 TOH 双冠军水洗极浅烘，突出水蜜桃、蔓越莓与玫瑰花香。", "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1793746073282_p1mn3o6", "price_per_g": 0.264, "price_per_100g": 26.4, "cost_per_cup_15g": 3.96, "price_tier": "T2", "search_key": "[辛鹿] 辛鹿花野（极浅） | 埃塞俄比亚·古吉·乌拉嘎 | 水洗 | Heirloom 埃塞原生种", "_theme": {"id": "apricot-sun", "svg": "peach_apricot.svg", "primary": "#E59C38", "secondary": "#C69FD8", "leaf": "#699173", "stickers": ["#F6D69E", "#E2CDE9", "#EFE8DC", "#F0BA77"]}, "_origin_zh": "埃塞俄比亚 · 古吉 · 乌拉嘎", "_origin_en": "Ethiopia · Guji · Uraga", "_producer_zh": "Lecho（荔秋）处理站", "_terroir_summary": "Lecho（荔秋）处理站 · Heirloom 埃塞原生种 · 水洗", "_channel_str": "", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 古吉 · 乌拉嘎", "sub": "Ethiopia · Guji · Uraga"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Lecho（荔秋）处理站", "sub": "Lecho Washing Station"}, {"en": "lot", "zh": "批次名", "val": "TOH 双冠军 · Lecho", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "2200–2500 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "Heirloom 埃塞原生种", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#极浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "辛鹿", "sub": ""}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-10-28", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "92 g · ¥24.29", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.26 / g", "sub": "T2 进阶日常档 · 15g 单杯 ¥3.96"}], "_origin_chain_ids": ["et_guji", "et", "et_guji_uraga"], "_producer_ids": ["prod_lecho"], "_variety_ids": ["var_heirloom"], "_process_ids": ["proc_washed"]}, {"id": "202610-005", "bean_type": "single_origin", "product_name": "辛鹿花野（浅度）", "display_title": "辛鹿花野（浅度）", "roaster_id": "roaster_xinlu", "origin_id": "et_guji_uraga", "producer_id": "prod_lecho", "lot_name": "TOH 双冠军 · Lecho", "variety_ids": ["var_heirloom"], "altitude_min": 2200, "altitude_max": 2500, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "浅", "agtron": null, "roast_date": "2026-10-28", "rest_days": 14, "flavor_notes": ["水蜜桃", "覆盆子", "花蜜"], "mouthfeel_notes": [], "weight_g": 92, "price_cny": 24.29, "purchase_channel": null, "purchase_store_note": null, "purchase_date": "2026-10-30", "story": "来自古吉乌拉嘎（Uraga）Lecho（荔秋）处理站 2200–2500m 超高海拔的 TOH 双冠军水洗批次（浅度烘焙版），呈现水蜜桃、覆盆子与甜润花蜜风味。", "card_story": "古吉乌拉嘎 Lecho 处理站 2200–2500m 超高海拔 TOH 双冠军水洗浅烘，水蜜桃、覆盆子与花蜜甜润交织。", "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1793746702966_j5uk827", "price_per_g": 0.264, "price_per_100g": 26.4, "cost_per_cup_15g": 3.96, "price_tier": "T2", "search_key": "[辛鹿] 辛鹿花野（浅度） | 埃塞俄比亚·古吉·乌拉嘎 | 水洗 | Heirloom 埃塞原生种", "_theme": {"id": "apricot-sun", "svg": "peach_apricot.svg", "primary": "#E59C38", "secondary": "#C69FD8", "leaf": "#699173", "stickers": ["#F6D69E", "#E2CDE9", "#EFE8DC", "#F0BA77"]}, "_origin_zh": "埃塞俄比亚 · 古吉 · 乌拉嘎", "_origin_en": "Ethiopia · Guji · Uraga", "_producer_zh": "Lecho（荔秋）处理站", "_terroir_summary": "Lecho（荔秋）处理站 · Heirloom 埃塞原生种 · 水洗", "_channel_str": "", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 古吉 · 乌拉嘎", "sub": "Ethiopia · Guji · Uraga"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Lecho（荔秋）处理站", "sub": "Lecho Washing Station"}, {"en": "lot", "zh": "批次名", "val": "TOH 双冠军 · Lecho", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "2200–2500 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "Heirloom 埃塞原生种", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "辛鹿", "sub": ""}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-10-28", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "92 g · ¥24.29", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.26 / g", "sub": "T2 进阶日常档 · 15g 单杯 ¥3.96"}], "_origin_chain_ids": ["et_guji", "et", "et_guji_uraga"], "_producer_ids": ["prod_lecho"], "_variety_ids": ["var_heirloom"], "_process_ids": ["proc_washed"]}, {"id": "202611-001", "bean_type": "single_origin", "product_name": "花魁 11 定制日晒", "display_title": "花魁 11 定制日晒", "roaster_id": "roaster_quinn", "origin_id": "et_guji_hambela", "producer_id": "prod_buku_abel", "lot_name": "花魁 11 定制批次", "variety_ids": ["var_heirloom"], "altitude_min": 2200, "altitude_max": 2350, "harvest_period": null, "process_id": "proc_natural", "blend_components": [], "roast_level": "中浅", "agtron": 85, "roast_date": "2026-11-02", "rest_days": 15, "flavor_notes": ["玫瑰花", "草莓糖", "水蜜桃", "沙糖橘"], "mouthfeel_notes": [], "weight_g": 100, "price_cny": 18.87, "purchase_channel": "小程序", "purchase_store_note": "萃趣", "purchase_date": "2026-11-02", "story": "出自古吉罕贝拉 2200–2350m 核心产区 Buku Abel 处理站的经典花魁系列定制日晒批次，甜美的玫瑰花、草莓糖与水蜜桃沙糖橘风味表现讨喜。", "card_story": "古吉罕贝拉 Buku Abel 处理站 2200–2350m 定制日晒花魁 11，玫瑰花、草莓糖与水蜜桃沙糖橘甜香拉满。", "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1793886291483_1f0saep", "price_per_g": 0.1887, "price_per_100g": 18.9, "cost_per_cup_15g": 2.83, "price_tier": "T1", "search_key": "[Quinn coffee] 花魁 11 定制日晒 | 埃塞俄比亚·古吉·罕贝拉 | 日晒 | Heirloom 埃塞原生种", "_theme": {"id": "berry-rose", "svg": "berry_cluster.svg", "primary": "#C84968", "secondary": "#EBB962", "leaf": "#6B8F71", "stickers": ["#EBB4C2", "#F5DDA9", "#EFE8DC", "#DC8A9F"]}, "_origin_zh": "埃塞俄比亚 · 古吉 · 罕贝拉", "_origin_en": "Ethiopia · Guji · Hambela Wamena", "_producer_zh": "Buku Abel 处理站", "_terroir_summary": "Buku Abel 处理站 · Heirloom 埃塞原生种 · 日晒", "_channel_str": "小程序 · 萃趣", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 古吉 · 罕贝拉", "sub": "Ethiopia · Guji · Hambela Wamena"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Buku Abel 处理站", "sub": "Buku Abel Washing Station"}, {"en": "lot", "zh": "批次名", "val": "花魁 11 定制批次", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "2200–2350 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "Heirloom 埃塞原生种", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "日晒", "sub": "Natural"}, {"en": "roast profile", "zh": "烘焙度", "val": "#中浅烘", "sub": "Agtron #85"}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "Quinn coffee", "sub": "小程序 · 萃趣"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-11-02", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "100 g · ¥18.87", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.19 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥2.83"}], "_origin_chain_ids": ["et_guji", "et", "et_guji_hambela"], "_producer_ids": ["prod_buku_abel"], "_variety_ids": ["var_heirloom"], "_process_ids": ["proc_natural"]}, {"id": "202611-002", "bean_type": "single_origin", "product_name": "古吉瑰夏", "display_title": "古吉瑰夏", "roaster_id": "roaster_hangcui", "origin_id": "et_guji", "producer_id": "prod_gelana", "lot_name": "Gelana 庄园", "variety_ids": ["var_geisha"], "altitude_min": 1350, "altitude_max": 1600, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "极浅", "agtron": 95.4, "roast_date": "2026-11-08", "rest_days": 14, "flavor_notes": ["玉兰花", "柑橘", "蜜桃"], "mouthfeel_notes": [], "weight_g": 250, "price_cny": 38.6, "purchase_channel": "抖音", "purchase_store_note": "抖音商城", "purchase_date": "2026-11-09", "story": "来自古吉 Gelana 庄园的水洗埃塞瑰夏，极浅烘焙（Agtron 95.4），以亲民 T1 口粮价位提供清雅的玉兰花、柑橘与蜜桃调性。", "card_story": "古吉 Gelana 庄园水洗瑰夏，极浅烘 Agtron 95.4，T1 口粮价位即可喝到清雅玉兰花、柑橘与蜜桃。", "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1795042143406_10aaxq4", "price_per_g": 0.1544, "price_per_100g": 15.4, "cost_per_cup_15g": 2.32, "price_tier": "T1", "search_key": "[HANGCUI COFFEE] 古吉瑰夏 | 埃塞俄比亚·古吉 | 水洗 | 瑰夏", "_theme": {"id": "floral-botanical", "svg": "blossom.svg", "primary": "#558E74", "secondary": "#E7A384", "leaf": "#4A7D65", "stickers": ["#C6DFD2", "#F3CEBC", "#EFE8DC", "#A8CEBC"]}, "_origin_zh": "埃塞俄比亚 · 古吉", "_origin_en": "Ethiopia · Guji", "_producer_zh": "Gelana 格拉纳庄园", "_terroir_summary": "Gelana 格拉纳庄园 · 瑰夏 · 水洗", "_channel_str": "抖音商城", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 古吉", "sub": "Ethiopia · Guji"}, {"en": "station", "zh": "处理站 / 庄园", "val": "Gelana 格拉纳庄园", "sub": "Gelana Estate"}, {"en": "lot", "zh": "批次名", "val": "Gelana 庄园", "sub": ""}, {"en": "altitude", "zh": "海拔", "val": "1350–1600 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "瑰夏", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#极浅烘", "sub": "Agtron #95.4"}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "HANGCUI COFFEE", "sub": "抖音商城"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-11-08", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "250 g · ¥38.6", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.15 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥2.32"}], "_origin_chain_ids": ["et_guji", "et"], "_producer_ids": ["prod_gelana"], "_variety_ids": ["var_geisha"], "_process_ids": ["proc_washed"]}, {"id": "202611-003", "bean_type": "single_origin", "product_name": "柑橘茉莉", "display_title": "柑橘茉莉", "roaster_id": "roaster_gongsheng", "origin_id": "et_guji_anasora", "producer_id": "prod_worka", "lot_name": null, "variety_ids": ["var_heirloom"], "altitude_min": 1750, "altitude_max": 1800, "harvest_period": null, "process_id": "proc_washed", "blend_components": [], "roast_level": "浅", "agtron": null, "roast_date": "2026-11-30", "rest_days": 14, "flavor_notes": ["茉莉", "柑橘", "青苹果", "红西柚"], "mouthfeel_notes": [], "weight_g": 125, "price_cny": 19, "purchase_channel": "抖音", "purchase_store_note": "抖音商城", "purchase_date": "2026-11-30", "story": null, "card_story": null, "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1796305520785_co0jxbn", "price_per_g": 0.152, "price_per_100g": 15.2, "cost_per_cup_15g": 2.28, "price_tier": "T1", "search_key": "[共生咖啡] 柑橘茉莉 | 埃塞俄比亚·古吉·安娜索拉 | 水洗 | Heirloom 埃塞原生种", "_theme": {"id": "floral-botanical", "svg": "blossom.svg", "primary": "#558E74", "secondary": "#E7A384", "leaf": "#4A7D65", "stickers": ["#C6DFD2", "#F3CEBC", "#EFE8DC", "#A8CEBC"]}, "_origin_zh": "埃塞俄比亚 · 古吉 · 安娜索拉", "_origin_en": "Ethiopia · Guji · Anasora", "_producer_zh": "沃卡合作社", "_terroir_summary": "沃卡合作社 · Heirloom 埃塞原生种 · 水洗", "_channel_str": "抖音商城", "_receipt_rows": [{"en": "origin", "zh": "产地", "val": "埃塞俄比亚 · 古吉 · 安娜索拉", "sub": "Ethiopia · Guji · Anasora"}, {"en": "station", "zh": "处理站 / 庄园", "val": "沃卡合作社", "sub": "Worka Cooperative"}, {"en": "altitude", "zh": "海拔", "val": "1750–1800 masl", "sub": ""}, {"en": "variety", "zh": "豆种", "val": "Heirloom 埃塞原生种", "sub": ""}, {"en": "process", "zh": "处理方式", "val": "水洗", "sub": "Washed"}, {"en": "roast profile", "zh": "烘焙度", "val": "#浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "共生咖啡", "sub": "抖音商城"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-11-30", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "125 g · ¥19", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.15 / g", "sub": "T1 口粮性价比档 · 15g 单杯 ¥2.28"}], "_origin_chain_ids": ["et_guji", "et", "et_guji_anasora"], "_producer_ids": ["prod_worka"], "_variety_ids": ["var_heirloom"], "_process_ids": ["proc_washed"]}, {"id": "202612-001", "bean_type": "blend", "product_name": "苹果派（手冲版）", "display_title": "苹果派（手冲版）", "roaster_id": "roaster_pincle", "origin_id": "rw", "producer_id": null, "lot_name": "Mutovu × Kanzu 单国拼配", "variety_ids": ["var_red_bourbon"], "altitude_min": 1800, "altitude_max": 2100, "harvest_period": null, "process_id": "proc_honey", "blend_components": [{"origin_id": "rw", "origin_label": "卢旺达 · Mutovu 处理站", "producer_id": "prod_mutovu", "process_id": "proc_honey", "variety_ids": ["var_red_bourbon"], "altitude_min": 1800, "altitude_max": null, "ratio_pct": null}, {"origin_id": "rw_west_nyamasheke", "origin_label": "卢旺达 · Nyamasheke · Kanzu 处理厂", "producer_id": "prod_kanzu", "process_id": "proc_honey", "variety_ids": ["var_red_bourbon"], "altitude_min": 2000, "altitude_max": 2200, "ratio_pct": null}], "roast_level": "浅", "agtron": null, "roast_date": "2026-12-09", "rest_days": 14, "flavor_notes": ["苹果", "栗子", "红糖", "红豆沙"], "mouthfeel_notes": ["香甜且温暖"], "weight_g": 120, "price_cny": 28.26, "purchase_channel": "抖音", "purchase_store_note": "抖音商城", "purchase_date": "2026-12-09", "story": "卢旺达单一产国双处理站红波旁蜜处理拼配：融合了 2012 年由 10 位小农联合创立、后获卢旺达贸易公司持续发放 10 万颗新种更新老树的 Mutovu 处理站（1800m+），以及坐落于基伍湖畔 Nyamasheke、背靠纽恩威国家森林多雾火山小气候的 Kanzu 处理厂（2000–2200m+），呈现香甜温暖的苹果、栗子、红糖与红豆沙调性。", "card_story": "卢旺达单国双站红波旁蜜处理拼配：汇聚 1800m+ Mutovu 与基伍湖纽恩威森林下坡 2000m+ Kanzu 处理厂，交织苹果、栗子、红糖与红豆沙的温暖甜香。", "rating": null, "repurchase": null, "personal_note": null, "brew_count": 0, "legacy_id": "1797067258008_ab0inpk", "price_per_g": 0.2355, "price_per_100g": 23.5, "cost_per_cup_15g": 3.53, "price_tier": "T2", "search_key": "[PINCLE] 苹果派（手冲版） | 卢旺达 | 蜜处理 | 红波旁", "_theme": {"id": "apple-vermilion", "svg": "apple.svg", "primary": "#DC4C35", "secondary": "#94C3AA", "leaf": "#618E74", "stickers": ["#F3BDB4", "#CDE3D6", "#EFE7DA", "#EAB88C"]}, "_origin_zh": "卢旺达 · 单国拼配", "_origin_en": "Rwanda · BLEND", "_producer_zh": "", "_terroir_summary": "卢旺达 · Mutovu 处理站 / 卢旺达 · Nyamasheke · Kanzu 处理厂", "_channel_str": "抖音商城", "_receipt_rows": [{"en": "blend 01", "zh": "拼配成分 01", "val": "卢旺达 · Mutovu 处理站", "sub": "红波旁 · 蜜处理 · 1800+ m"}, {"en": "blend 02", "zh": "拼配成分 02", "val": "卢旺达 · Nyamasheke · Kanzu 处理厂", "sub": "红波旁 · 蜜处理 · 2000–2200 m"}, {"en": "roast profile", "zh": "烘焙度", "val": "#浅烘", "sub": ""}, {"en": "roasted by", "zh": "烘焙商 / 渠道", "val": "PINCLE", "sub": "抖音商城"}, {"en": "roast date", "zh": "烘焙日期", "val": "2026-12-09", "sub": ""}, {"en": "net weight", "zh": "规格 / 实付", "val": "120 g · ¥28.26", "sub": ""}, {"en": "unit price", "zh": "克价 / 档位", "val": "¥0.24 / g", "sub": "T2 进阶日常档 · 15g 单杯 ¥3.53"}], "_origin_chain_ids": ["rw_west", "rw_west_nyamasheke", "rw"], "_producer_ids": ["prod_mutovu", "prod_kanzu"], "_variety_ids": ["var_red_bourbon"], "_process_ids": ["proc_honey"]}], "roasters": [{"id": "roaster_pincle", "canonical_name": "PINCLE", "aliases": ["pincle拼一口", "PINCLE"], "city": null, "country": "中国", "typical_channels": ["抖音", "淘宝"], "style_tags": ["浅烘", "果香调", "手冲友好"], "notes": "原备份中存在 PINCLE 与 pincle拼一口 两个写法，已归并。涵盖 T2 价位手冲拼配与新产季埃塞单品。", "_bean_ids": ["202610-002", "202612-001"], "_avg_ppg": 0.32}, {"id": "roaster_gongsheng", "canonical_name": "共生咖啡", "aliases": ["共生咖啡"], "city": null, "country": "中国", "typical_channels": ["抖音"], "style_tags": ["口粮性价比", "浅烘"], "notes": "T1 口粮档常见网购烘焙商。", "_bean_ids": ["202611-003"], "_avg_ppg": 0.15}, {"id": "roaster_hangcui", "canonical_name": "HANGCUI COFFEE", "aliases": ["夯萃", "HANGCUI COFFEE"], "city": null, "country": "中国", "typical_channels": ["抖音"], "style_tags": ["极浅烘", "口粮瑰夏"], "notes": "提供明确 Agtron 色值标注（如 95.4），性价比突出。", "_bean_ids": ["202611-002"], "_avg_ppg": 0.15}, {"id": "roaster_quinn", "canonical_name": "Quinn coffee", "aliases": ["Quinn coffee"], "city": null, "country": "中国", "typical_channels": ["小程序"], "style_tags": ["定制批次", "日晒甜感"], "notes": "通过萃趣购入花魁 11 定制日晒，属于 T1 口粮性价比档。", "_bean_ids": ["202611-001"], "_avg_ppg": 0.19}, {"id": "roaster_xinlu", "canonical_name": "辛鹿", "aliases": ["辛鹿"], "city": null, "country": "中国", "typical_channels": ["淘宝"], "style_tags": ["同豆不同烘度", "大众精品"], "notes": "同一支古吉乌拉嘎 Lecho 处理站 TOH 冠军批次，分别尝试过浅度与极浅两种烘度，适合做烘焙度对比。", "_bean_ids": ["202610-004", "202610-005"], "_avg_ppg": 0.26}, {"id": "roaster_hechuan", "canonical_name": "河川水流", "aliases": ["河川水流"], "city": null, "country": "中国", "typical_channels": ["淘宝"], "style_tags": ["信息透明", "浅烘标注Agtron", "冲煮参数详尽"], "notes": "豆卡信息极规范：完整标注产区、海拔、品种、采收月份、Agtron 色值与 V60 冲煮建议。", "_bean_ids": ["202610-003"], "_avg_ppg": 0.3}, {"id": "roaster_riguangcheng", "canonical_name": "日光城", "aliases": ["日光城 青岛", "日光城"], "city": "青岛", "country": "中国", "typical_channels": ["线下门店"], "style_tags": ["高阶特处", "趣味风味"], "notes": "青岛精品烘焙品牌，T4 档哥伦比亚氮气定向发酵米兰西瓜风味辨识度极强。", "_bean_ids": ["202610-001"], "_avg_ppg": 0.95}, {"id": "roaster_bigsur", "canonical_name": "BIG SUR", "aliases": ["BIG SUR COFFEE", "BIG SUR"], "city": null, "country": "中国", "typical_channels": ["线下门店"], "style_tags": ["产地直采", "微批次选品", "长养豆期"], "notes": "原备份有 BIG SUR 与 BIG SUR COFFEE 两种写法，已归并。注重埃塞产地杯测盲选，建议养豆期偏长（约 30 天+），豆卡背景故事扎实。", "_bean_ids": ["202609-006", "202609-007"], "_avg_ppg": 0.59}, {"id": "roaster_flying_hippo", "canonical_name": "FLYING HIPPO", "aliases": ["FLYING HIPPO"], "city": null, "country": "中国", "typical_channels": ["京东"], "style_tags": ["小包装尝鲜"], "notes": "提供 50g 小包装试喝装，方便低门槛尝鲜。", "_bean_ids": ["202609-005"], "_avg_ppg": 0.32}, {"id": "roaster_iris", "canonical_name": "IRIS COFFEE", "aliases": ["IRIS COFFEE", "IRIS咖啡"], "city": null, "country": "中国", "typical_channels": ["抖音"], "style_tags": ["口粮性价比", "高容错", "故事详实"], "notes": "原备份有 IRIS COFFEE 与 IRIS咖啡 两种写法，已归并。在 T1 口粮档表现稳定（淡雪白桃高容错、话梅糖故事扎实）。", "_bean_ids": ["202608-001", "202609-004"], "_avg_ppg": 0.15}, {"id": "roaster_ye", "canonical_name": "YE COFFEE", "aliases": ["YE COFFEE", "烨咖啡"], "city": null, "country": "中国", "typical_channels": ["其他"], "style_tags": ["中烘SOE"], "notes": "花魁 SOE 实喝体验偏一般，降温后杂味较多。", "_bean_ids": ["202609-003"], "_avg_ppg": 0.11}, {"id": "roaster_xiaofeiji", "canonical_name": "小飞机咖啡", "aliases": ["小飞机咖啡"], "city": null, "country": "中国", "typical_channels": ["淘宝"], "style_tags": ["手冲拼配", "口粮性价比"], "notes": "尝试过三产国拼配「野地温泉」，T1 口粮价位。", "_bean_ids": ["202609-002"], "_avg_ppg": 0.11}, {"id": "roaster_moorimoto", "canonical_name": "moorimoto", "aliases": ["moorimoto", "莫里曼托"], "city": null, "country": "中国", "typical_channels": ["其他"], "style_tags": ["极致口粮"], "notes": "耶加雪菲 SOE 单价低至 ¥0.09/g，属于超低价位口粮。", "_bean_ids": ["202609-001"], "_avg_ppg": 0.09}], "origins": [{"id": "et", "level": "country", "name_zh": "埃塞俄比亚", "name_en": "Ethiopia", "parent_id": null, "altitude_range": "1500–2400m", "typical_flavors": ["白花", "柑橘", "佛手柑", "水蜜桃", "莓果"], "terroir_notes": "阿拉比卡咖啡的发源地，拥有极高的基因多样性（原生种 Heirloom 及 JARC 选育编号）。普遍高海拔种植，小农模式搭配水洗/日晒处理站（Washing Station）运作。水洗多呈茉莉、柠檬、红茶般清澈感，日晒常带来爆棚的桃子、草莓与热带果香。", "_path_zh": "埃塞俄比亚", "_bean_ids": ["202608-001", "202609-001", "202609-002", "202609-003", "202609-005", "202609-006", "202609-007", "202610-002", "202610-003", "202610-004", "202610-005", "202611-001", "202611-002", "202611-003"]}, {"id": "et_guji", "level": "region", "name_zh": "古吉", "name_en": "Guji", "parent_id": "et", "altitude_range": "1800–2500m", "typical_flavors": ["水蜜桃", "草莓", "玫瑰花", "杏桃", "柑橘"], "terroir_notes": "位于埃塞俄比亚南部奥罗米亚州，过去常归入西达玛销售，近年因风味辨识度极高而独立成一线精品产区。高海拔与肥沃红土赋予豆子饱满甜感与奔放的核果、莓果香气，包含罕贝拉、乌拉嘎、安娜索拉等明星次产区。", "_path_zh": "埃塞俄比亚 → 古吉", "_bean_ids": ["202609-005", "202610-002", "202610-004", "202610-005", "202611-001", "202611-002", "202611-003"]}, {"id": "et_guji_hambela", "level": "subregion", "name_zh": "罕贝拉", "name_en": "Hambela Wamena", "parent_id": "et_guji", "altitude_range": "2000–2350m", "typical_flavors": ["草莓糖", "水蜜桃", "玫瑰花", "热带水果"], "terroir_notes": "古吉西部极高海拔核心次产区，昼夜温差大、咖啡樱桃成熟缓慢，糖分积累极高。著名“花魁（Buku）”批次即出自罕贝拉的 Buku Abel 等处理站。", "_path_zh": "埃塞俄比亚 → 古吉 → 罕贝拉", "_bean_ids": ["202611-001"]}, {"id": "et_guji_uraga", "level": "subregion", "name_zh": "乌拉嘎", "name_en": "Uraga", "parent_id": "et_guji", "altitude_range": "2100–2500m", "typical_flavors": ["水蜜桃", "覆盆子", "蔓越莓", "玫瑰花", "花蜜"], "terroir_notes": "古吉北部海拔极高的顶级精品次产区（常见 2200–2500m），低温慢熟造就极高的糖分密度与精致花果酸质，Lecho（荔秋）等明星处理站屡在埃塞 TOH 大赛折桂。", "_path_zh": "埃塞俄比亚 → 古吉 → 乌拉嘎", "_bean_ids": ["202610-004", "202610-005"]}, {"id": "et_guji_anasora", "level": "subregion", "name_zh": "安娜索拉", "name_en": "Anasora", "parent_id": "et_guji", "altitude_range": "1900–2350m", "typical_flavors": ["茉莉花", "柑橘", "核果", "蜂蜜"], "terroir_notes": "位于古吉高海拔地带，以清雅花香、明亮柑橘酸质与干净甜感著称，水洗与日晒皆有稳定精品表现。", "_path_zh": "埃塞俄比亚 → 古吉 → 安娜索拉", "_bean_ids": ["202611-003"]}, {"id": "et_yirgacheffe", "level": "region", "name_zh": "耶加雪菲", "name_en": "Yirgacheffe", "parent_id": "et", "altitude_range": "1800–2300m", "typical_flavors": ["茉莉花", "佛手柑", "柠檬", "白桃", "伯爵茶"], "terroir_notes": "全球手冲爱好者的经典启蒙产区。水洗耶加雪菲以如香水般的白花香、佛手柑与明亮柠檬酸质闻名，口感轻盈干净如花果茶。", "_path_zh": "埃塞俄比亚 → 耶加雪菲", "_bean_ids": ["202609-001", "202610-003"]}, {"id": "et_yirgacheffe_gedeb", "level": "subregion", "name_zh": "格德布", "name_en": "Gedeb", "parent_id": "et_yirgacheffe", "altitude_range": "2000–2350m", "typical_flavors": ["细腻白花", "甜橙", "蜂蜜", "白桃"], "terroir_notes": "耶加雪菲最南端、海拔最高的次产区之一（常见 2100–2350m），聚集了沃卡（Worka）、班可果丁丁、哈罗贝提等顶级微产区。极高海拔让水洗豆兼具凌厉优雅的花香与扎实蜂蜜甜感。", "_path_zh": "埃塞俄比亚 → 耶加雪菲 → 格德布", "_bean_ids": ["202610-003"]}, {"id": "et_sidama", "level": "region", "name_zh": "西达玛", "name_en": "Sidama", "parent_id": "et", "altitude_range": "1800–2350m", "typical_flavors": ["杏桃", "桃子", "甜橙", "花蜜", "莓果"], "terroir_notes": "埃塞南部老牌精品大产区，海拔跨越广且微气候丰富（如本萨 Bensa、阿贝格纳 Arbegona）。近年来在埃塞 COE 与 TOH（收获季风味大赛）屡获冠军，风格常兼具优雅花香与厚实果汁感。", "_path_zh": "埃塞俄比亚 → 西达玛", "_bean_ids": ["202609-007"]}, {"id": "et_sidama_arbegona", "level": "subregion", "name_zh": "阿贝格纳", "name_en": "Arbegona", "parent_id": "et_sidama", "altitude_range": "2100–2350m", "typical_flavors": ["杏桃", "水蜜桃果肉", "甜橙", "苹果汁"], "terroir_notes": "西达玛东部极高海拔次产区（常在 2200–2300m+），低温慢熟让豆体紧实、酸质精致明亮，果肉感与甜度非常突出。", "_path_zh": "埃塞俄比亚 → 西达玛 → 阿贝格纳", "_bean_ids": ["202609-007"]}, {"id": "rw", "level": "country", "name_zh": "卢旺达", "name_en": "Rwanda", "parent_id": null, "altitude_range": "1500–2200m", "typical_flavors": ["红苹果", "黑李/话梅", "红茶", "焦糖", "深色水果"], "terroir_notes": "素有“千丘之国”之称的东非高海拔产国，以肥沃火山土壤与波旁（尤其是红波旁）品种著称。水洗卢旺达常带有清爽苹果酸、红茶质感与话梅/焦糖般的圆润甜感。", "_path_zh": "卢旺达", "_bean_ids": ["202609-004", "202612-001"]}, {"id": "rw_north", "level": "region", "name_zh": "北部省", "name_en": "Northern Province", "parent_id": "rw", "altitude_range": "1800–2100m", "typical_flavors": ["富士苹果", "黑话梅", "黑巧克力", "焦糖"], "terroir_notes": "卢旺达高海拔火山山区之一，雨量充沛、光照充足，产出的水洗与日晒波旁兼具干净度与深色水果醇厚感。", "_path_zh": "卢旺达 → 北部省", "_bean_ids": ["202609-004"]}, {"id": "rw_north_gicumbi", "level": "subregion", "name_zh": "吉昆比县", "name_en": "Gicumbi", "parent_id": "rw_north", "altitude_range": "1800–2000m", "typical_flavors": ["富士苹果", "黑话梅", "深色水果", "焦糖"], "terroir_notes": "卢旺达北部省高海拔核心县，著名女性运营庄园 NOVA Coffee 便坐落于此。", "_path_zh": "卢旺达 → 北部省 → 吉昆比县", "_bean_ids": ["202609-004"]}, {"id": "rw_west", "level": "region", "name_zh": "西部省", "name_en": "Western Province", "parent_id": "rw", "altitude_range": "1800–2200m+", "typical_flavors": ["苹果", "红糖", "栗子", "红茶", "甜美核果"], "terroir_notes": "紧邻基伍湖（Lake Kivu）流域并与刚果接壤，拥有肥沃火山土与纽恩威国家森林（Nyungwe National Forest）调节出的温润多雾小气候，是卢旺达最负盛名的精品咖啡带之一。", "_path_zh": "卢旺达 → 西部省", "_bean_ids": ["202612-001"]}, {"id": "rw_west_nyamasheke", "level": "subregion", "name_zh": "尼亚马谢凯", "name_en": "Nyamasheke", "parent_id": "rw_west", "altitude_range": "2000–2200m+", "typical_flavors": ["苹果", "栗子", "红糖", "温暖甜感"], "terroir_notes": "位于基伍湖畔、纽恩威国家森林正下方下坡处，西与刚果接壤。海拔高达 2000–2200m+，年降水量 1300–1400mm，火山土肥沃；森林汇集云层形成多雾小气候，既延缓咖啡樱桃成熟以积累糖分，又保护咖啡免受极端气候影响，是知名 Kanzu 处理厂所在地。", "_path_zh": "卢旺达 → 西部省 → 尼亚马谢凯", "_bean_ids": ["202612-001"]}, {"id": "co", "level": "country", "name_zh": "哥伦比亚", "name_en": "Colombia", "parent_id": null, "altitude_range": "1400–2100m", "typical_flavors": ["柑橘", "焦糖", "热带水果", "西瓜/蜜瓜（特殊发酵）"], "terroir_notes": "安第斯山脉贯穿全境，微气候多样且几乎全年有产季。除传统均衡甜感的水洗豆外，哥伦比亚更是全球实验性发酵处理法（厌氧、氮气、热冲击、果肉共发酵等）的前沿创新中心。", "_path_zh": "哥伦比亚", "_bean_ids": ["202609-002", "202610-001"]}, {"id": "cn", "level": "country", "name_zh": "中国", "name_en": "China", "parent_id": null, "altitude_range": "1000–1800m", "typical_flavors": ["坚果", "红糖", "草本", "温润果酸"], "terroir_notes": "中国咖啡主要产于云南，近年随着精品化与处理法升级，已广泛应用于手冲单品与风味平衡拼配。", "_path_zh": "中国", "_bean_ids": ["202609-002"]}, {"id": "cn_yunnan", "level": "region", "name_zh": "云南", "name_en": "Yunnan", "parent_id": "cn", "altitude_range": "1200–1700m", "typical_flavors": ["红糖", "坚果", "温润水果", "茶感"], "terroir_notes": "中国最大咖啡产区（普洱、保山、临沧、德宏等），以卡蒂姆为种植主力，近年亦有瑰夏、铁皮卡等精品品种。在拼配中常提供温和底味与平衡醇厚度。", "_path_zh": "中国 → 云南", "_bean_ids": ["202609-002"]}, {"id": "co_risaralda", "level": "region", "name_zh": "里萨拉尔达", "name_en": "Risaralda", "parent_id": "co", "altitude_range": "1400–1850m", "typical_flavors": ["热带水果", "柑橘", "焦糖", "高辨识度实验果香"], "terroir_notes": "位于哥伦比亚安第斯山脉中西部咖啡金三角核心区，肥沃火山土壤与温泉微气候并存。除传统均衡甜感的卡杜拉外，近年因聚集 Café UBA / Finca Milán 等前沿发酵实验室而闻名全球。", "_path_zh": "哥伦比亚 → 里萨拉尔达", "_bean_ids": ["202610-001"]}, {"id": "co_risaralda_pereira", "level": "subregion", "name_zh": "佩雷拉", "name_en": "Pereira", "parent_id": "co_risaralda", "altitude_range": "1450–1700m", "typical_flavors": ["西瓜", "哈密瓜", "柑橘", "饱满甜感"], "terroir_notes": "里萨拉尔达省首府周边咖啡产区，昼夜温差大（日间可达 30℃、夜间降至 15℃），周边火山土肥沃，知名实验性庄园 Finca Milán 坐落于此。", "_path_zh": "哥伦比亚 → 里萨拉尔达 → 佩雷拉", "_bean_ids": ["202610-001"]}], "producers": [{"id": "prod_yaye_testi", "producer_type": "washing_station", "name_zh": "Yaye-Testi 处理站", "name_en": "Yaye-Testi Washing Station", "origin_id": "et_sidama_arbegona", "story_notes": "位于西达玛阿贝格纳高海拔（约 2300m）的精品处理站，隶属埃塞知名生豆体系 Testi，以高架床精致日晒与水洗微批次著称。", "highlights": ["高海拔 2300m", "Testi 旗下微批次"], "_origin_path": "埃塞俄比亚 → 西达玛 → 阿贝格纳", "_bean_ids": ["202609-007"]}, {"id": "prod_testi", "producer_type": "exporter", "name_zh": "Testi 处理站体系", "name_en": "Testi Coffee / Trading", "origin_id": "et", "story_notes": "埃塞俄比亚极具声誉的家族式精品生豆出口与处理站运营方，在西达玛、古吉、耶加雪菲拥有多座高海拔处理站，品控稳定，是众多国内精品烘焙商（如 BIG SUR）产地行杯测选品的重点合作方。", "highlights": ["埃塞一线精品生豆体系", "水洗与日晒品控极稳"], "_origin_path": "埃塞俄比亚", "_bean_ids": ["202609-006"]}, {"id": "prod_buku_abel", "producer_type": "washing_station", "name_zh": "Buku Abel 处理站", "name_en": "Buku Abel Washing Station", "origin_id": "et_guji_hambela", "story_notes": "位于古吉罕贝拉核心高海拔区域的明星处理站，因 2017 年在 TOH 夺冠并由国内引入命名为“花魁”而家喻户晓，日晒批次以草莓、水蜜桃、玫瑰花般的甜美果香闻名。", "highlights": ["经典“花魁”发源处理站", "高海拔 2200–2350m"], "_origin_path": "埃塞俄比亚 → 古吉 → 罕贝拉", "_bean_ids": ["202611-001"]}, {"id": "prod_gelana", "producer_type": "estate", "name_zh": "Gelana 格拉纳庄园", "name_en": "Gelana Estate", "origin_id": "et_guji", "story_notes": "位于埃塞俄比亚古吉产区的精品庄园，以高辨识度的埃塞本土瑰夏（Geisha）批次受到欢迎。", "highlights": ["古吉瑰夏代表庄园"], "_origin_path": "埃塞俄比亚 → 古吉", "_bean_ids": ["202609-005", "202611-002"]}, {"id": "prod_worka", "producer_type": "cooperative", "name_zh": "沃卡合作社", "name_en": "Worka Cooperative", "origin_id": "et_yirgacheffe_gedeb", "story_notes": "耶加雪菲格德布（Gedeb）极负盛名的老牌咖啡农合作社，以极高海拔带来的干净白花、柑橘与优雅茶感著称。", "highlights": ["埃塞老牌经典合作社"], "_origin_path": "埃塞俄比亚 → 耶加雪菲 → 格德布", "_bean_ids": ["202611-003"]}, {"id": "prod_lecho", "producer_type": "washing_station", "name_zh": "Lecho（荔秋）处理站", "name_en": "Lecho Washing Station", "origin_id": "et_guji_uraga", "story_notes": "位于古吉乌拉嘎（Uraga）2200–2500m 超高海拔的明星处理站，曾凭水洗/日晒批次在埃塞 TOH（Taste of Harvest）收获季大赛斩获双冠军，以干净的蜜桃、莓果与花蜜调性闻名。", "highlights": ["古吉乌拉嘎核心处理站", "TOH 双冠军批次", "超高海拔 2200–2500m"], "_origin_path": "埃塞俄比亚 → 古吉 → 乌拉嘎", "_bean_ids": ["202610-004", "202610-005"]}, {"id": "prod_nova", "producer_type": "estate", "name_zh": "NOVA Coffee 庄园", "name_en": "Nova Coffee Estate", "origin_id": "rw_north_gicumbi", "story_notes": "坐落于卢旺达北部吉昆比县 1800–2000m 火山山区的全女性主导运营咖啡庄园，集种植、处理与出口于一体，获 UTZ 与雨林联盟认证。2024 年凭红波旁日晒以 91.86 分斩获 Best of Rwanda 第一名；其水洗批次则以清澈干净、富士苹果与黑话梅焦糖风味著称。", "highlights": ["全女性主导运营", "2024 Best of Rwanda 冠军 (91.86分)", "UTZ/雨林联盟认证"], "_origin_path": "卢旺达 → 北部省 → 吉昆比县", "_bean_ids": ["202609-004"]}, {"id": "prod_mutovu", "producer_type": "washing_station", "name_zh": "Mutovu 处理站", "name_en": "Mutovu Washing Station", "origin_id": "rw", "story_notes": "最初由 10 位卢旺达农民于 2012 年合作建立（每人拥有 1500–5000 棵咖啡树），除处理自家樱桃外亦服务周边村庄，运营 6 年后转交卢旺达贸易公司（RTC）继续深耕。公司持续为农民提供农技支持，2022 与 2023 年秋季各发放 5 万颗种子鼓励更新老树。站址海拔 1800m 以上，樱桃成熟缓慢，风味发展潜力大。", "highlights": ["海拔 1800m+", "2012 年 10 位小农联合创立", "2022–2023 年发放 10 万颗新种更新老树"], "_origin_path": "卢旺达", "_bean_ids": ["202612-001"]}, {"id": "prod_kanzu", "producer_type": "washing_station", "name_zh": "Kanzu 坎祖处理厂", "name_en": "Kanzu Washing Station", "origin_id": "rw_west_nyamasheke", "story_notes": "坐落于卢旺达西部基伍湖附近 Nyamasheke 地区海拔约 2000m 的高山上（周边最高可达 2200m+），背靠纽恩威国家森林下坡、可俯瞰基伍湖流域。年降水量 1300–1400mm、火山土肥沃，国家森林汇集云层形成多雾小气候，显著延缓咖啡樱桃成熟并抵御极端气候，孕育出甜润温暖的高品质波旁。", "highlights": ["基伍湖流域 Nyamasheke", "海拔 2000–2200m+", "纽恩威森林多雾小气候与火山土"], "_origin_path": "卢旺达 → 西部省 → 尼亚马谢凯", "_bean_ids": ["202612-001"]}, {"id": "prod_finca_milan", "producer_type": "estate", "name_zh": "Finca Milán 米兰庄园", "name_en": "Finca Milán", "origin_id": "co_risaralda_pereira", "story_notes": "位于哥伦比亚里萨拉尔达省佩雷拉（海拔约 1450–1650m）的明星实验庄园，由第三代咖啡农 Julio César Madrid Tisnés 家族经营逾 40 年。其女儿 Maria Antonia Madrid 为生物学家，团队与 Café UBA 合作研发“氮气定向培养发酵（Nitro Culturing Washed）”，将精确菌种与发酵控制引入水洗流程，批次频频亮相东京 Glitch 与世界咖啡师大赛决赛。", "highlights": ["东京 Glitch 明星同款庄园", "生物学家团队研发氮气培养发酵", "里萨拉尔达火山土 1500–1650m"], "_origin_path": "哥伦比亚 → 里萨拉尔达 → 佩雷拉", "_bean_ids": ["202610-001"]}], "varieties": [{"id": "var_heirloom", "canonical_name": "Heirloom 埃塞原生种", "name_en": "Ethiopian Heirloom", "aliases": ["原生种", "当地原生种", "埃塞原生种", "Heirloom", "HEIRLOOM原主种", "埃塞原生种 Heirloom"], "lineage_notes": "并非单一植物学品种，而是埃塞俄比亚数千种野生与半野生阿拉比卡本地品种的统称。正是这种丰富基因混合，赋予了埃塞豆复杂多变的花香与水果层次。", "typical_flavors": ["白花", "佛手柑", "水蜜桃", "莓果"], "_bean_ids": ["202609-001", "202609-002", "202609-006", "202610-004", "202610-005", "202611-001", "202611-003"]}, {"id": "var_74110", "canonical_name": "74110", "name_en": "JARC 74110", "aliases": ["74110", "JARC 74110"], "lineage_notes": "由埃塞俄比亚吉马农业研究中心（JARC）于 1974 年从西南森林野生种中选育出的抗炭疽病（CBD）优良单一原生种（编号 74 代表 1974 年）。豆粒偏小紧凑，高海拔种植下表现极佳。", "typical_flavors": ["细腻花香", "白桃", "甜橙", "蜂蜜"], "_bean_ids": ["202608-001", "202610-003"]}, {"id": "var_74158", "canonical_name": "74158", "name_en": "JARC 74158", "aliases": ["74158", "JARC 74158"], "lineage_notes": "同样出自 JARC 1974 年抗病选育计划的明星单一原生种，在西达玛、古吉超高海拔地区大放异彩，近年在 COE 与精品微批次中频频亮相，以高甜度、饱满核果与果汁感著称。", "typical_flavors": ["杏桃", "桃子果肉", "甜橙", "饱满果汁感"], "_bean_ids": ["202609-007"]}, {"id": "var_geisha", "canonical_name": "瑰夏", "name_en": "Geisha / Gesha", "aliases": ["瑰夏", "艺伎", "Geisha", "Gesha"], "lineage_notes": "起源于埃塞俄比亚西南部 Gesha 森林，后经哥斯达黎加传至巴拿马而闻名世界。埃塞本土瑰夏与巴拿马瑰夏风土不同，但同样具备突出的白色花香（玉兰、茉莉）与精致柑橘核果调性。", "typical_flavors": ["玉兰花", "茉莉", "柑橘", "蜜桃", "香料"], "_bean_ids": ["202609-005", "202611-002"]}, {"id": "var_bourbon", "canonical_name": "波旁", "name_en": "Bourbon", "aliases": ["Bourbon", "波旁"], "lineage_notes": "阿拉比卡最古老、最核心的母系品种之一（与铁皮卡齐名），从也门经波旁岛（今留尼汪）传播至东非与拉美。以极佳的天然甜感、圆润醇厚度和复杂果酸闻名。", "typical_flavors": ["焦糖", "苹果", "深色水果", "巧克力"], "_bean_ids": ["202609-004"]}, {"id": "var_red_bourbon", "canonical_name": "红波旁", "name_en": "Red Bourbon", "aliases": ["红波旁", "Red Bourbon"], "lineage_notes": "波旁的经典成熟果实变种（成熟时呈鲜红色），是卢旺达与布隆迪高海拔精品咖啡的绝对主力，甜感扎实、香气温暖。", "typical_flavors": ["红苹果", "红糖", "栗子", "深色浆果"], "_bean_ids": ["202612-001"]}, {"id": "var_caturra", "canonical_name": "卡杜拉", "name_en": "Caturra", "aliases": ["卡杜拉", "Caturra"], "lineage_notes": "波旁的自然矮化突变种，最早发现于巴西，在哥伦比亚大面积种植。颗粒适中、明亮柑橘酸与清甜兼具，对各类特殊发酵处理法适应度极高。", "typical_flavors": ["柑橘", "焦糖", "明亮果酸"], "_bean_ids": ["202609-002", "202610-001"]}, {"id": "var_catimor", "canonical_name": "卡蒂姆", "name_en": "Catimor", "aliases": ["卡蒂姆", "卡迪姆", "Catimor"], "lineage_notes": "由卡杜拉与帝汶种（Timor Hybrid）杂交选育的抗叶锈病高产品种，是云南最主要的种植品种。传统易带草本坚果调，精细种植与处理后可呈现温和甜感与平衡感。", "typical_flavors": ["坚果", "红糖", "温和草本"], "_bean_ids": ["202609-002"]}, {"id": "var_sl28", "canonical_name": "SL28", "name_en": "SL28", "aliases": ["SL28"], "lineage_notes": "由肯尼亚斯科特农业实验室（Scott Agricultural Laboratories）在 1930 年代从波旁系选育出的抗旱顶级品种，以凌厉的黑加仑、莓果与多汁酸质闻名。", "typical_flavors": ["黑加仑", "红莓", "高果汁感"], "_bean_ids": ["202609-002"]}, {"id": "var_sl32", "canonical_name": "SL32", "name_en": "SL32", "aliases": ["SL32"], "lineage_notes": "同样出自肯尼亚斯科特农业实验室（SL）选育系列，常与 SL28/SL34 一同出现在东非风味拼配或微批次中。", "typical_flavors": ["明亮果酸", "浆果"], "_bean_ids": ["202609-002"]}, {"id": "var_typica", "canonical_name": "铁皮卡", "name_en": "Typica", "aliases": ["铁皮卡", "Typica"], "lineage_notes": "阿拉比卡最古老的经典原生品系之一，产量偏低但杯测干净度、优雅甜感与细腻茶感极佳。", "typical_flavors": ["干净甜感", "细腻花茶", "柔和柑橘"], "_bean_ids": ["202609-002"]}], "processes": [{"id": "proc_washed", "category": "washed", "category_zh": "水洗", "name_zh": "水洗", "name_en": "Washed", "aliases": ["水洗法", "水洗", "Washed"], "method_notes": "采摘后先去果皮与果肉，经水槽发酵分解果胶再洗净干燥。由于去除了外层果肉干扰，最能纯粹展现产区高海拔风土与品种本味。", "flavor_impact": "干净度极高、花香与柑橘酸质清澈明亮、茶感细腻。", "_bean_ids": ["202608-001", "202609-001", "202609-002", "202609-004", "202609-005", "202609-006", "202610-003", "202610-004", "202610-005", "202611-002", "202611-003"]}, {"id": "proc_natural", "category": "natural", "category_zh": "日晒", "name_zh": "日晒", "name_en": "Natural", "aliases": ["日晒法", "传统日晒法", "日晒", "Natural"], "method_notes": "保留完整咖啡樱桃果实直接在高架床或晒场日晒干燥，果肉糖分与芳香物质在漫长干燥期缓慢渗入豆芯，干燥后再脱壳。", "flavor_impact": "甜感高、醇厚度圆润，常出现草莓、水蜜桃、杏桃与微微酒香。", "_bean_ids": ["202609-003", "202609-007", "202610-002", "202611-001"]}, {"id": "proc_honey", "category": "honey", "category_zh": "蜜处理", "name_zh": "蜜处理", "name_en": "Honey", "aliases": ["蜜处理法", "蜜处理", "Honey"], "method_notes": "介于水洗与日晒之间：去除果皮后保留不同比例的果胶层直接干燥（按保留程度分白蜜/黄蜜/红蜜/黑蜜），兼顾干净度与高甜感。", "flavor_impact": "香甜温暖、红糖/蜂蜜感明显，酸质柔和圆润。", "_bean_ids": ["202612-001"]}, {"id": "proc_anaerobic_natural", "category": "experimental", "category_zh": "特殊发酵", "name_zh": "厌氧日晒", "name_en": "Anaerobic Natural", "aliases": ["厌氧日晒处理法", "厌氧日晒"], "method_notes": "将整颗咖啡樱桃放入密闭无氧发酵罐中控温控压发酵，改变微生物代谢路径生成更浓郁的酯类芳香物质，之后再进行日晒干燥。", "flavor_impact": "香气奔放、热带水果与酒酿/发酵感显著，口感饱满。", "_bean_ids": ["202609-002"]}, {"id": "proc_nitrogen_ferm", "category": "experimental", "category_zh": "特殊发酵", "name_zh": "氮气定向发酵", "name_en": "Nitrogen Directed Fermentation", "aliases": ["氮气定向发酵", "厌氧发酵法"], "method_notes": "以哥伦比亚 Finca Milán 为代表的前沿实验工艺（常称 Nitro Culturing Washed）：鲜果经控温激活与去皮后，置入密闭生物反应器中注入氮气，并接种特定酵母/微生物菌种（部分批次会加入水果发酵母液 fruit must / co-ferment），在严格监控 pH、糖度与温度下发酵 4–6 天再水洗慢晒。与喷香精的化学增味不同，它属于生物发酵调控；但因菌种与发酵液对风味干预极强，常盖过产区与豆种本味，在精品手冲圈内常被视作“广义增味/高干预发酵”流派。", "flavor_impact": "西瓜、哈密瓜等特定水果风味极其强烈且比传统厌氧更干净，但原生风土辨识度较低，偏好纯粹产区风味的饮用者容易觉得“过于像增味”。", "_bean_ids": ["202610-001"]}], "motifs": {"apple.svg": "<svg viewBox=\"0 0 260 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <filter id=\"riso\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"116%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" result=\"noise\" />\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0\" in=\"noise\" result=\"grain\" />\n      <feComposite in=\"grain\" in2=\"SourceAlpha\" operator=\"in\" result=\"clippedGrain\" />\n      <feBlend in=\"SourceGraphic\" in2=\"clippedGrain\" mode=\"multiply\" />\n    <\/filter>\n  <\/defs>\n  <g filter=\"url(#riso)\" transform=\"rotate(-4 130 138)\">\n    <!-- Hand-cut leaf -->\n    <path d=\"M137 64 C156 32, 198 32, 206 52 C188 74, 158 78, 137 64 Z\" fill=\"{{LEAF}}\" opacity=\"0.94\" />\n    <!-- Organic wooden stem -->\n    <path d=\"M124 72 C124 52, 129 36, 139 30 C145 28, 148 34, 142 40 C135 48, 134 60, 134 74 Z\" fill=\"#3B2E26\" opacity=\"0.9\" />\n    <!-- Iconic Mother-style slightly asymmetrical organic apple -->\n    <path d=\"M129 76\n             C104 60, 62 68, 52 108\n             C40 152, 62 214, 98 224\n             C114 228, 122 218, 131 218\n             C140 218, 149 229, 166 223\n             C202 210, 218 150, 206 106\n             C196 68, 154 60, 129 76 Z\" fill=\"{{PRIMARY}}\" />\n    <!-- Subtle print cut highlight -->\n    <path d=\"M84 106 C74 126, 74 150, 84 166 C88 148, 90 128, 96 112 Z\" fill=\"#FAF7F0\" opacity=\"0.34\" />\n    <!-- Tiny riso dots -->\n    <circle cx=\"166\" cy=\"116\" r=\"3\" fill=\"#FAF7F0\" opacity=\"0.48\" />\n    <circle cx=\"176\" cy=\"134\" r=\"2.2\" fill=\"#FAF7F0\" opacity=\"0.42\" />\n  <\/g>\n<\/svg>\n", "berry_cluster.svg": "<svg viewBox=\"0 0 260 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <filter id=\"riso\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"116%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" result=\"noise\" />\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0\" in=\"noise\" result=\"grain\" />\n      <feComposite in=\"grain\" in2=\"SourceAlpha\" operator=\"in\" result=\"clippedGrain\" />\n      <feBlend in=\"SourceGraphic\" in2=\"clippedGrain\" mode=\"multiply\" />\n    <\/filter>\n  <\/defs>\n  <g filter=\"url(#riso)\" transform=\"rotate(-4 130 130)\">\n    <!-- Hand-cut botanical leaves behind cluster -->\n    <path d=\"M126 78 C98 42, 62 44, 54 68 C74 88, 104 94, 126 78 Z\" fill=\"{{LEAF}}\" opacity=\"0.9\" />\n    <path d=\"M134 78 C164 40, 200 48, 206 72 C184 90, 156 94, 134 78 Z\" fill=\"{{LEAF}}\" opacity=\"0.86\" />\n    <!-- Delicate stems -->\n    <path d=\"M130 42 C128 66, 114 86, 98 112\" stroke=\"#3B2E26\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\" />\n    <path d=\"M130 42 C136 68, 152 90, 166 116\" stroke=\"#3B2E26\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\" />\n    <path d=\"M130 56 C130 92, 130 124, 130 144\" stroke=\"#3B2E26\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" />\n    <!-- Organic 3-berry cluster -->\n    <path d=\"M96 98 C66 100, 50 126, 56 156 C62 184, 92 194, 116 178 C134 164, 134 114, 96 98 Z\" fill=\"{{PRIMARY}}\" />\n    <path d=\"M168 102 C196 106, 210 132, 204 160 C198 186, 168 196, 146 180 C128 166, 132 114, 168 102 Z\" fill=\"{{PRIMARY}}\" opacity=\"0.93\" />\n    <path d=\"M130 128 C100 130, 86 158, 92 186 C98 214, 130 226, 156 212 C178 198, 174 134, 130 128 Z\" fill=\"{{PRIMARY}}\" />\n    <!-- Risograph light highlights & seeds -->\n    <circle cx=\"84\" cy=\"134\" r=\"4.5\" fill=\"{{SECONDARY}}\" opacity=\"0.85\" />\n    <circle cx=\"176\" cy=\"138\" r=\"4.5\" fill=\"{{SECONDARY}}\" opacity=\"0.85\" />\n    <circle cx=\"122\" cy=\"168\" r=\"5\" fill=\"{{SECONDARY}}\" opacity=\"0.9\" />\n    <circle cx=\"142\" cy=\"182\" r=\"3.4\" fill=\"#FAF7F0\" opacity=\"0.65\" />\n    <circle cx=\"96\" cy=\"154\" r=\"3\" fill=\"#FAF7F0\" opacity=\"0.6\" />\n  <\/g>\n<\/svg>\n", "blossom.svg": "<svg viewBox=\"0 0 260 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <filter id=\"riso\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"116%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" result=\"noise\" />\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0\" in=\"noise\" result=\"grain\" />\n      <feComposite in=\"grain\" in2=\"SourceAlpha\" operator=\"in\" result=\"clippedGrain\" />\n      <feBlend in=\"SourceGraphic\" in2=\"clippedGrain\" mode=\"multiply\" />\n    <\/filter>\n  <\/defs>\n  <g filter=\"url(#riso)\" transform=\"rotate(8 130 130)\">\n    <!-- 5 organic asymmetrical hand-cut petals -->\n    <path d=\"M130 124 C102 88, 102 44, 132 34 C162 42, 160 88, 130 124 Z\" fill=\"{{PRIMARY}}\" />\n    <path d=\"M134 128 C166 96, 210 92, 224 120 C216 150, 170 156, 134 128 Z\" fill=\"{{PRIMARY}}\" opacity=\"0.93\" />\n    <path d=\"M132 134 C172 152, 198 192, 178 218 C148 222, 126 178, 132 134 Z\" fill=\"{{PRIMARY}}\" opacity=\"0.96\" />\n    <path d=\"M126 134 C122 178, 96 218, 68 208 C54 182, 86 146, 126 134 Z\" fill=\"{{PRIMARY}}\" opacity=\"0.9\" />\n    <path d=\"M124 126 C86 144, 42 136, 36 106 C50 80, 96 92, 124 126 Z\" fill=\"{{PRIMARY}}\" opacity=\"0.95\" />\n    <!-- Contrasting riso pollen center -->\n    <circle cx=\"130\" cy=\"130\" r=\"26\" fill=\"{{SECONDARY}}\" />\n    <circle cx=\"122\" cy=\"123\" r=\"3.4\" fill=\"#FAF7F0\" opacity=\"0.7\" />\n    <circle cx=\"138\" cy=\"126\" r=\"2.8\" fill=\"#FAF7F0\" opacity=\"0.65\" />\n    <circle cx=\"131\" cy=\"139\" r=\"3.2\" fill=\"#FAF7F0\" opacity=\"0.65\" />\n  <\/g>\n<\/svg>\n", "citrus_lemon.svg": "<svg viewBox=\"0 0 260 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <filter id=\"riso\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"116%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" result=\"noise\" />\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0\" in=\"noise\" result=\"grain\" />\n      <feComposite in=\"grain\" in2=\"SourceAlpha\" operator=\"in\" result=\"clippedGrain\" />\n      <feBlend in=\"SourceGraphic\" in2=\"clippedGrain\" mode=\"multiply\" />\n    <\/filter>\n  <\/defs>\n  <g filter=\"url(#riso)\" transform=\"rotate(24 130 130)\">\n    <!-- Hand-cut leaf -->\n    <path d=\"M48 112 C28 84, 38 56, 66 56 C76 76, 68 100, 48 112 Z\" fill=\"{{LEAF}}\" opacity=\"0.92\" />\n    <!-- Organic slanted lemon body (Mother Ginger Lemon silhouette) -->\n    <path d=\"M40 132\n             C40 120, 56 112, 68 96\n             C94 64, 164 62, 194 94\n             C206 108, 222 118, 224 130\n             C224 142, 208 150, 194 166\n             C164 198, 94 198, 68 166\n             C56 150, 40 144, 40 132 Z\" fill=\"{{PRIMARY}}\" />\n    <!-- Tactile citrus peel speckles -->\n    <circle cx=\"96\" cy=\"106\" r=\"3.4\" fill=\"{{SECONDARY}}\" opacity=\"0.58\" />\n    <circle cx=\"114\" cy=\"98\" r=\"2.5\" fill=\"{{SECONDARY}}\" opacity=\"0.5\" />\n    <circle cx=\"154\" cy=\"158\" r=\"3.2\" fill=\"{{SECONDARY}}\" opacity=\"0.52\" />\n    <circle cx=\"170\" cy=\"146\" r=\"2.4\" fill=\"{{SECONDARY}}\" opacity=\"0.48\" />\n    <circle cx=\"136\" cy=\"112\" r=\"2.2\" fill=\"#FAF7F0\" opacity=\"0.52\" />\n    <circle cx=\"118\" cy=\"150\" r=\"2.8\" fill=\"#FAF7F0\" opacity=\"0.48\" />\n  <\/g>\n<\/svg>\n", "coffee_drip.svg": "<svg viewBox=\"0 0 260 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <filter id=\"riso\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"116%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" result=\"noise\" />\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0\" in=\"noise\" result=\"grain\" />\n      <feComposite in=\"grain\" in2=\"SourceAlpha\" operator=\"in\" result=\"clippedGrain\" />\n      <feBlend in=\"SourceGraphic\" in2=\"clippedGrain\" mode=\"multiply\" />\n    <\/filter>\n  <\/defs>\n  <g filter=\"url(#riso)\">\n    <!-- Playful background geometric paper dot -->\n    <circle cx=\"164\" cy=\"96\" r=\"56\" fill=\"{{SECONDARY}}\" opacity=\"0.75\" />\n    <!-- Large hand-cut coffee bean -->\n    <g transform=\"rotate(-24 116 142)\">\n      <ellipse cx=\"116\" cy=\"142\" rx=\"54\" ry=\"74\" fill=\"{{PRIMARY}}\" />\n      <path d=\"M116 74 C132 104, 100 176, 116 210\" stroke=\"#FAF7F0\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\" />\n    <\/g>\n    <!-- Small tilted companion bean -->\n    <g transform=\"rotate(30 184 176)\">\n      <ellipse cx=\"184\" cy=\"176\" rx=\"28\" ry=\"38\" fill=\"#2B2420\" opacity=\"0.88\" />\n      <path d=\"M184 142 C192 158, 176 194, 184 210\" stroke=\"#FAF7F0\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\" />\n    <\/g>\n    <!-- Minimal pour-over drip dots -->\n    <circle cx=\"64\" cy=\"72\" r=\"7\" fill=\"{{PRIMARY}}\" opacity=\"0.7\" />\n    <circle cx=\"88\" cy=\"54\" r=\"4.5\" fill=\"{{SECONDARY}}\" />\n  <\/g>\n<\/svg>\n", "melon_slice.svg": "<svg viewBox=\"0 0 260 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <filter id=\"riso\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"116%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" result=\"noise\" />\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0\" in=\"noise\" result=\"grain\" />\n      <feComposite in=\"grain\" in2=\"SourceAlpha\" operator=\"in\" result=\"clippedGrain\" />\n      <feBlend in=\"SourceGraphic\" in2=\"clippedGrain\" mode=\"multiply\" />\n    <\/filter>\n  <\/defs>\n  <g filter=\"url(#riso)\" transform=\"rotate(-14 130 135)\">\n    <!-- Outer hand-cut green rind -->\n    <path d=\"M32 104 C56 206, 204 206, 228 104 L208 100 C186 180, 74 180, 52 100 Z\" fill=\"{{SECONDARY}}\" />\n    <!-- Crisp cream inner pith -->\n    <path d=\"M46 102 C68 188, 192 188, 214 102 L202 100 C182 174, 78 174, 58 100 Z\" fill=\"#FAF7F0\" />\n    <!-- Juicy hand-cut melon flesh -->\n    <path d=\"M54 98 C76 176, 184 176, 206 98 Z\" fill=\"{{PRIMARY}}\" />\n    <!-- Organic dark seeds -->\n    <ellipse cx=\"98\" cy=\"122\" rx=\"4.2\" ry=\"7.2\" transform=\"rotate(-22 98 122)\" fill=\"#241D18\" />\n    <ellipse cx=\"130\" cy=\"134\" rx=\"4.2\" ry=\"7.2\" fill=\"#241D18\" />\n    <ellipse cx=\"162\" cy=\"122\" rx=\"4.2\" ry=\"7.2\" transform=\"rotate(22 162 122)\" fill=\"#241D18\" />\n    <ellipse cx=\"116\" cy=\"112\" rx=\"3.4\" ry=\"5.8\" transform=\"rotate(-10 116 112)\" fill=\"#241D18\" />\n    <ellipse cx=\"146\" cy=\"112\" rx=\"3.4\" ry=\"5.8\" transform=\"rotate(10 146 112)\" fill=\"#241D18\" />\n  <\/g>\n<\/svg>\n", "peach_apricot.svg": "<svg viewBox=\"0 0 260 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <filter id=\"riso\" x=\"-8%\" y=\"-8%\" width=\"116%\" height=\"116%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" result=\"noise\" />\n      <feColorMatrix type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0\" in=\"noise\" result=\"grain\" />\n      <feComposite in=\"grain\" in2=\"SourceAlpha\" operator=\"in\" result=\"clippedGrain\" />\n      <feBlend in=\"SourceGraphic\" in2=\"clippedGrain\" mode=\"multiply\" />\n    <\/filter>\n  <\/defs>\n  <g filter=\"url(#riso)\" transform=\"rotate(-5 130 135)\">\n    <!-- Hand-cut leaf -->\n    <path d=\"M138 66 C158 34, 198 30, 212 48 C196 72, 162 80, 138 66 Z\" fill=\"{{LEAF}}\" opacity=\"0.92\" />\n    <!-- Short organic stem -->\n    <path d=\"M126 68 C127 50, 134 38, 143 34 C147 33, 149 38, 144 43 C138 49, 136 58, 136 70 Z\" fill=\"#3B2E26\" opacity=\"0.88\" />\n    <!-- Plump organic peach / apricot body -->\n    <path d=\"M131 74\n             C104 58, 60 72, 52 114\n             C44 156, 72 204, 118 222\n             C127 226, 135 225, 144 221\n             C191 203, 214 155, 206 112\n             C198 70, 156 58, 131 74 Z\" fill=\"{{PRIMARY}}\" />\n    <!-- Soft paper-cut cleft & blush accent -->\n    <path d=\"M131 76 C121 108, 122 152, 132 198 C126 154, 127 110, 136 78 Z\" fill=\"#FAF7F0\" opacity=\"0.45\" />\n    <ellipse cx=\"94\" cy=\"122\" rx=\"19\" ry=\"28\" transform=\"rotate(-18 94 122)\" fill=\"{{SECONDARY}}\" opacity=\"0.34\" />\n    <!-- Tactile speckles -->\n    <circle cx=\"164\" cy=\"128\" r=\"3.2\" fill=\"#FAF7F0\" opacity=\"0.55\" />\n    <circle cx=\"174\" cy=\"144\" r=\"2.3\" fill=\"#FAF7F0\" opacity=\"0.5\" />\n    <circle cx=\"156\" cy=\"154\" r=\"2.6\" fill=\"#FAF7F0\" opacity=\"0.45\" />\n  <\/g>\n<\/svg>\n"}, "builtAt": "2026-12-13 02:19"};
+
+(function () {
+  const { beans, roasters, origins, producers, varieties, processes, motifs, builtAt } = ARCHIVE_DATA;
+
+  const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
+  const R = byId(roasters);
+  const O = byId(origins);
+  const P = byId(producers);
+  const V = byId(varieties);
+  const PR = byId(processes);
+  const B = byId(beans);
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Stats header
+  const countriesCount = origins.filter((o) => o.level === "country").length;
+  const totalKb = roasters.length + origins.length + producers.length + varieties.length + processes.length;
+  document.getElementById("statsLine").innerHTML =
+    `<strong>${beans.length}</strong> 支豆子 · <strong>${roasters.length}</strong> 家烘焙商 · <strong>${countriesCount}</strong> 个产国 · <strong>${totalKb}</strong> 条知识`;
+  document.getElementById("buildStamp").textContent = `UPDATED ${builtAt}`;
+
+  // Populate dropdowns
+  const roasterSel = document.getElementById("roasterFilter");
+  [...roasters].sort((a, b) => a.canonical_name.localeCompare(b.canonical_name, "zh")).forEach((r) => {
+    const opt = document.createElement("option");
+    opt.value = r.id;
+    opt.textContent = r.canonical_name;
+    roasterSel.appendChild(opt);
+  });
+
+  const procSel = document.getElementById("processFilter");
+  processes.forEach((p) => {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.name_zh;
+    procSel.appendChild(opt);
+  });
+
+  // State
+  let activeView = "cards";
+  let activeTier = "";
+  let repurchaseOnly = false;
+  let activeLib = "origins";
+  let modalBeanId = null;
+  let modalSide = "front";
+
+  // Helper: SVG starburst
+  function starburstSvg(topTxt, subTxt, fillColor) {
+    const cx = 66, cy = 66, rOut = 60, rIn = 42, spikes = 14;
+    const pts = [];
+    for (let i = 0; i < spikes * 2; i++) {
+      const ang = (Math.PI * i) / spikes - Math.PI / 2;
+      const r = i % 2 === 0 ? rOut : rIn;
+      pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+    }
+    return `<svg viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="${pts.join(" ")}" fill="${fillColor}" opacity="0.9"/>
+      <text x="66" y="${subTxt ? 65 : 73}" text-anchor="middle" font-family="Georgia, Songti SC, serif" font-size="22" font-weight="700" fill="#191613">${esc(topTxt)}</text>
+      ${subTxt ? `<text x="66" y="84" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#191613" opacity="0.82">${esc(subTxt)}</text>` : ""}
+    </svg>`;
+  }
+
+  function renderMotifSvg(bean) {
+    const t = bean._theme;
+    const raw = motifs[t.svg] || "";
+    return raw
+      .replace(/id="riso"/g, `id="riso_${bean.id.replace(/[^a-zA-Z0-9]/g, "")}"`)
+      .replace(/url\(#riso\)/g, `url(#riso_${bean.id.replace(/[^a-zA-Z0-9]/g, "")})`)
+      .replace(/\{\{PRIMARY\}\}/g, t.primary)
+      .replace(/\{\{SECONDARY\}\}/g, t.secondary)
+      .replace(/\{\{LEAF\}\}/g, t.leaf);
+  }
+
+  function barcodeSvg(code) {
+    let h = 2166136261;
+    for (let i = 0; i < code.length; i++) { h ^= code.charCodeAt(i); h = Math.imul(h, 16777619); }
+    let x = 0, bars = "";
+    for (let i = 0; i < 42; i++) {
+      h = Math.imul(h ^ (i + 17), 2246822519);
+      const w = (h & 1) ? 2 : 4;
+      bars += `<rect x="${x}" y="0" width="${w}" height="46" fill="#191613"/>`;
+      x += w + ((h & 2) ? 2 : 3);
+    }
+    return `<svg width="${x}" height="46" viewBox="0 0 ${x} 46" xmlns="http://www.w3.org/2000/svg">${bars}</svg>`;
+  }
+
+  function renderBeanCards() {
+    const q = document.getElementById("beanSearch").value.trim().toLowerCase();
+    const rId = roasterSel.value;
+    const pId = procSel.value;
+    const sortBy = document.getElementById("sortSelect").value;
+
+    let list = beans.filter((b) => {
+      if (activeTier && b.price_tier !== activeTier) return false;
+      if (repurchaseOnly && b.repurchase !== "会回购") return false;
+      if (rId && b.roaster_id !== rId) return false;
+      if (pId) {
+        const matchDirect = b.process_id === pId;
+        const matchComp = (b.blend_components || []).some((c) => c.process_id === pId);
+        if (!matchDirect && !matchComp) return false;
+      }
+      if (q) {
+        const blob = [
+          b.id, b.product_name, b.search_key, b.story, b.personal_note,
+          (b.flavor_notes || []).join(" "),
+          b._origin_zh, b._origin_en, b._producer_zh,
+          (R[b.roaster_id] || {}).canonical_name
+        ].join(" ").toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (sortBy === "price_asc") return (a.price_per_g ?? 999) - (b.price_per_g ?? 999);
+      if (sortBy === "price_desc") return (b.price_per_g ?? -1) - (a.price_per_g ?? -1);
+      return (b.purchase_date || b.id).localeCompare(a.purchase_date || a.id);
+    });
+
+    document.getElementById("beanCountMeta").textContent = `显示 ${list.length} / ${beans.length} 支豆子`;
+    const grid = document.getElementById("beanGrid");
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">没有符合筛选条件的豆子，试试放宽条件。</div>`;
+      return;
+    }
+
+    const angles = [-2.0, 1.5, -1.2, 1.8, -1.5];
+    grid.innerHTML = list.map((b) => {
+      const t = b._theme;
+      const rName = (R[b.roaster_id] || {}).canonical_name || "";
+      const flavors = (b.flavor_notes && b.flavor_notes.length) ? b.flavor_notes : ["待解锁", "迷"];
+      const stickersHtml = flavors.slice(0, 5).map((f, idx) => {
+        const bg = t.stickers[idx % t.stickers.length];
+        const ang = angles[idx % angles.length];
+        return `<span class="bc-sticker" style="background:${bg};transform:rotate(${ang}deg)">#${esc(f)}</span>`;
+      }).join("");
+
+      const starMain = b.roast_level ? `${b.roast_level}烘` : "手冲";
+      const starSub = b.agtron != null ? `AG#${b.agtron}` : (b.price_tier || "");
+      const ppgStr = b.price_per_g != null ? `¥${b.price_per_g.toFixed(2)}/g · ${b.price_tier}` : "未记价";
+      const repHtml = b.repurchase
+        ? `<span class="bc-rep-tag ${b.repurchase === "会回购" ? "yes" : ""}">${esc(b.repurchase)}</span>`
+        : `<span>${esc(b.purchase_date || "")}</span>`;
+
+      return `<article class="bean-card" data-bean-id="${esc(b.id)}">
+        <div>
+          <div class="bc-top">
+            <div class="bc-top-left">
+              <span class="bc-hole"></span>
+              <span class="bc-dot" style="background:${t.primary}"></span>
+              <span class="bc-dot" style="background:${t.secondary}"></span>
+            </div>
+            <span class="bc-id">NO. ${esc(b.id)}</span>
+          </div>
+
+          <div class="bc-hero">
+            <div class="bc-titles">
+              <div class="bc-roaster">${esc(rName)}</div>
+              <div class="bc-name">${esc(b.product_name)}</div>
+            </div>
+            <div class="bc-motif-wrap">
+              <div class="bc-star">${starburstSvg(starMain, starSub, t.secondary)}</div>
+              <div class="motif-svg">${renderMotifSvg(b)}</div>
+            </div>
+          </div>
+
+          <div class="bc-rule" style="background:${t.primary}"></div>
+          ${b._origin_en ? `<div class="bc-origin-en" style="color:${t.primary}">${esc(b._origin_en)}</div>` : ""}
+          <div class="bc-origin-zh">${esc(b._origin_zh)}</div>
+          <div class="bc-terroir-line">${esc(b._terroir_summary)}</div>
+        </div>
+
+        <div>
+          <div class="bc-stickers">${stickersHtml}</div>
+          <div class="bc-footer">
+            <span>${esc(ppgStr)}</span>
+            ${repHtml}
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
+    grid.querySelectorAll(".bean-card").forEach((el) => {
+      el.addEventListener("click", () => openBeanModal(el.dataset.beanId, "front"));
+    });
+  }
+
+  // Render Modal Front or Back Live Preview + Full Narrative + Knowledge Jump Links
+  function renderModalContent() {
+    const b = B[modalBeanId];
+    if (!b) return;
+    const t = b._theme;
+    const r = R[b.roaster_id] || {};
+    const flavors = (b.flavor_notes && b.flavor_notes.length) ? b.flavor_notes : ["待解锁", "迷"];
+    const angles = [-2.0, 1.5, -1.2, 1.8, -1.5];
+
+    document.getElementById("btnSideFront").classList.toggle("active", modalSide === "front");
+    document.getElementById("btnSideBack").classList.toggle("active", modalSide === "back");
+
+    let cardHtml = "";
+    if (modalSide === "front") {
+      const starMain = b.roast_level ? `${b.roast_level}烘` : "手冲";
+      const starSub = b.agtron != null ? `AG#${b.agtron}` : (b.price_tier || "");
+      const stickersHtml = flavors.map((f, idx) =>
+        `<span class="bc-sticker" style="background:${t.stickers[idx % t.stickers.length]};transform:rotate(${angles[idx % angles.length]}deg);font-size:15px;padding:5px 12px">#${esc(f)}</span>`
+      ).join("");
+      cardHtml = `<div class="live-ticket">
+        <div>
+          <div class="bc-top">
+            <div class="bc-top-left">
+              <span class="bc-hole"></span>
+              <span class="bc-dot" style="background:${t.primary}"></span>
+              <span class="bc-dot" style="background:${t.secondary}"></span>
+            </div>
+            <span class="bc-id">NO. ${esc(b.id)} · ${b.bean_type === "blend" ? "BLEND" : "SINGLE ORIGIN"}</span>
+          </div>
+          <div class="bc-hero" style="min-height:130px">
+            <div class="bc-titles">
+              <div class="bc-roaster" style="font-size:34px">${esc(r.canonical_name || "")}</div>
+              <div class="bc-name" style="font-size:20px">${esc(b.product_name)}</div>
+              ${b.lot_name ? `<div style="font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--ink-soft);margin-top:4px">/ ${esc(b.lot_name)}</div>` : ""}
+            </div>
+            <div class="bc-motif-wrap" style="width:116px;height:116px">
+              <div class="bc-star">${starburstSvg(starMain, starSub, t.secondary)}</div>
+              <div class="motif-svg">${renderMotifSvg(b)}</div>
+            </div>
+          </div>
+          <div class="bc-rule" style="background:${t.primary}"></div>
+          ${b._origin_en ? `<div class="bc-origin-en" style="color:${t.primary};font-size:11.5px">${esc(b._origin_en)}</div>` : ""}
+          <div class="bc-origin-zh" style="font-size:17px">${esc(b._origin_zh)}</div>
+          <div class="bc-terroir-line" style="font-size:13.5px">${esc(b._terroir_summary)}</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-serif);font-size:12px;font-weight:700;margin-bottom:6px;letter-spacing:0.08em">
+            <span>TASTE PROFILE:</span><span style="color:var(--ink-soft);font-weight:500">风味轮廓</span>
+          </div>
+          <div class="bc-stickers" style="min-height:92px">${stickersHtml}</div>
+          <div class="bc-footer">
+            <span>POUR-OVER ARCHIVE · ${esc(b.roast_level ? b.roast_level + "烘" : "HANDPOUR")}</span>
+            <span>点击上方切换反面小票 →</span>
+          </div>
+        </div>
+      </div>`;
+    } else {
+      const rowsHtml = (b._receipt_rows || []).map((row) => `
+        <div class="dl-row">
+          <div class="dl-k"><span class="dl-k-en">${esc(row.en)}</span><span class="dl-k-zh">${esc(row.zh)}</span></div>
+          <div class="dl-dots"></div>
+          <div class="dl-v"><span class="dl-v-main">${esc(row.val)}</span>${row.sub ? `<span class="dl-v-sub">${esc(row.sub)}</span>` : ""}</div>
+        </div>`).join("");
+      cardHtml = `<div class="live-ticket">
+        <div>
+          <div class="bc-top">
+            <span class="bc-id"><strong>${esc(r.canonical_name || "")}</strong> · ${esc(b.product_name)}</span>
+            <span class="bc-hole"></span>
+          </div>
+          <div class="dl-list">${rowsHtml}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          ${barcodeSvg(b.id)}
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.2em;color:var(--ink-muted)">CJ-${esc(b.id)}</span>
+        </div>
+      </div>`;
+    }
+
+    // Build clickable knowledge links for bidirectional jumping
+    const jumps = [];
+    if (b.roaster_id && R[b.roaster_id]) jumps.push({ tab: "roasters", id: b.roaster_id, label: `烘焙商 · ${R[b.roaster_id].canonical_name}` });
+    (b._origin_chain_ids || []).forEach((oid) => {
+      if (O[oid]) jumps.push({ tab: "origins", id: oid, label: `产地 · ${O[oid].name_zh}` });
+    });
+    (b._producer_ids || []).forEach((pid) => {
+      if (P[pid]) jumps.push({ tab: "producers", id: pid, label: `处理站 · ${P[pid].name_zh}` });
+    });
+    (b._variety_ids || []).forEach((vid) => {
+      if (V[vid]) jumps.push({ tab: "varieties", id: vid, label: `豆种 · ${V[vid].canonical_name}` });
+    });
+    (b._process_ids || []).forEach((prid) => {
+      if (PR[prid]) jumps.push({ tab: "processes", id: prid, label: `处理法 · ${PR[prid].name_zh}` });
+    });
+
+    const priceSummary = b.price_per_g != null
+      ? `规格 ${b.weight_g}g · 实付 ¥${b.price_cny} · 克价 ¥${b.price_per_g.toFixed(2)}/g（${b.price_tier} · 15g 单杯约 ¥${b.cost_per_cup_15g.toFixed(2)}）`
+      : "暂未记录价格";
+
+    const detailCol = `<div class="modal-detail-col">
+      ${b.story ? `<div class="detail-section"><div class="detail-label">Origin Story · 完整豆子故事</div><div class="detail-text">${esc(b.story)}</div></div>` : ""}
+      ${b.personal_note || b.repurchase ? `<div class="detail-section"><div class="detail-label">My Tasting Memo · 我的碎碎念 ${b.repurchase ? `· ${esc(b.repurchase)}` : ""}</div><div class="detail-text">${b.personal_note ? `“${esc(b.personal_note)}”` : "暂无文字短评"}</div></div>` : ""}
+      <div class="detail-section">
+        <div class="detail-label">Price &amp; Source · 价格与渠道</div>
+        <div class="detail-text" style="font-family:var(--font-mono);font-size:13px">${esc(priceSummary)}${b._channel_str ? `<br/>购买渠道：${esc(b._channel_str)}` : ""}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Connected Knowledge · 点击直达图书馆词条</div>
+        <div class="kb-jump-list">
+          ${jumps.map((j) => `<button class="kb-jump-btn" data-tab="${j.tab}" data-id="${esc(j.id)}">${esc(j.label)} →</button>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+    document.getElementById("modalBody").innerHTML = `<div class="modal-card-stage">${cardHtml}</div>${detailCol}`;
+    document.querySelectorAll(".kb-jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToKnowledge(btn.dataset.tab, btn.dataset.id));
+    });
+  }
+
+  function openBeanModal(beanId, side = "front") {
+    modalBeanId = beanId;
+    modalSide = side;
+    renderModalContent();
+    document.getElementById("beanModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    document.getElementById("beanModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  // Library Rendering
+  function renderBeanChips(beanIds) {
+    if (!beanIds || !beanIds.length) return `<span class="kb-beans-label">暂无关联豆子</span>`;
+    return `<span class="kb-beans-label">喝过的相关豆子（${beanIds.length} 支）：</span>` +
+      beanIds.map((bid) => {
+        const b = B[bid];
+        if (!b) return "";
+        const rn = (R[b.roaster_id] || {}).canonical_name || "";
+        return `<button class="bean-link-chip" data-bean-id="${esc(bid)}">${esc(rn)} · ${esc(b.product_name)}</button>`;
+      }).join("");
+  }
+
+  function renderLibrary(focusId = null) {
+    const q = document.getElementById("libSearch").value.trim().toLowerCase();
+    const listEl = document.getElementById("libList");
+    listEl.classList.toggle("tree-mode", activeLib === "origins" && !q);
+
+    const levelZh = { country: "国家", region: "产区", subregion: "次产区/区域", village: "村/微产区" };
+    const ptypeZh = { washing_station: "处理站", estate: "庄园", cooperative: "合作社", exporter: "生豆出口/体系" };
+
+    let items = [];
+    if (activeLib === "origins") {
+      // Depth-first tree ordering for clean hierarchy
+      const ordered = [];
+      const walk = (pid, depth) => {
+        origins.filter((o) => (o.parent_id || null) === pid).forEach((o) => {
+          ordered.push({ ...o, _depth: depth });
+          walk(o.id, depth + 1);
+        });
+      };
+      walk(null, 0);
+      items = ordered.filter((o) => !q || `${o.name_zh} ${o.name_en} ${o.terroir_notes} ${(o.typical_flavors || []).join(" ")}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((o) => `
+        <article class="kb-card ${!q ? `tree-depth-${Math.min(o._depth, 3)}` : ""}" id="kb_${esc(o.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(o.name_zh)}<span class="kb-en">${esc(o.name_en || "")}</span></h3>
+            <span class="kb-badge">${esc(levelZh[o.level] || o.level)}</span>
+          </div>
+          <div class="kb-meta">${esc(o._path_zh)}${o.altitude_range ? ` · 海拔 ${esc(o.altitude_range)}` : ""}</div>
+          <div class="kb-body">${esc(o.terroir_notes || "")}</div>
+          ${(o.typical_flavors || []).length ? `<div class="kb-tags">${o.typical_flavors.map((f) => `<span class="kb-tag">#${esc(f)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(o._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "producers") {
+      items = producers.filter((p) => !q || `${p.name_zh} ${p.name_en} ${p.story_notes} ${(p.highlights || []).join(" ")}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((p) => `
+        <article class="kb-card" id="kb_${esc(p.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(p.name_zh)}<span class="kb-en">${esc(p.name_en || "")}</span></h3>
+            <span class="kb-badge">${esc(ptypeZh[p.producer_type] || p.producer_type)}</span>
+          </div>
+          <div class="kb-meta">所属产地：${esc(p._origin_path || "未知")}</div>
+          <div class="kb-body">${esc(p.story_notes || "")}</div>
+          ${(p.highlights || []).length ? `<div class="kb-tags">${p.highlights.map((h) => `<span class="kb-tag">${esc(h)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(p._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "varieties") {
+      items = varieties.filter((v) => !q || `${v.canonical_name} ${v.name_en} ${(v.aliases || []).join(" ")} ${v.lineage_notes}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((v) => `
+        <article class="kb-card" id="kb_${esc(v.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(v.canonical_name)}<span class="kb-en">${esc(v.name_en || "")}</span></h3>
+            <span class="kb-badge">豆种</span>
+          </div>
+          <div class="kb-body">${esc(v.lineage_notes || "")}</div>
+          ${(v.typical_flavors || []).length ? `<div class="kb-tags">${v.typical_flavors.map((f) => `<span class="kb-tag">#${esc(f)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(v._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "processes") {
+      items = processes.filter((p) => !q || `${p.name_zh} ${p.name_en} ${p.method_notes} ${p.flavor_impact}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((p) => `
+        <article class="kb-card" id="kb_${esc(p.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(p.name_zh)}<span class="kb-en">${esc(p.name_en || "")}</span></h3>
+            <span class="kb-badge">${esc(p.category_zh || p.category)}</span>
+          </div>
+          <div class="kb-body">${esc(p.method_notes || "")}</div>
+          ${p.flavor_impact ? `<div class="kb-meta" style="color:var(--ink-soft)">杯中表现：${esc(p.flavor_impact)}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(p._bean_ids)}</div>
+        </article>`).join("");
+    } else if (activeLib === "roasters") {
+      items = [...roasters]
+        .sort((a, b) => (b._bean_ids.length - a._bean_ids.length) || a.canonical_name.localeCompare(b.canonical_name, "zh"))
+        .filter((r) => !q || `${r.canonical_name} ${(r.aliases || []).join(" ")} ${r.notes} ${(r.style_tags || []).join(" ")}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map((r) => `
+        <article class="kb-card" id="kb_${esc(r.id)}">
+          <div class="kb-head">
+            <h3 class="kb-title">${esc(r.canonical_name)}</h3>
+            <span class="kb-badge">${r._bean_ids.length} 支${r._avg_ppg != null ? ` · 均价 ¥${r._avg_ppg.toFixed(2)}/g` : ""}</span>
+          </div>
+          <div class="kb-meta">${r.city ? `${esc(r.city)} · ` : ""}常用渠道：${esc((r.typical_channels || []).join(" / ") || "未知")}</div>
+          <div class="kb-body">${esc(r.notes || "")}</div>
+          ${(r.style_tags || []).length ? `<div class="kb-tags">${r.style_tags.map((s) => `<span class="kb-tag">${esc(s)}</span>`).join("")}</div>` : ""}
+          <div class="kb-beans">${renderBeanChips(r._bean_ids)}</div>
+        </article>`).join("");
+    }
+
+    document.getElementById("libCountMeta").textContent = `共 ${items.length} 条知识卡`;
+    if (!items.length) {
+      listEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1">没有找到匹配的知识词条。</div>`;
+    }
+
+    listEl.querySelectorAll(".bean-link-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        switchMainView("cards");
+        openBeanModal(chip.dataset.beanId, "front");
+      });
+    });
+
+    if (focusId) {
+      const target = document.getElementById(`kb_${focusId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("highlight-pulse");
+        setTimeout(() => target.classList.remove("highlight-pulse"), 2200);
+      }
+    }
+  }
+
+  function switchMainView(view) {
+    activeView = view;
+    document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
+    document.getElementById("view-cards").classList.toggle("active", view === "cards");
+    document.getElementById("view-library").classList.toggle("active", view === "library");
+  }
+
+  function jumpToKnowledge(tab, id) {
+    closeModal();
+    activeLib = tab;
+    document.getElementById("libSearch").value = "";
+    document.querySelectorAll(".lib-tab").forEach((t) => t.classList.toggle("active", t.dataset.lib === tab));
+    switchMainView("library");
+    renderLibrary(id);
+  }
+
+  // Event wiring
+  document.querySelectorAll(".nav-tab").forEach((t) => {
+    t.addEventListener("click", () => switchMainView(t.dataset.view));
+  });
+
+  document.getElementById("tierPills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn");
+    if (!btn) return;
+    if (btn.id === "repurchaseOnlyBtn") {
+      repurchaseOnly = !repurchaseOnly;
+      btn.classList.toggle("active", repurchaseOnly);
+    } else {
+      activeTier = btn.dataset.tier || "";
+      document.querySelectorAll("#tierPills .pill-btn:not(#repurchaseOnlyBtn)").forEach((p) => {
+        p.classList.toggle("active", (p.dataset.tier || "") === activeTier);
+      });
+    }
+    renderBeanCards();
+  });
+
+  ["beanSearch", "roasterFilter", "processFilter", "sortSelect"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", renderBeanCards);
+    document.getElementById(id).addEventListener("change", renderBeanCards);
+  });
+
+  document.querySelectorAll(".lib-tab").forEach((t) => {
+    t.addEventListener("click", () => {
+      activeLib = t.dataset.lib;
+      document.querySelectorAll(".lib-tab").forEach((x) => x.classList.toggle("active", x.dataset.lib === activeLib));
+      renderLibrary();
+    });
+  });
+
+  document.getElementById("libSearch").addEventListener("input", () => renderLibrary());
+  document.getElementById("btnSideFront").addEventListener("click", () => { modalSide = "front"; renderModalContent(); });
+  document.getElementById("btnSideBack").addEventListener("click", () => { modalSide = "back"; renderModalContent(); });
+  document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+  document.getElementById("beanModal").addEventListener("click", (e) => { if (e.target.id === "beanModal") closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+  // Initial render
+  renderBeanCards();
+  renderLibrary();
+})();
+</script>
+</body>
+</html>
