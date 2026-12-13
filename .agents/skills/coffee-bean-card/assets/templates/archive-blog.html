@@ -881,6 +881,492 @@
     color: var(--paper);
   }
 
+  /* Status Bar & Badges on Archive */
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .status-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--paper-soft);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+  }
+
+  .status-pill {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .status-pill.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .status-pill:hover:not(.active) {
+    color: var(--ink);
+  }
+
+  .bc-status-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--rule);
+    background: var(--paper-soft);
+    color: var(--ink-soft);
+  }
+
+  .bc-status-tag.finished {
+    border-style: dashed;
+    color: var(--ink-muted);
+    background: transparent;
+  }
+
+  /* View 2: Journey (轨迹) Editorial Living Growth Layout */
+  .journey-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .taste-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+
+  .taste-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .taste-headline {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .taste-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .taste-col-title {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  .taste-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .taste-list li {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .taste-list li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    font-weight: 900;
+    color: var(--ink-muted);
+  }
+
+  .taste-list.prefer li::before { content: "✓"; font-size: 11px; top: 2px; color: #4E8264; }
+  .taste-list.caution li::before { content: "△"; font-size: 10px; top: 3px; color: #C84968; }
+
+  .motif-collection-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .motif-mini-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .motif-mini-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px 3px 5px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+
+  .motif-mini-badge svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .chart-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .chart-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .chart-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .chart-svg-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .chart-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .bar-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 92px 1fr 34px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+
+  .bar-row-label {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-track {
+    height: 10px;
+    background: var(--paper-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+
+  .bar-val {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .chapter-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .chapter-period {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .chapter-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .chapter-summary {
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+  }
+
+  /* Monthly Ticket Stub Diary */
+  .diary-section {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+
+  .diary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .diary-month {
+    margin-bottom: 22px;
+  }
+
+  .diary-month:last-child {
+    margin-bottom: 0;
+  }
+
+  .diary-month-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .diary-month-title {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+
+  .diary-month-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .stub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stub-row {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  }
+
+  .stub-row:hover {
+    border-color: var(--ink);
+    background: var(--paper);
+    transform: translateX(2px);
+  }
+
+  .stub-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    padding-top: 2px;
+  }
+
+  .stub-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stub-title-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .stub-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .stub-roaster {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .stub-name {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .stub-meta {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .stub-note {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .stub-milestones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .milestone-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 3px;
+    background: #EFE7DA;
+    border: 1px solid #C8BFA9;
+    color: var(--ink);
+  }
+
+  .stub-right {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink);
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .price-dot {
+    cursor: pointer;
+    transition: r 0.15s;
+  }
+
   .empty-state {
     text-align: center;
     padding: 56px 20px;
@@ -907,18 +1393,26 @@
     .bean-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .modal-body { grid-template-columns: 1fr; }
     .lib-list { grid-template-columns: 1fr; }
+    .charts-grid { grid-template-columns: 1fr; }
+    .chapters-grid { grid-template-columns: 1fr; }
+    .taste-cols { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 620px) {
     .wrap { padding: 0 14px 60px; }
     header.masthead { padding: 28px 0 16px; margin-bottom: 20px; }
-    .nav-tab { font-size: 18px; }
+    nav.main-nav { gap: 18px; }
+    .nav-tab { font-size: 17px; }
+    .nav-tab .tab-en { display: none; }
     .bean-grid { grid-template-columns: 1fr; gap: 16px; }
     .bean-card { min-height: 410px; padding: 20px 18px 16px; }
     .bc-roaster { font-size: 27px; }
     .kb-card { padding: 18px 16px; }
     .kb-card.tree-depth-1 { margin-left: 14px; }
     .kb-card.tree-depth-2 { margin-left: 28px; }
+    .taste-card, .chart-card, .diary-section { padding: 16px; }
+    .stub-row { grid-template-columns: 44px 1fr; gap: 8px; padding: 11px 12px; }
+    .stub-right { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; }
     .modal-backdrop { padding: 10px; align-items: flex-end; }
     .modal-shell { max-height: 94vh; border-radius: 12px 12px 0 0; }
     .modal-bar { padding: 12px 14px; gap: 8px; }
@@ -938,13 +1432,14 @@
       <div class="masthead-top">
         <div>
           <h1 class="brand-title">Coffee Journal</h1>
-          <div class="brand-sub">手冲咖啡豆卡档案与个人风土图书馆</div>
+          <div class="brand-sub">会生长的手冲豆卡档案、味觉轨迹与风土图书馆</div>
         </div>
         <div class="stats-line" id="statsLine"></div>
       </div>
 
       <nav class="main-nav" aria-label="主导航">
         <button class="nav-tab active" data-view="cards">豆卡馆 <span class="tab-en">Archive</span></button>
+        <button class="nav-tab" data-view="journey">轨迹 <span class="tab-en">Journey</span></button>
         <button class="nav-tab" data-view="library">图书馆 <span class="tab-en">Library</span></button>
       </nav>
     </header>
@@ -952,6 +1447,14 @@
     <!-- View 1: 豆卡馆 -->
     <section id="view-cards" class="view-section active">
       <div class="toolbar">
+        <div class="status-bar">
+          <div class="status-pills" id="statusPills" role="tablist" aria-label="饮用状态筛选">
+            <button class="status-pill active" data-status="active" id="statusPillActive">在喝 / 养豆</button>
+            <button class="status-pill" data-status="finished" id="statusPillFinished">已空袋</button>
+            <button class="status-pill" data-status="all" id="statusPillAll">全部归档</button>
+          </div>
+          <div class="result-meta" id="beanCountMeta"></div>
+        </div>
         <div class="toolbar-row">
           <input id="beanSearch" class="search-input" type="search" placeholder="搜索豆名、烘焙商、产区、处理站、风味或碎碎念…" />
           <select id="roasterFilter" class="filter-select"><option value="">全部烘焙商</option></select>
@@ -971,14 +1474,18 @@
             <button class="pill-btn" data-tier="T4">T4 高阶 &gt;¥0.80</button>
             <button class="pill-btn" id="repurchaseOnlyBtn" data-rep="1">★ 仅看会回购</button>
           </div>
-          <div class="result-meta" id="beanCountMeta"></div>
         </div>
       </div>
 
       <div class="bean-grid" id="beanGrid"></div>
     </section>
 
-    <!-- View 2: 图书馆 -->
+    <!-- View 2: 轨迹 Journey -->
+    <section id="view-journey" class="view-section">
+      <div class="journey-stack" id="journeyRoot"></div>
+    </section>
+
+    <!-- View 3: 图书馆 -->
     <section id="view-library" class="view-section">
       <div class="toolbar">
         <div class="lib-tabs" id="libTabs">
@@ -1030,7 +1537,7 @@
 const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
 (function () {
-  const { beans, roasters, origins, producers, varieties, processes, motifs, builtAt } = ARCHIVE_DATA;
+  const { beans, roasters, origins, producers, varieties, processes, motifs, journey, builtAt } = ARCHIVE_DATA;
 
   const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
   const R = byId(roasters);
@@ -1042,12 +1549,17 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // Stats header
+  // Stats header & status pill counts
+  const activeBeansCount = beans.filter((b) => b._is_active).length;
+  const finishedBeansCount = beans.length - activeBeansCount;
   const countriesCount = origins.filter((o) => o.level === "country").length;
   const totalKb = roasters.length + origins.length + producers.length + varieties.length + processes.length;
   document.getElementById("statsLine").innerHTML =
-    `<strong>${beans.length}</strong> 支豆子 · <strong>${roasters.length}</strong> 家烘焙商 · <strong>${countriesCount}</strong> 个产国 · <strong>${totalKb}</strong> 条知识`;
+    `<strong>${activeBeansCount}</strong> 支在喝 · <strong>${beans.length}</strong> 支累计 · <strong>${roasters.length}</strong> 家烘焙商 · <strong>${countriesCount}</strong> 个产国 · <strong>${totalKb}</strong> 条知识`;
   document.getElementById("buildStamp").textContent = `UPDATED ${builtAt}`;
+  document.getElementById("statusPillActive").textContent = `在喝 / 养豆 (${activeBeansCount})`;
+  document.getElementById("statusPillFinished").textContent = `已空袋 (${finishedBeansCount})`;
+  document.getElementById("statusPillAll").textContent = `全部归档 (${beans.length})`;
 
   // Populate dropdowns
   const roasterSel = document.getElementById("roasterFilter");
@@ -1068,9 +1580,11 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
   // State
   let activeView = "cards";
+  let activeStatus = "active";
   let activeTier = "";
   let repurchaseOnly = false;
   let activeLib = "origins";
+  let diaryOrder = "desc";
   let modalBeanId = null;
   let modalSide = "front";
 
@@ -1090,15 +1604,20 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
     </svg>`;
   }
 
+  function renderMotifSvgFromMeta(svgName, primary, secondary, leaf, uid) {
+    const raw = motifs[svgName] || "";
+    const safeUid = String(uid || "m").replace(/[^a-zA-Z0-9]/g, "");
+    return raw
+      .replace(/id="riso"/g, `id="riso_${safeUid}"`)
+      .replace(/url\(#riso\)/g, `url(#riso_${safeUid})`)
+      .replace(/\{\{PRIMARY\}\}/g, primary)
+      .replace(/\{\{SECONDARY\}\}/g, secondary)
+      .replace(/\{\{LEAF\}\}/g, leaf);
+  }
+
   function renderMotifSvg(bean) {
     const t = bean._theme;
-    const raw = motifs[t.svg] || "";
-    return raw
-      .replace(/id="riso"/g, `id="riso_${bean.id.replace(/[^a-zA-Z0-9]/g, "")}"`)
-      .replace(/url\(#riso\)/g, `url(#riso_${bean.id.replace(/[^a-zA-Z0-9]/g, "")})`)
-      .replace(/\{\{PRIMARY\}\}/g, t.primary)
-      .replace(/\{\{SECONDARY\}\}/g, t.secondary)
-      .replace(/\{\{LEAF\}\}/g, t.leaf);
+    return renderMotifSvgFromMeta(t.svg, t.primary, t.secondary, t.leaf, bean.id);
   }
 
   function barcodeSvg(code) {
@@ -1121,6 +1640,8 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
     const sortBy = document.getElementById("sortSelect").value;
 
     let list = beans.filter((b) => {
+      if (activeStatus === "active" && !b._is_active) return false;
+      if (activeStatus === "finished" && b._is_active) return false;
       if (activeTier && b.price_tier !== activeTier) return false;
       if (repurchaseOnly && b.repurchase !== "会回购") return false;
       if (rId && b.roaster_id !== rId) return false;
@@ -1147,10 +1668,11 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
       return (b.purchase_date || b.id).localeCompare(a.purchase_date || a.id);
     });
 
-    document.getElementById("beanCountMeta").textContent = `显示 ${list.length} / ${beans.length} 支豆子`;
+    const scopeLabel = activeStatus === "active" ? "在喝 / 养豆" : (activeStatus === "finished" ? "已空袋" : "全部");
+    document.getElementById("beanCountMeta").textContent = `${scopeLabel} · 显示 ${list.length} 支`;
     const grid = document.getElementById("beanGrid");
     if (!list.length) {
-      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">没有符合筛选条件的豆子，试试放宽条件。</div>`;
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">当前筛选下没有匹配的豆子，试试切换上方状态或放宽条件。</div>`;
       return;
     }
 
@@ -1168,9 +1690,12 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
       const starMain = b.roast_level ? `${b.roast_level}烘` : "手冲";
       const starSub = b.agtron != null ? `AG#${b.agtron}` : (b.price_tier || "");
       const ppgStr = b.price_per_g != null ? `¥${b.price_per_g.toFixed(2)}/g · ${b.price_tier}` : "未记价";
+      const statusBadge = b._status !== "drinking"
+        ? `<span class="bc-status-tag ${b._status === "finished" ? "finished" : ""}">${esc(b._status_label)}</span>`
+        : "";
       const repHtml = b.repurchase
         ? `<span class="bc-rep-tag ${b.repurchase === "会回购" ? "yes" : ""}">${esc(b.repurchase)}</span>`
-        : `<span>${esc(b.purchase_date || "")}</span>`;
+        : (statusBadge || `<span>${esc(b.purchase_date || "")}</span>`);
 
       return `<article class="bean-card" data-bean-id="${esc(b.id)}">
         <div>
@@ -1204,7 +1729,7 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
           <div class="bc-stickers">${stickersHtml}</div>
           <div class="bc-footer">
             <span>${esc(ppgStr)}</span>
-            ${repHtml}
+            <span style="display:inline-flex;align-items:center;gap:6px">${b.repurchase && statusBadge ? statusBadge : ""}${repHtml}</span>
           </div>
         </div>
       </article>`;
@@ -1342,6 +1867,11 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
     if (b.purchase_date) {
       priceRows.push({ label: "购入日期", value: b.purchase_date, muted: false });
     }
+    priceRows.push({
+      label: "当前状态",
+      value: b.finished_date ? `${b._status_label}（${b.finished_date}）` : (b._status_label || "在喝"),
+      muted: b._status === "finished",
+    });
     const priceTableHtml = `<table class="price-table" aria-label="价格与渠道">
       <tbody>
         ${priceRows.map((row) => `<tr><th>${esc(row.label)}</th><td class="${row.muted ? "is-muted" : ""}">${row.html != null ? row.html : esc(row.value)}</td></tr>`).join("")}
@@ -1690,6 +2220,303 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
     document.body.style.overflow = "";
   }
 
+  // Journey Rendering (轨迹: Taste Profile + 4 Native SVG Charts + Stage Chapters + Monthly Diary)
+  function buildPriceTrajectorySvg(series) {
+    if (!series || !series.length) return `<div class="empty-state" style="padding:24px">暂无价格记录</div>`;
+    const W = 520, H = 212;
+    const padL = 46, padR = 22, padT = 22, padB = 34;
+    const pw = W - padL - padR;
+    const ph = H - padT - padB;
+    const maxY = Math.max(1.05, Math.ceil(Math.max(...series.map((s) => s.ppg)) * 10) / 10 + 0.1);
+    const xAt = (i) => series.length === 1 ? padL + pw / 2 : padL + (i / (series.length - 1)) * pw;
+    const yAt = (v) => padT + ph - (v / maxY) * ph;
+
+    const guides = [
+      { v: 0.20, label: "T1 ¥0.20" },
+      { v: 0.45, label: "T2 ¥0.45" },
+      { v: 0.80, label: "T3 ¥0.80" },
+    ].filter((g) => g.v <= maxY);
+
+    const pts = series.map((s, i) => ({ ...s, x: xAt(i), y: yAt(s.ppg) }));
+    const polyPts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const areaPts = `${pts[0].x.toFixed(1)},${(padT + ph).toFixed(1)} ${polyPts} ${pts[pts.length - 1].x.toFixed(1)},${(padT + ph).toFixed(1)}`;
+    const peak = pts.reduce((a, b) => (b.ppg > a.ppg ? b : a), pts[0]);
+
+    const xTickIdx = [...new Set([0, Math.floor((pts.length - 1) / 2), pts.length - 1])];
+
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="克价演变轨迹图">
+      ${guides.map((g) => {
+        const gy = yAt(g.v).toFixed(1);
+        return `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#D8D0C2" stroke-dasharray="4 4" stroke-width="1"/>
+          <text x="${padL - 6}" y="${(Number(gy) + 3.5).toFixed(1)}" text-anchor="end" font-family="monospace" font-size="9.5" fill="#8C8378">${g.label.split(" ")[1]}</text>
+          <text x="${W - padR}" y="${(Number(gy) - 4).toFixed(1)}" text-anchor="end" font-family="monospace" font-size="9" fill="#A0968A">${g.label.split(" ")[0]}</text>`;
+      }).join("")}
+      <line x1="${padL}" y1="${padT + ph}" x2="${W - padR}" y2="${padT + ph}" stroke="#2A241F" stroke-width="1.2"/>
+      <polygon points="${areaPts}" fill="#C84968" opacity="0.08"/>
+      <polyline points="${polyPts}" fill="none" stroke="#191613" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${pts.map((p) => {
+        const isPeak = p.id === peak.id;
+        const fill = p.status === "finished" ? "#FAF7F0" : "#DC4C35";
+        const stroke = p.status === "finished" ? "#191613" : "#191613";
+        return `<g class="price-dot" data-bean-id="${esc(p.id)}">
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isPeak ? 5.5 : 4.2}" fill="${fill}" stroke="${stroke}" stroke-width="1.8">
+            <title>${esc(p.date)} · ${esc(p.roaster)} ${esc(p.label)}（¥${p.ppg.toFixed(2)}/g · ${esc(p.tier)}）</title>
+          </circle>
+        </g>`;
+      }).join("")}
+      <text x="${Math.min(Math.max(peak.x, padL + 42), W - padR - 42).toFixed(1)}" y="${Math.max(peak.y - 10, 12).toFixed(1)}" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#DC4C35">峰值 ¥${peak.ppg.toFixed(2)} · ${esc(peak.label)}</text>
+      ${xTickIdx.map((idx) => {
+        const p = pts[idx];
+        const anchor = idx === 0 ? "start" : (idx === pts.length - 1 ? "end" : "middle");
+        return `<text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="${anchor}" font-family="monospace" font-size="10" fill="#8C8378">${esc((p.date || "").slice(0, 7))}</text>`;
+      }).join("")}
+    </svg>`;
+  }
+
+  function buildRoastEvolutionSvg(months) {
+    if (!months || !months.length) return `<div class="empty-state" style="padding:24px">暂无烘度数据</div>`;
+    const W = 520, H = 196;
+    const padL = 24, padR = 24, padT = 26, padB = 34;
+    const pw = W - padL - padR;
+    const ph = H - padT - padB;
+    const maxTotal = Math.max(...months.map((m) => m.total), 1);
+    const levels = [
+      { key: "中深", color: "#4A3528" },
+      { key: "中", color: "#805840" },
+      { key: "中浅", color: "#BF7E58" },
+      { key: "浅", color: "#DE9F47" },
+      { key: "极浅", color: "#EBD08A" },
+      { key: "未标", color: "#CFC7B8" },
+    ];
+    const slotW = pw / months.length;
+    const barW = Math.min(54, slotW * 0.56);
+
+    const bars = months.map((m, idx) => {
+      const cx = padL + slotW * idx + slotW / 2;
+      const x = cx - barW / 2;
+      let curY = padT + ph;
+      const segs = [];
+      levels.forEach((lv) => {
+        const cnt = m.counts[lv.key] || 0;
+        if (!cnt) return;
+        const segH = (cnt / maxTotal) * ph;
+        curY -= segH;
+        segs.push(`<rect x="${x.toFixed(1)}" y="${curY.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(segH - 1, 2).toFixed(1)}" fill="${lv.color}" rx="1.5"><title>${esc(m.month)} · ${lv.key}烘：${cnt} 支</title></rect>`);
+      });
+      return `${segs.join("")}
+        <text x="${cx.toFixed(1)}" y="${(curY - 7).toFixed(1)}" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#5A534B">${m.total} 支</text>
+        <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#8C8378">${esc(m.month.replace("-", "."))}</text>`;
+    }).join("");
+
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="按月烘焙度迁移图">
+      <line x1="${padL}" y1="${padT + ph}" x2="${W - padR}" y2="${padT + ph}" stroke="#2A241F" stroke-width="1.2"/>
+      ${bars}
+    </svg>`;
+  }
+
+  function renderJourney() {
+    const root = document.getElementById("journeyRoot");
+    if (!root) return;
+    const j = journey || {};
+    const tp = j.tasteProfile || {};
+    const usedMotifs = j.usedMotifs || [];
+    const motifTotal = j.motifTotal || Object.keys(motifs).length;
+
+    const motifMiniHtml = usedMotifs.map((m, idx) => `
+      <span class="motif-mini-badge" title="${esc(m.svg.replace(".svg", ""))} · 出现 ${m.count} 次">
+        ${renderMotifSvgFromMeta(m.svg, m.primary, m.secondary, m.leaf, `jm_${idx}`)}
+        <span>×${m.count}</span>
+      </span>`).join("");
+
+    const tasteCardHtml = `<section class="taste-card">
+      <div class="taste-card-head">
+        <span class="section-kicker">TASTE CONSENSUS · 活的个人口味共识</span>
+        <span class="section-kicker">${tp.updated_at ? `UPDATED ${esc(tp.updated_at)}` : ""}</span>
+      </div>
+      <div class="taste-headline">${esc(tp.headline || "持续喝豆中，等待沉淀个人口味画像。")}</div>
+      <div class="taste-cols">
+        <div>
+          <div class="taste-col-title">已确认偏好的风味与选品方向</div>
+          <ul class="taste-list prefer">
+            ${(tp.preferred_traits || []).map((x) => `<li>${esc(x)}</li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <div class="taste-col-title">已确认的避坑与谨慎边界</div>
+          <ul class="taste-list caution">
+            ${(tp.caution_traits || []).map((x) => `<li>${esc(x)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+      <div class="motif-collection-strip">
+        <div class="section-kicker">RISOCUT MOTIF STAMPS · 已点亮风味剪纸图标 <strong>${usedMotifs.length} / ${motifTotal}</strong> 枚</div>
+        <div class="motif-mini-list">${motifMiniHtml}</div>
+      </div>
+    </section>`;
+
+    const procMax = Math.max(...(j.processCounts || []).map((x) => x.count), 1);
+    const procPalette = ["#547F9F", "#DC4C35", "#E59C38", "#C84968", "#558E74"];
+    const procBarsHtml = (j.processCounts || []).map((item, i) => `
+      <div class="bar-row">
+        <span class="bar-row-label">${esc(item.name)}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${(item.count / procMax) * 100}%;background:${procPalette[i % procPalette.length]}"></div></div>
+        <span class="bar-val">${item.count} 支</span>
+      </div>`).join("");
+
+    const countryChipsHtml = (j.countryCounts || []).map((c) =>
+      `<span class="kb-tag" style="font-family:var(--font-mono);font-size:12px">${esc(c.name)} · ${c.count} 支</span>`
+    ).join("");
+
+    const flMax = Math.max(...(j.topFlavors || []).map((x) => x.count), 1);
+    const flPalette = ["#DC4C35", "#558E74", "#E59C38", "#C84968", "#547F9F", "#8B573C"];
+    const flavorBarsHtml = (j.topFlavors || []).slice(0, 8).map((item, i) => `
+      <div class="bar-row">
+        <span class="bar-row-label">#${esc(item.name)}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${(item.count / flMax) * 100}%;background:${flPalette[i % flPalette.length]}"></div></div>
+        <span class="bar-val">${item.count} 次</span>
+      </div>`).join("");
+
+    const chartsHtml = `<div class="charts-grid">
+      <article class="chart-card">
+        <div>
+          <div class="section-kicker">01 · UNIT PRICE TRAJECTORY</div>
+          <div class="chart-title">克价演变轨迹</div>
+          <div class="chart-sub">实心红点 = 在喝 / 养豆，空心点 = 已空袋，点击圆点可直达豆卡</div>
+        </div>
+        <div class="chart-svg-wrap">${buildPriceTrajectorySvg(j.priceSeries)}</div>
+      </article>
+
+      <article class="chart-card">
+        <div>
+          <div class="section-kicker">02 · ROAST EVOLUTION</div>
+          <div class="chart-title">按月烘焙度迁移</div>
+          <div class="chart-sub">从早期中/中深烘逐步转向浅烘与极浅烘</div>
+        </div>
+        <div class="chart-svg-wrap">${buildRoastEvolutionSvg(j.roastByMonth)}</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#EBD08A"></span>极浅</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#DE9F47"></span>浅</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#BF7E58"></span>中浅</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#805840"></span>中</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#4A3528"></span>中深</span>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div>
+          <div class="section-kicker">03 · PROCESS &amp; ORIGIN MAP</div>
+          <div class="chart-title">处理法与产国版图</div>
+          <div class="chart-sub">已解锁 ${countriesCount} 个产国与 ${(j.processCounts || []).length} 种处理方式</div>
+        </div>
+        <div class="bar-rows">${procBarsHtml}</div>
+        <div class="kb-tags" style="margin:6px 0 0">${countryChipsHtml}</div>
+      </article>
+
+      <article class="chart-card">
+        <div>
+          <div class="section-kicker">04 · RECURRING FLAVORS</div>
+          <div class="chart-title">高频风味词偏好</div>
+          <div class="chart-sub">历次豆单中反复出现的代表性风味轮廓</div>
+        </div>
+        <div class="bar-rows">${flavorBarsHtml}</div>
+      </article>
+    </div>`;
+
+    const chaptersHtml = (tp.chapters && tp.chapters.length) ? `<div class="chapters-grid">
+      ${tp.chapters.map((ch, idx) => `
+        <article class="chapter-card">
+          <div class="chapter-period">STAGE 0${idx + 1} · ${esc(ch.period)}</div>
+          <div class="chapter-title">${esc(ch.title)}</div>
+          <div class="chapter-summary">${esc(ch.summary)}</div>
+        </article>`).join("")}
+    </div>` : "";
+
+    // Monthly Ticket Stub Diary
+    const byMonth = {};
+    beans.forEach((b) => {
+      const ym = (b.purchase_date || b.id.slice(0, 6).replace(/(\d{4})(\d{2})/, "$1-$2")).slice(0, 7);
+      if (!byMonth[ym]) byMonth[ym] = [];
+      byMonth[ym].push(b);
+    });
+    const monthKeys = Object.keys(byMonth).sort((a, b) => diaryOrder === "desc" ? b.localeCompare(a) : a.localeCompare(b));
+
+    const monthsHtml = monthKeys.map((ym) => {
+      const list = [...byMonth[ym]].sort((a, b) => {
+        const da = a.purchase_date || a.id;
+        const db = b.purchase_date || b.id;
+        return diaryOrder === "desc" ? db.localeCompare(da) : da.localeCompare(db);
+      });
+      const priced = list.filter((x) => x.price_per_g != null);
+      const avgP = priced.length ? (priced.reduce((s, x) => s + x.price_per_g, 0) / priced.length).toFixed(2) : null;
+      return `<div class="diary-month">
+        <div class="diary-month-head">
+          <span class="diary-month-title">${esc(ym.replace("-", " · "))}</span>
+          <span class="diary-month-meta">共 ${list.length} 支${avgP ? ` · 均价 ¥${avgP}/g` : ""}</span>
+        </div>
+        <div class="stub-list">
+          ${list.map((b) => {
+            const rn = (R[b.roaster_id] || {}).canonical_name || "";
+            const dayStr = (b.purchase_date || "").slice(5) || b.id.slice(-3);
+            const procLabel = b.process_id && PR[b.process_id] ? PR[b.process_id].name_zh : "";
+            const metaLine = [b._origin_zh, procLabel, b.roast_level ? `${b.roast_level}烘` : ""].filter(Boolean).join(" · ");
+            const ppgStr = b.price_per_g != null ? `¥${b.price_per_g.toFixed(2)}/g · ${b.price_tier}` : "未记价";
+            const msHtml = (b._milestones || []).length
+              ? `<div class="stub-milestones">${b._milestones.map((m) => `<span class="milestone-chip">✦ ${esc(m)}</span>`).join("")}</div>`
+              : "";
+            return `<article class="stub-row" data-bean-id="${esc(b.id)}">
+              <div class="stub-date">${esc(dayStr)}</div>
+              <div class="stub-main">
+                <div class="stub-title-line">
+                  <span class="stub-dot" style="background:${b._theme.primary}"></span>
+                  <span class="stub-roaster">${esc(rn)}</span>
+                  <span class="stub-name">${esc(b.product_name)}</span>
+                  <span class="bc-status-tag ${b._status === "finished" ? "finished" : ""}">${esc(b._status_label)}</span>
+                </div>
+                <div class="stub-meta">${esc(metaLine)}</div>
+                ${msHtml}
+                ${b.personal_note ? `<div class="stub-note">“${esc(b.personal_note)}”</div>` : ""}
+              </div>
+              <div class="stub-right">
+                <span>${esc(ppgStr)}</span>
+                ${b.repurchase ? `<span class="bc-rep-tag ${b.repurchase === "会回购" ? "yes" : ""}">${esc(b.repurchase)}</span>` : ""}
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      </div>`;
+    }).join("");
+
+    const diaryHtml = `<section class="diary-section">
+      <div class="diary-head">
+        <div>
+          <div class="section-kicker">MONTHLY DIARY · 按月票根时间轴</div>
+          <div class="chart-title" style="margin-top:2px">全部 ${beans.length} 支豆子的完整品饮轨迹</div>
+        </div>
+        <div class="status-pills" id="diaryOrderSwitch" role="tablist" aria-label="时间轴排序">
+          <button class="status-pill ${diaryOrder === "desc" ? "active" : ""}" data-order="desc">倒序（最新在上）</button>
+          <button class="status-pill ${diaryOrder === "asc" ? "active" : ""}" data-order="asc">正序（从入坑顺看）</button>
+        </div>
+      </div>
+      ${monthsHtml}
+    </section>`;
+
+    root.innerHTML = `${tasteCardHtml}${chartsHtml}${chaptersHtml}${diaryHtml}`;
+
+    // Wire interactive clicks inside Journey
+    root.querySelectorAll(".stub-row, .price-dot").forEach((el) => {
+      el.addEventListener("click", () => openBeanModal(el.dataset.beanId, "front"));
+    });
+    const orderSwitch = document.getElementById("diaryOrderSwitch");
+    if (orderSwitch) {
+      orderSwitch.addEventListener("click", (e) => {
+        const btn = e.target.closest(".status-pill");
+        if (!btn) return;
+        diaryOrder = btn.dataset.order || "desc";
+        renderJourney();
+      });
+    }
+  }
+
   // Library Rendering
   function renderBeanChips(beanIds) {
     if (!beanIds || !beanIds.length) return `<span class="kb-beans-label">暂无关联豆子</span>`;
@@ -1709,6 +2536,8 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
     const levelZh = { country: "国家", region: "产区", subregion: "次产区/区域", village: "村/微产区" };
     const ptypeZh = { washing_station: "处理站", estate: "庄园", cooperative: "合作社", exporter: "生豆出口/体系" };
+    const fmtUnlock = (ym) => ym ? `首次解锁 ${ym}` : "";
+    const fmtDepth = (procs) => (procs && procs.length > 1) ? `覆盖 ${procs.join(" / ")}` : "";
 
     let items = [];
     if (activeLib === "origins") {
@@ -1722,30 +2551,36 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
       };
       walk(null, 0);
       items = ordered.filter((o) => !q || `${o.name_zh} ${o.name_en} ${o.terroir_notes} ${(o.typical_flavors || []).join(" ")}`.toLowerCase().includes(q));
-      listEl.innerHTML = items.map((o) => `
+      listEl.innerHTML = items.map((o) => {
+        const metaBits = [o._path_zh, o.altitude_range ? `海拔 ${o.altitude_range}` : "", fmtUnlock(o._first_unlocked), fmtDepth(o._processes_explored)].filter(Boolean);
+        return `
         <article class="kb-card ${!q ? `tree-depth-${Math.min(o._depth, 3)}` : ""}" id="kb_${esc(o.id)}">
           <div class="kb-head">
             <h3 class="kb-title">${esc(o.name_zh)}<span class="kb-en">${esc(o.name_en || "")}</span></h3>
             <span class="kb-badge">${esc(levelZh[o.level] || o.level)}</span>
           </div>
-          <div class="kb-meta">${esc(o._path_zh)}${o.altitude_range ? ` · 海拔 ${esc(o.altitude_range)}` : ""}</div>
+          <div class="kb-meta">${esc(metaBits.join(" · "))}</div>
           <div class="kb-body">${esc(o.terroir_notes || "")}</div>
           ${(o.typical_flavors || []).length ? `<div class="kb-tags">${o.typical_flavors.map((f) => `<span class="kb-tag">#${esc(f)}</span>`).join("")}</div>` : ""}
           <div class="kb-beans">${renderBeanChips(o._bean_ids)}</div>
-        </article>`).join("");
+        </article>`;
+      }).join("");
     } else if (activeLib === "producers") {
       items = producers.filter((p) => !q || `${p.name_zh} ${p.name_en} ${p.story_notes} ${(p.highlights || []).join(" ")}`.toLowerCase().includes(q));
-      listEl.innerHTML = items.map((p) => `
+      listEl.innerHTML = items.map((p) => {
+        const metaBits = [`所属产地：${p._origin_path || "未知"}`, fmtUnlock(p._first_unlocked)].filter(Boolean);
+        return `
         <article class="kb-card" id="kb_${esc(p.id)}">
           <div class="kb-head">
             <h3 class="kb-title">${esc(p.name_zh)}<span class="kb-en">${esc(p.name_en || "")}</span></h3>
             <span class="kb-badge">${esc(ptypeZh[p.producer_type] || p.producer_type)}</span>
           </div>
-          <div class="kb-meta">所属产地：${esc(p._origin_path || "未知")}</div>
+          <div class="kb-meta">${esc(metaBits.join(" · "))}</div>
           <div class="kb-body">${esc(p.story_notes || "")}</div>
           ${(p.highlights || []).length ? `<div class="kb-tags">${p.highlights.map((h) => `<span class="kb-tag">${esc(h)}</span>`).join("")}</div>` : ""}
           <div class="kb-beans">${renderBeanChips(p._bean_ids)}</div>
-        </article>`).join("");
+        </article>`;
+      }).join("");
     } else if (activeLib === "varieties") {
       items = varieties.filter((v) => !q || `${v.canonical_name} ${v.name_en} ${(v.aliases || []).join(" ")} ${v.lineage_notes}`.toLowerCase().includes(q));
       listEl.innerHTML = items.map((v) => `
@@ -1754,6 +2589,7 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
             <h3 class="kb-title">${esc(v.canonical_name)}<span class="kb-en">${esc(v.name_en || "")}</span></h3>
             <span class="kb-badge">豆种</span>
           </div>
+          ${v._first_unlocked ? `<div class="kb-meta">${esc(fmtUnlock(v._first_unlocked))} · 已品饮 ${v._bean_ids.length} 支</div>` : ""}
           <div class="kb-body">${esc(v.lineage_notes || "")}</div>
           ${(v.typical_flavors || []).length ? `<div class="kb-tags">${v.typical_flavors.map((f) => `<span class="kb-tag">#${esc(f)}</span>`).join("")}</div>` : ""}
           <div class="kb-beans">${renderBeanChips(v._bean_ids)}</div>
@@ -1766,6 +2602,7 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
             <h3 class="kb-title">${esc(p.name_zh)}<span class="kb-en">${esc(p.name_en || "")}</span></h3>
             <span class="kb-badge">${esc(p.category_zh || p.category)}</span>
           </div>
+          ${p._first_unlocked ? `<div class="kb-meta">${esc(fmtUnlock(p._first_unlocked))} · 已品饮 ${p._bean_ids.length} 支</div>` : ""}
           <div class="kb-body">${esc(p.method_notes || "")}</div>
           ${p.flavor_impact ? `<div class="kb-meta" style="color:var(--ink-soft)">杯中表现：${esc(p.flavor_impact)}</div>` : ""}
           <div class="kb-beans">${renderBeanChips(p._bean_ids)}</div>
@@ -1774,17 +2611,25 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
       items = [...roasters]
         .sort((a, b) => (b._bean_ids.length - a._bean_ids.length) || a.canonical_name.localeCompare(b.canonical_name, "zh"))
         .filter((r) => !q || `${r.canonical_name} ${(r.aliases || []).join(" ")} ${r.notes} ${(r.style_tags || []).join(" ")}`.toLowerCase().includes(q));
-      listEl.innerHTML = items.map((r) => `
+      listEl.innerHTML = items.map((r) => {
+        const metaBits = [
+          r.city || "",
+          `常用渠道：${(r.typical_channels || []).join(" / ") || "未知"}`,
+          fmtUnlock(r._first_unlocked),
+          fmtDepth(r._processes_explored),
+        ].filter(Boolean);
+        return `
         <article class="kb-card" id="kb_${esc(r.id)}">
           <div class="kb-head">
             <h3 class="kb-title">${esc(r.canonical_name)}</h3>
             <span class="kb-badge">${r._bean_ids.length} 支${r._avg_ppg != null ? ` · 均价 ¥${r._avg_ppg.toFixed(2)}/g` : ""}</span>
           </div>
-          <div class="kb-meta">${r.city ? `${esc(r.city)} · ` : ""}常用渠道：${esc((r.typical_channels || []).join(" / ") || "未知")}</div>
+          <div class="kb-meta">${esc(metaBits.join(" · "))}</div>
           <div class="kb-body">${esc(r.notes || "")}</div>
           ${(r.style_tags || []).length ? `<div class="kb-tags">${r.style_tags.map((s) => `<span class="kb-tag">${esc(s)}</span>`).join("")}</div>` : ""}
           <div class="kb-beans">${renderBeanChips(r._bean_ids)}</div>
-        </article>`).join("");
+        </article>`;
+      }).join("");
     }
 
     document.getElementById("libCountMeta").textContent = `共 ${items.length} 条知识卡`;
@@ -1794,7 +2639,6 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
     listEl.querySelectorAll(".bean-link-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        switchMainView("cards");
         openBeanModal(chip.dataset.beanId, "front");
       });
     });
@@ -1813,6 +2657,7 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
     activeView = view;
     document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
     document.getElementById("view-cards").classList.toggle("active", view === "cards");
+    document.getElementById("view-journey").classList.toggle("active", view === "journey");
     document.getElementById("view-library").classList.toggle("active", view === "library");
   }
 
@@ -1828,6 +2673,16 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
   // Event wiring
   document.querySelectorAll(".nav-tab").forEach((t) => {
     t.addEventListener("click", () => switchMainView(t.dataset.view));
+  });
+
+  document.getElementById("statusPills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".status-pill");
+    if (!btn) return;
+    activeStatus = btn.dataset.status || "active";
+    document.querySelectorAll("#statusPills .status-pill").forEach((p) => {
+      p.classList.toggle("active", (p.dataset.status || "active") === activeStatus);
+    });
+    renderBeanCards();
   });
 
   document.getElementById("tierPills").addEventListener("click", (e) => {
@@ -1868,6 +2723,7 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
   // Initial render
   renderBeanCards();
+  renderJourney();
   renderLibrary();
 })();
 </script>

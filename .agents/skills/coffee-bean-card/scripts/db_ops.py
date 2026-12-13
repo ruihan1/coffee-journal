@@ -32,9 +32,17 @@ VALID_BEAN_TYPES = {"single_origin", "blend"}
 VALID_ROAST_LEVELS = {"极浅", "浅", "中浅", "中", "中深", "深"}
 VALID_CHANNELS = {"淘宝", "抖音", "京东", "小程序", "线下门店", "其他"}
 VALID_REPURCHASE = {"会回购", "可偶饮", "不回购"}
+VALID_STATUSES = {"resting", "drinking", "frozen", "finished"}
 VALID_ORIGIN_LEVELS = {"country", "region", "subregion", "village"}
 VALID_PRODUCER_TYPES = {"washing_station", "estate", "cooperative", "exporter"}
 VALID_PROCESS_CATEGORIES = {"washed", "natural", "honey", "experimental"}
+
+STATUS_META = {
+    "resting": {"label": "养豆中", "en": "Resting", "active": True},
+    "drinking": {"label": "在喝", "en": "Drinking", "active": True},
+    "frozen": {"label": "冷冻分装", "en": "Frozen", "active": True},
+    "finished": {"label": "已空袋", "en": "Finished", "active": False},
+}
 
 PRICE_TIER_META = {
     "T1": {"name": "口粮性价比档", "range": "≤ ¥0.20/g"},
@@ -51,6 +59,8 @@ TABLE_FILES = {
     "varieties": "varieties.json",
     "processes": "processes.json",
 }
+
+TASTE_PROFILE_FILE = "taste_profile.json"
 
 
 def compute_price_tier(price_per_g: float | None) -> str | None:
@@ -72,6 +82,7 @@ class CoffeeDB:
         self.knowledge_dir = self.root / "knowledge"
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.tables: dict[str, list[dict[str, Any]]] = {}
+        self.taste_profile: dict[str, Any] | None = None
         self.load()
 
     def load(self) -> None:
@@ -81,12 +92,22 @@ class CoffeeDB:
                 self.tables[key] = json.loads(path.read_text(encoding="utf-8"))
             else:
                 self.tables[key] = []
+        tp_path = self.data_dir / TASTE_PROFILE_FILE
+        if tp_path.exists():
+            self.taste_profile = json.loads(tp_path.read_text(encoding="utf-8"))
+        else:
+            self.taste_profile = None
 
     def save(self) -> None:
         for key, fname in TABLE_FILES.items():
             path = self.data_dir / fname
             path.write_text(
                 json.dumps(self.tables[key], ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        if self.taste_profile is not None:
+            (self.data_dir / TASTE_PROFILE_FILE).write_text(
+                json.dumps(self.taste_profile, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
 
@@ -129,6 +150,8 @@ class CoffeeDB:
         b.setdefault("mouthfeel_notes", [])
         b.setdefault("blend_components", [])
         b.setdefault("brew_count", 0)
+        b.setdefault("status", "drinking")
+        b.setdefault("finished_date", None)
 
         w = b.get("weight_g")
         p = b.get("price_cny")
@@ -249,6 +272,8 @@ class CoffeeDB:
                 errors.append(f"bean {bid}: invalid purchase_channel {b['purchase_channel']}")
             if b.get("repurchase") and b["repurchase"] not in VALID_REPURCHASE:
                 errors.append(f"bean {bid}: invalid repurchase {b['repurchase']}")
+            if b.get("status") and b["status"] not in VALID_STATUSES:
+                errors.append(f"bean {bid}: invalid status {b['status']}")
             if b.get("rating") is not None and not (1.0 <= float(b["rating"]) <= 5.0):
                 errors.append(f"bean {bid}: rating out of range {b['rating']}")
 
@@ -317,6 +342,14 @@ class CoffeeDB:
             for pid in pids:
                 beans_by_process[pid].append(b)
 
+        def fmt_first_unlocked(blist: list[dict[str, Any]]) -> str:
+            dates = sorted(
+                (b.get("purchase_date") or "")[:7]
+                for b in blist
+                if b.get("purchase_date")
+            )
+            return dates[0] if dates else "未知"
+
         def fmt_bean_bullets(blist: list[dict[str, Any]]) -> str:
             if not blist:
                 return "_暂无关联豆子_\n"
@@ -324,8 +357,9 @@ class CoffeeDB:
             for b in sorted(blist, key=lambda x: x.get("purchase_date") or "", reverse=True):
                 rname = roasters.get(b["roaster_id"], {}).get("canonical_name", "")
                 ppg = f"¥{b['price_per_g']:.2f}/g ({b['price_tier']})" if b.get("price_per_g") else "未记价"
-                rt = f" · ★{b['rating']}" if b.get("rating") else ""
-                lines.append(f"- `{b['id']}` **[{rname}] {b['product_name']}**（{ppg}{rt}）")
+                st = STATUS_META.get(b.get("status") or "drinking", {}).get("label", "")
+                st_str = f" · {st}" if st else ""
+                lines.append(f"- `{b['id']}` **[{rname}] {b['product_name']}**（{ppg}{st_str}）")
             return "\n".join(lines) + "\n"
 
         counts = {}
@@ -338,9 +372,7 @@ class CoffeeDB:
         # Roasters
         for r in self.tables["roasters"]:
             rel = beans_by_roaster[r["id"]]
-            rated = [b["rating"] for b in rel if b.get("rating")]
             priced = [b["price_per_g"] for b in rel if b.get("price_per_g")]
-            avg_r = f"{sum(rated)/len(rated):.2f}★" if rated else "暂无"
             avg_p = f"¥{sum(priced)/len(priced):.2f}/g" if priced else "暂无"
             md = [
                 f"# {r['canonical_name']}",
@@ -348,7 +380,7 @@ class CoffeeDB:
                 f"- **别名**：{', '.join(r.get('aliases', [])) or '无'}",
                 f"- **所在城市**：{r.get('city') or '未知'}",
                 f"- **常用渠道**：{', '.join(r.get('typical_channels', [])) or '未知'}",
-                f"- **累计喝过**：{len(rel)} 支 · **均价**：{avg_p} · **均分**：{avg_r}",
+                f"- **首次解锁**：{fmt_first_unlocked(rel)} · **累计喝过**：{len(rel)} 支 · **均价**：{avg_p}",
                 "",
                 "## 烘焙商印象与笔记",
                 r.get("notes") or "_待补充_",
@@ -369,6 +401,7 @@ class CoffeeDB:
                 "",
                 f"- **地理路径**：{path_str}",
                 f"- **层级**：{level_zh.get(o['level'], o['level'])}",
+                f"- **首次解锁**：{fmt_first_unlocked(rel)}",
                 f"- **常见海拔**：{o.get('altitude_range') or '待补充'}",
                 f"- **典型风味**：{', '.join(o.get('typical_flavors', [])) or '待补充'}",
                 "",
@@ -396,6 +429,7 @@ class CoffeeDB:
                 "",
                 f"- **类型**：{ptype_zh.get(pr['producer_type'], pr['producer_type'])}",
                 f"- **所属产地**：{opath}",
+                f"- **首次解锁**：{fmt_first_unlocked(rel)}",
                 "",
                 "## 背景与特点",
                 pr.get("story_notes") or "_待补充_",
@@ -413,6 +447,7 @@ class CoffeeDB:
                 f"# {v['canonical_name']}" + (f" ({v['name_en']})" if v.get("name_en") else ""),
                 "",
                 f"- **常见别名**：{', '.join(v.get('aliases', [])) or '无'}",
+                f"- **首次解锁**：{fmt_first_unlocked(rel)}",
                 f"- **典型风味**：{', '.join(v.get('typical_flavors', [])) or '待补充'}",
                 "",
                 "## 血统与品种知识",
@@ -431,6 +466,7 @@ class CoffeeDB:
                 f"# {proc['name_zh']}" + (f" ({proc['name_en']})" if proc.get("name_en") else ""),
                 "",
                 f"- **大类**：{proc.get('category_zh') or proc['category']}",
+                f"- **首次解锁**：{fmt_first_unlocked(rel)}",
                 f"- **风味影响**：{proc.get('flavor_impact') or '待补充'}",
                 "",
                 "## 工艺原理与学习笔记",
@@ -441,6 +477,31 @@ class CoffeeDB:
             ]
             (self.knowledge_dir / "processes" / f"{proc['id']}.md").write_text("\n".join(md), encoding="utf-8")
         counts["processes"] = len(self.tables["processes"])
+
+        # Living Taste Profile notebook
+        if self.taste_profile:
+            tp = self.taste_profile
+            tp_md = [
+                "# 个人手冲口味共识与味觉演变档案",
+                "",
+                f"> 更新于 `{tp.get('updated_at', '')}`",
+                "",
+                f"**当下画像**：{tp.get('headline', '')}",
+                "",
+                "## 已确认偏好的特征",
+                *[f"- {x}" for x in tp.get("preferred_traits", [])],
+                "",
+                "## 已确认避坑 / 谨慎对待的特征",
+                *[f"- {x}" for x in tp.get("caution_traits", [])],
+                "",
+                "## 阶段演进章节",
+            ]
+            for ch in tp.get("chapters", []):
+                tp_md.append(f"### {ch.get('period', '')} · {ch.get('title', '')}")
+                tp_md.append(ch.get("summary", ""))
+                tp_md.append("")
+            (self.knowledge_dir / "taste-profile.md").write_text("\n".join(tp_md).strip() + "\n", encoding="utf-8")
+            counts["taste_profile"] = 1
 
         return counts
 
@@ -522,6 +583,8 @@ def main() -> None:
     p_upd.add_argument("bean_id")
     p_upd.add_argument("--rating", type=float)
     p_upd.add_argument("--repurchase", choices=sorted(VALID_REPURCHASE))
+    p_upd.add_argument("--status", choices=sorted(VALID_STATUSES))
+    p_upd.add_argument("--finished-date", type=str)
     p_upd.add_argument("--personal-note", type=str)
     p_upd.add_argument("--story", type=str)
 
@@ -574,6 +637,10 @@ def main() -> None:
             target["rating"] = args.rating
         if args.repurchase is not None:
             target["repurchase"] = args.repurchase
+        if args.status is not None:
+            target["status"] = args.status
+        if args.finished_date is not None:
+            target["finished_date"] = args.finished_date
         if args.personal_note is not None:
             target["personal_note"] = args.personal_note
         if args.story is not None:

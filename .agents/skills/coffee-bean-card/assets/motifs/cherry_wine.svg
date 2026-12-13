@@ -1,0 +1,26 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)">
+    <!-- Curved twin cherry stems -->
+    <path d="M138 42 C114 78, 96 112, 88 148" stroke="#3B2E26" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.88" />
+    <path d="M138 42 C156 80, 168 118, 174 156" stroke="#3B2E26" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.88" />
+    <!-- Tilted leaf -->
+    <path d="M138 46 C166 26, 206 34, 214 58 C188 76, 158 70, 138 46 Z" fill="{{LEAF}}" opacity="0.94" />
+    <!-- Left cherry -->
+    <path d="M86 144 C112 138, 136 158, 132 188 C128 214, 102 228, 78 224 C52 218, 40 194, 46 168 C52 146, 68 140, 86 144 Z" fill="{{PRIMARY}}" />
+    <path d="M64 166 C58 178, 58 192, 66 202" stroke="#FAF7F0" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.42" />
+    <!-- Right cherry (slight riso overlap) -->
+    <path d="M174 152 C200 148, 220 168, 216 196 C212 222, 186 234, 162 228 C138 222, 128 198, 134 174 C140 154, 156 148, 174 152 Z" fill="{{PRIMARY}}" opacity="0.93" />
+    <path d="M154 174 C148 186, 148 198, 156 208" stroke="#FAF7F0" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.42" />
+    <!-- Sparkling fermentation/wine bubbles -->
+    <circle cx="118" cy="112" r="7" fill="{{SECONDARY}}" opacity="0.85" />
+    <circle cx="196" cy="122" r="5" fill="{{SECONDARY}}" opacity="0.78" />
+  </g>
+</svg>

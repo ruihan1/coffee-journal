@@ -1,0 +1,31 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)" transform="rotate(-14 130 132)">
+    <!-- Small botanical leaf -->
+    <path d="M132 50 C152 28, 186 28, 196 46 C178 64, 152 66, 132 50 Z" fill="{{LEAF}}" opacity="0.92" />
+    <!-- Short woody stem -->
+    <path d="M126 56 C126 42, 130 32, 136 26" stroke="#3B2E26" stroke-width="6.5" stroke-linecap="round" fill="none" opacity="0.88" />
+    <!-- Hand-cut cacao pod silhouette -->
+    <path d="M130 52
+             C174 68, 200 112, 192 162
+             C186 198, 158 224, 130 234
+             C102 224, 74 198, 68 162
+             C60 112, 86 68, 130 52 Z" fill="{{PRIMARY}}" />
+    <!-- Contrasting inner cacao cross-section slice -->
+    <path d="M132 82 C156 96, 168 128, 162 164 C156 192, 144 206, 130 212 C116 206, 104 192, 98 164 C92 128, 104 96, 132 82 Z" fill="{{SECONDARY}}" opacity="0.86" />
+    <!-- Cutout cacao beans inside pod -->
+    <ellipse cx="130" cy="116" rx="14" ry="9" fill="#FAF7F0" opacity="0.65" />
+    <ellipse cx="130" cy="146" rx="16" ry="10" fill="#FAF7F0" opacity="0.62" />
+    <ellipse cx="130" cy="176" rx="13" ry="8.5" fill="#FAF7F0" opacity="0.58" />
+    <!-- Pod side ribs -->
+    <path d="M88 106 C78 134, 78 166, 92 192" stroke="#FAF7F0" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.34" />
+    <path d="M172 106 C182 134, 182 166, 168 192" stroke="#FAF7F0" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.34" />
+  </g>
+</svg>

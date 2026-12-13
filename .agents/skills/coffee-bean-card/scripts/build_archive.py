@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -20,7 +20,7 @@ TEMPLATE_PATH = SKILL_ROOT / "assets" / "templates" / "archive-blog.html"
 MOTIFS_DIR = SKILL_ROOT / "assets" / "motifs"
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from db_ops import CoffeeDB, DEFAULT_DATA_ROOT, PRICE_TIER_META  # noqa: E402
+from db_ops import CoffeeDB, DEFAULT_DATA_ROOT, PRICE_TIER_META, STATUS_META  # noqa: E402
 from render_card import fmt_altitude, format_channel, pick_motif_theme  # noqa: E402
 
 
@@ -202,6 +202,8 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
 
         tier_code = b.get("price_tier")
         tier_name = PRICE_TIER_META[tier_code]["name"] if tier_code in PRICE_TIER_META else ""
+        st_code = b.get("status") or "drinking"
+        st_info = STATUS_META.get(st_code, STATUS_META["drinking"])
 
         eb = dict(b)
         eb["_theme"] = {
@@ -212,6 +214,9 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
             "leaf": leaf,
             "stickers": [bg for bg, _ in stickers],
         }
+        eb["_status"] = st_code
+        eb["_status_label"] = st_info["label"]
+        eb["_is_active"] = st_info["active"]
         eb["_origin_zh"] = orig_zh
         eb["_origin_en"] = orig_en
         eb["_producer_zh"] = producers[b["producer_id"]]["name_zh"] if (b.get("producer_id") and b["producer_id"] in producers) else ""
@@ -224,10 +229,157 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         eb["_producer_ids"] = prod_ids
         eb["_variety_ids"] = var_ids
         eb["_process_ids"] = proc_ids
+        eb["_milestones"] = []
         enriched_beans.append(eb)
 
-    # Enrich library entities with backlinks and derived metrics
+    # Auto-derive chronological milestones & Journey analytics
+    origins_by_id = db.index_by_id("origins")
+    chrono_beans = sorted(enriched_beans, key=lambda x: (x.get("purchase_date") or "9999-99-99", x["id"]))
+
+    seen_countries: set[str] = set()
+    seen_processes: set[str] = set()
+    seen_ultralight = False
+    seen_t3 = False
+    seen_t4 = False
+
+    # Detect same-day, same-roaster, same-producer A/B roast experiments
+    ab_groups: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    for eb in chrono_beans:
+        if eb.get("purchase_date") and eb.get("roaster_id") and eb.get("producer_id"):
+            ab_groups[(eb["purchase_date"], eb["roaster_id"], eb["producer_id"])].append(eb)
+    ab_bean_ids: set[str] = set()
+    for grp in ab_groups.values():
+        roasts = {g.get("roast_level") for g in grp if g.get("roast_level")}
+        if len(grp) >= 2 and len(roasts) >= 2:
+            for g in grp:
+                ab_bean_ids.add(g["id"])
+
+    for idx, eb in enumerate(chrono_beans):
+        ms: list[str] = []
+        if idx == 0:
+            ms.append("入坑第一袋")
+        # Countries linked to this bean
+        country_names = [
+            origins_by_id[oid]["name_zh"]
+            for oid in eb["_origin_chain_ids"]
+            if oid in origins_by_id and origins_by_id[oid].get("level") == "country"
+        ]
+        for cn in sorted(set(country_names)):
+            if cn not in seen_countries:
+                seen_countries.add(cn)
+                ms.append(f"首次{cn}")
+        for prid in eb["_process_ids"]:
+            if prid in processes and prid not in seen_processes:
+                seen_processes.add(prid)
+                pname = processes[prid]["name_zh"]
+                if idx > 0:
+                    ms.append(f"首次{pname}")
+        if eb.get("roast_level") == "极浅" and not seen_ultralight:
+            seen_ultralight = True
+            ms.append("首次极浅烘")
+        if eb.get("price_tier") == "T3" and not seen_t3:
+            seen_t3 = True
+            ms.append("首次 T3 精品档")
+        if eb.get("price_tier") == "T4" and not seen_t4:
+            seen_t4 = True
+            ms.append("首次 T4 高阶档")
+        if eb["id"] in ab_bean_ids:
+            ms.append("同豆双烘度对照")
+        eb["_milestones"] = ms[:3]
+
+    # Build Journey trend datasets
+    price_series = []
+    roast_months: dict[str, Counter[str]] = defaultdict(Counter)
+    process_counter: Counter[str] = Counter()
+    country_counter: Counter[str] = Counter()
+    flavor_counter: Counter[str] = Counter()
+    motif_usage: dict[str, dict[str, Any]] = {}
+
+    for eb in chrono_beans:
+        r_name = roasters.get(eb["roaster_id"], {}).get("canonical_name", "")
+        if eb.get("price_per_g") is not None:
+            price_series.append(
+                {
+                    "id": eb["id"],
+                    "date": eb.get("purchase_date") or "",
+                    "label": eb["product_name"],
+                    "roaster": r_name,
+                    "ppg": round(float(eb["price_per_g"]), 2),
+                    "tier": eb.get("price_tier") or "",
+                    "roast": eb.get("roast_level") or "",
+                    "status": eb["_status"],
+                }
+            )
+        ym = (eb.get("purchase_date") or "")[:7]
+        if ym:
+            rl = eb.get("roast_level") or "未标"
+            roast_months[ym][rl] += 1
+        for prid in set(eb["_process_ids"]):
+            if prid in processes:
+                process_counter[processes[prid]["name_zh"]] += 1
+        c_names = {
+            origins_by_id[oid]["name_zh"]
+            for oid in eb["_origin_chain_ids"]
+            if oid in origins_by_id and origins_by_id[oid].get("level") == "country"
+        }
+        for cn in c_names:
+            country_counter[cn] += 1
+        for fl in eb.get("flavor_notes") or []:
+            flavor_counter[fl] += 1
+        svg_key = eb["_theme"]["svg"]
+        if svg_key not in motif_usage:
+            motif_usage[svg_key] = {
+                "svg": svg_key,
+                "primary": eb["_theme"]["primary"],
+                "secondary": eb["_theme"]["secondary"],
+                "leaf": eb["_theme"]["leaf"],
+                "count": 0,
+            }
+        motif_usage[svg_key]["count"] += 1
+
+    roast_by_month = [
+        {"month": ym, "counts": dict(roast_months[ym]), "total": sum(roast_months[ym].values())}
+        for ym in sorted(roast_months.keys())
+    ]
+
+    journey_data = {
+        "tasteProfile": db.taste_profile or {},
+        "motifTotal": len(motifs_map),
+        "usedMotifs": sorted(motif_usage.values(), key=lambda x: x["count"], reverse=True),
+        "priceSeries": price_series,
+        "roastByMonth": roast_by_month,
+        "processCounts": [{"name": k, "count": v} for k, v in process_counter.most_common()],
+        "countryCounts": [{"name": k, "count": v} for k, v in country_counter.most_common()],
+        "topFlavors": [{"name": k, "count": v} for k, v in flavor_counter.most_common(10)],
+    }
+
+    # Enrich library entities with backlinks, first_unlocked dates, and exploration depth
     beans_by_id = db.index_by_id("beans")
+
+    def calc_first_unlocked(bids: list[str]) -> str:
+        dates = sorted(
+            (beans_by_id[bid].get("purchase_date") or "")[:7]
+            for bid in bids
+            if bid in beans_by_id and beans_by_id[bid].get("purchase_date")
+        )
+        return dates[0] if dates else ""
+
+    def calc_processes_explored(bids: list[str]) -> list[str]:
+        seen = []
+        for bid in bids:
+            b = beans_by_id.get(bid)
+            if not b:
+                continue
+            pids = [b["process_id"]] if b.get("process_id") else []
+            for c in b.get("blend_components", []):
+                if c.get("process_id"):
+                    pids.append(c["process_id"])
+            for pid in pids:
+                if pid in processes:
+                    nm = processes[pid]["name_zh"]
+                    if nm not in seen:
+                        seen.append(nm)
+        return seen
 
     enriched_roasters = []
     for r in db.tables["roasters"]:
@@ -236,32 +388,43 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         er = dict(r)
         er["_bean_ids"] = bids
         er["_avg_ppg"] = round(sum(prices) / len(prices), 2) if prices else None
+        er["_first_unlocked"] = calc_first_unlocked(bids)
+        er["_processes_explored"] = calc_processes_explored(bids)
         enriched_roasters.append(er)
 
     enriched_origins = []
     for o in db.tables["origins"]:
+        bids = beans_by_origin[o["id"]]
         eo = dict(o)
         eo["_path_zh"] = db.format_origin_path(o["id"], sep=" → ")
-        eo["_bean_ids"] = beans_by_origin[o["id"]]
+        eo["_bean_ids"] = bids
+        eo["_first_unlocked"] = calc_first_unlocked(bids)
+        eo["_processes_explored"] = calc_processes_explored(bids)
         enriched_origins.append(eo)
 
     enriched_producers = []
     for p in db.tables["producers"]:
+        bids = beans_by_producer[p["id"]]
         ep = dict(p)
         ep["_origin_path"] = db.format_origin_path(p.get("origin_id"), sep=" → ")
-        ep["_bean_ids"] = beans_by_producer[p["id"]]
+        ep["_bean_ids"] = bids
+        ep["_first_unlocked"] = calc_first_unlocked(bids)
         enriched_producers.append(ep)
 
     enriched_varieties = []
     for v in db.tables["varieties"]:
+        bids = beans_by_variety[v["id"]]
         ev = dict(v)
-        ev["_bean_ids"] = beans_by_variety[v["id"]]
+        ev["_bean_ids"] = bids
+        ev["_first_unlocked"] = calc_first_unlocked(bids)
         enriched_varieties.append(ev)
 
     enriched_processes = []
     for p in db.tables["processes"]:
+        bids = beans_by_process[p["id"]]
         ep = dict(p)
-        ep["_bean_ids"] = beans_by_process[p["id"]]
+        ep["_bean_ids"] = bids
+        ep["_first_unlocked"] = calc_first_unlocked(bids)
         enriched_processes.append(ep)
 
     payload = {
@@ -272,6 +435,7 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         "varieties": enriched_varieties,
         "processes": enriched_processes,
         "motifs": motifs_map,
+        "journey": journey_data,
         "builtAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
     }
 
