@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Render v2.0 3-image coffee bean card sets (Front + Back + Dark Spread).
+"""Render v3.0 3-image coffee bean card sets (Front + Back + Dark Spread).
 
-- *_front.png  : 1200x1600px (3:4) Pastel colored stock, hole punch, Roaster-first hero,
-                 bilingual separated terroir, and angled color-tape flavor stickers.
+- *_front.png  : 1200x1600px (3:4) Warm-white archival paper, hole punch, commanding
+                 editorial serif Roaster hero + Bean subtitle, floating Risograph
+                 paper-cut SVG flavor motif + contrasting 12-point starburst seal,
+                 bilingual separated terroir, and dual-tone angled flavor stickers.
 - *_back.png   : 1200x1600px (3:4) Warm-white receipt paper, symmetrical hole punch,
                  quiet story/memo, bilingual stacked dot-leader specs, centered barcode.
 - *_spread.png : 2640x1840px Matte obsidian charcoal stage displaying Front & Back side by side.
@@ -13,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import math
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +24,7 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = SCRIPT_DIR.parent
 TEMPLATES_DIR = SKILL_ROOT / "assets" / "templates"
+MOTIFS_DIR = SKILL_ROOT / "assets" / "motifs"
 FRONT_TPL = TEMPLATES_DIR / "card-front-3x4.html"
 BACK_TPL = TEMPLATES_DIR / "card-back-3x4.html"
 SPREAD_TPL = TEMPLATES_DIR / "card-spread-dark.html"
@@ -29,66 +33,129 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 from db_ops import CoffeeDB, DEFAULT_DATA_ROOT, PRICE_TIER_META  # noqa: E402
 
-# Pastel front paper palette (low-saturation specialty card stock)
-PAPER_THEMES = [
-    ("melon-coral", "#EE9B74", ["西瓜", "哈密瓜"]),
-    ("berry-lilac", "#D7B4DC", ["覆盆子", "蔓越莓", "红莓", "红酒", "黑话梅", "黑色水果", "葡萄", "石榴"]),
-    ("peach-blush", "#F0C6C8", ["水蜜桃", "白桃", "玫瑰", "草莓", "樱桃"]),
-    ("apricot-ochre", "#F0BE73", ["杏桃", "桃子", "甜橙", "柑橘", "沙糖橘", "佛手柑", "蜂蜜"]),
-    ("floral-mint", "#B2D6C0", ["茉莉", "玉兰", "白花", "花香", "细腻花朵", "青苹果", "青柠", "柠檬"]),
-    ("caramel-clay", "#D4A88C", ["苹果", "栗子", "红糖", "红豆沙", "黄糖", "焦糖", "巧克力", "可可", "香料", "红茶"]),
+# Dual-tone Risograph themes: (theme_id, motif_svg, primary, secondary, leaf, sticker_tones, keywords)
+# Sticker tones follow disciplined dual-tone clash: [primary-tint, secondary-tint, warm-stone, soft-cream]
+MOTIF_THEMES = [
+    (
+        "melon-pop",
+        "melon_slice.svg",
+        "#DF5548",
+        "#78B494",
+        "#5B9476",
+        [("#F4B8B1", "#191613"), ("#CBE4D6", "#191613"), ("#EFE8DB", "#191613"), ("#E5887E", "#191613")],
+        ["西瓜", "哈密瓜"],
+    ),
+    (
+        "apple-vermilion",
+        "apple.svg",
+        "#DC4C35",
+        "#94C3AA",
+        "#618E74",
+        [("#F3BDB4", "#191613"), ("#CDE3D6", "#191613"), ("#EFE7DA", "#191613"), ("#EAB88C", "#191613")],
+        ["苹果", "富士苹果", "栗子", "红糖", "红豆沙"],
+    ),
+    (
+        "berry-rose",
+        "berry_cluster.svg",
+        "#C84968",
+        "#EBB962",
+        "#6B8F71",
+        [("#EBB4C2", "#191613"), ("#F5DDA9", "#191613"), ("#EFE8DC", "#191613"), ("#DC8A9F", "#191613")],
+        ["玫瑰", "草莓", "覆盆子", "蔓越莓", "红莓", "红酒", "黑话梅", "黑色水果", "葡萄", "石榴"],
+    ),
+    (
+        "apricot-sun",
+        "peach_apricot.svg",
+        "#E59C38",
+        "#C69FD8",
+        "#699173",
+        [("#F6D69E", "#191613"), ("#E2CDE9", "#191613"), ("#EFE8DC", "#191613"), ("#F0BA77", "#191613")],
+        ["杏桃", "桃子", "水蜜桃", "白桃", "蜜桃", "蜂蜜", "黄糖"],
+    ),
+    (
+        "citrus-lemon",
+        "citrus_lemon.svg",
+        "#D9B52E",
+        "#C29BD6",
+        "#5F8C70",
+        [("#F3E19B", "#191613"), ("#E1CCE9", "#191613"), ("#EFE8DC", "#191613"), ("#EED178", "#191613")],
+        ["柠檬", "佛手柑", "甜橙", "柑橘", "沙糖橘", "红西柚", "青柠"],
+    ),
+    (
+        "floral-botanical",
+        "blossom.svg",
+        "#558E74",
+        "#E7A384",
+        "#4A7D65",
+        [("#C6DFD2", "#191613"), ("#F3CEBC", "#191613"), ("#EFE8DC", "#191613"), ("#A8CEBC", "#191613")],
+        ["茉莉", "玉兰", "白花", "花香", "细腻花朵", "青苹果"],
+    ),
 ]
-DEFAULT_PAPER = ("slate-mist", "#BDD3DF")
-
-# Semantic tape sticker palette (vibrant yet tasteful paper-tape tones contrasting against paper stock)
-STICKER_PALETTE = [
-    ("#F6C978", ["杏桃", "甜橙", "柑橘", "沙糖橘", "蜂蜜", "黄糖", "柠檬", "佛手柑"]),
-    ("#EA8E9D", ["草莓", "玫瑰", "覆盆子", "蔓越莓", "红莓", "红酒", "水蜜桃", "白桃", "桃子", "蜜桃", "西瓜", "石榴"]),
-    ("#94C7A8", ["茉莉", "玉兰", "青苹果", "青柠", "花香", "细腻花朵", "哈密瓜", "白花"]),
-    ("#92C1E2", ["黑话梅", "黑色水果", "葡萄", "红茶", "花蜜"]),
-    ("#DF9F6E", ["苹果", "栗子", "红糖", "红豆沙", "焦糖", "巧克力", "可可", "香料", "苹果汁", "红西柚"]),
-]
-FALLBACK_STICKER_COLORS = ["#FAF4E8", "#F4C27F", "#E998A6", "#9ECBB0", "#9BC4E2", "#E2B28A"]
-STICKER_ANGLES = [-2.1, 1.5, -1.2, 1.9, -1.6, 1.1]
+DEFAULT_MOTIF_THEME = (
+    "coffee-mystery",
+    "coffee_drip.svg",
+    "#547F9F",
+    "#E39C68",
+    "#5E8B71",
+    [("#CADBE8", "#191613"), ("#F2CCB0", "#191613"), ("#EFE8DC", "#191613"), ("#A8C5DA", "#191613")],
+)
+STICKER_ANGLES = [-2.0, 1.5, -1.2, 1.8, -1.5, 1.1]
 
 
 def esc(val: Any) -> str:
     return html.escape(str(val), quote=True)
 
 
-def pick_paper_color(bean: dict[str, Any]) -> tuple[str, str]:
-    joined = " ".join(bean.get("flavor_notes") or [])
-    for theme_id, hex_color, kws in PAPER_THEMES:
-        if any(kw in joined for kw in kws):
-            return theme_id, hex_color
-    return DEFAULT_PAPER
+def pick_motif_theme(bean: dict[str, Any]) -> tuple[str, str, str, str, str, list[tuple[str, str]]]:
+    flavors = bean.get("flavor_notes") or []
+    # Match first-listed flavor note preferentially for strongest semantic resonance, then fallback to full list
+    if flavors:
+        first = flavors[0]
+        for tid, svg_name, pri, sec, leaf, stickers, kws in MOTIF_THEMES:
+            if any(kw in first for kw in kws):
+                return tid, svg_name, pri, sec, leaf, stickers
+        joined = " ".join(flavors)
+        for tid, svg_name, pri, sec, leaf, stickers, kws in MOTIF_THEMES:
+            if any(kw in joined for kw in kws):
+                return tid, svg_name, pri, sec, leaf, stickers
+    return DEFAULT_MOTIF_THEME
 
 
-def hex_distance(c1: str, c2: str) -> float:
-    r1, g1, b1 = int(c1[1:3], 16), int(c1[3:5], 16), int(c1[5:7], 16)
-    r2, g2, b2 = int(c2[1:3], 16), int(c2[3:5], 16), int(c2[5:7], 16)
-    return ((r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2) ** 0.5
+def load_motif_svg(svg_filename: str, primary: str, secondary: str, leaf: str) -> str:
+    raw = (MOTIFS_DIR / svg_filename).read_text(encoding="utf-8")
+    return (
+        raw.replace("{{PRIMARY}}", primary)
+        .replace("{{SECONDARY}}", secondary)
+        .replace("{{LEAF}}", leaf)
+    )
 
 
-def pick_sticker_color(note: str, paper_hex: str, idx: int, used: set[str]) -> str:
-    candidate = None
-    for color, kws in STICKER_PALETTE:
-        if any(kw in note for kw in kws):
-            candidate = color
-            break
-    if candidate is not None and candidate not in used and hex_distance(candidate, paper_hex) >= 60:
-        used.add(candidate)
-        return candidate
-    rotated = FALLBACK_STICKER_COLORS[idx % len(FALLBACK_STICKER_COLORS):] + FALLBACK_STICKER_COLORS
-    for alt in rotated:
-        if alt not in used and hex_distance(alt, paper_hex) >= 62:
-            used.add(alt)
-            return alt
-    for alt in rotated:
-        if hex_distance(alt, paper_hex) >= 58:
-            used.add(alt)
-            return alt
-    return "#FAF4E8"
+def generate_starburst_svg(top_txt: str, sub_txt: str, fill_color: str) -> str:
+    """Generate a Mother-inspired 14-point Risograph starburst roast badge."""
+    cx, cy = 66, 66
+    r_outer, r_inner = 60, 42
+    pts = []
+    spikes = 14
+    for i in range(spikes * 2):
+        angle = math.pi * i / spikes - math.pi / 2
+        r = r_outer if i % 2 == 0 else r_inner
+        pts.append(f"{cx + r * math.cos(angle):.1f},{cy + r * math.sin(angle):.1f}")
+    poly = " ".join(pts)
+    sub_el = (
+        f'<text x="66" y="83" text-anchor="middle" font-family="Noto Sans Mono CJK SC, monospace" '
+        f'font-size="11.5" font-weight="700" fill="#191613" opacity="0.82">{esc(sub_txt)}</text>'
+        if sub_txt
+        else ""
+    )
+    main_y = "65" if sub_txt else "73"
+    return (
+        '<svg viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg">'
+        f'<polygon points="{poly}" fill="{fill_color}" opacity="0.9" />'
+        f'<text x="66" y="{main_y}" text-anchor="middle" font-family="Bitstream Charter, Noto Serif CJK SC, serif" '
+        f'font-size="21" font-weight="700" fill="#191613">{esc(top_txt)}</text>'
+        f"{sub_el}"
+        "</svg>"
+    )
 
 
 def fmt_altitude(amin: int | None, amax: int | None, unit: str = "masl") -> str | None:
@@ -133,22 +200,23 @@ def build_front_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
     varieties = db.index_by_id("varieties")
     processes = db.index_by_id("processes")
 
-    _, paper_hex = pick_paper_color(bean)
+    _, motif_svg_file, primary, secondary, leaf, sticker_tones = pick_motif_theme(bean)
+    motif_svg = load_motif_svg(motif_svg_file, primary, secondary, leaf)
+
     roaster = roasters.get(bean["roaster_id"], {})
     roaster_name = roaster.get("canonical_name", "UNKNOWN")
 
-    # Roaster is the BIG commanding editorial serif headline
+    # Commanding editorial serif Roaster headline (sized cleanly alongside the 340px right motif)
     rlen = len(roaster_name)
     is_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in roaster_name)
     if is_cjk:
-        roaster_font = 122 if rlen <= 4 else (106 if rlen <= 6 else 88)
+        roaster_font = 114 if rlen <= 4 else (96 if rlen <= 6 else 78)
     else:
-        roaster_font = 134 if rlen <= 7 else (112 if rlen <= 11 else 92)
+        roaster_font = 122 if rlen <= 7 else (98 if rlen <= 11 else 80)
 
     bean_name = bean.get("display_title") or bean["product_name"]
-    bean_font = 56 if len(bean_name) <= 8 else (48 if len(bean_name) <= 12 else 42)
+    bean_font = 52 if len(bean_name) <= 7 else (44 if len(bean_name) <= 11 else 38)
 
-    # Optional English subtitle for bean name (lot_name if Latin/concise)
     lot = bean.get("lot_name")
     bean_en_html = (
         f'<div class="bean-name-en">/ {esc(lot)}</div>'
@@ -156,10 +224,16 @@ def build_front_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
         else ""
     )
 
+    roast_lvl = bean.get("roast_level")
+    agtron = bean.get("agtron")
+    star_main = f"{roast_lvl}烘" if roast_lvl else ("拼配" if bean["bean_type"] == "blend" else "手冲")
+    star_sub = f"AG#{agtron:g}" if agtron is not None else (bean.get("price_tier") or "ARCHIVE")
+    starburst_svg = generate_starburst_svg(star_main, star_sub, secondary)
+
     origin_chain = db.resolve_origin_chain(bean.get("origin_id"))
     proc = processes.get(bean.get("process_id") or "")
 
-    # Terroir block: detailed Country, Region, Station, Variety, Process — CN & EN separated
+    # Terroir block: Country, Region, Station, Variety, Process — CN & EN separated
     if bean["bean_type"] == "blend" and bean.get("blend_components"):
         if origin_chain:
             orig_en = " · ".join(n["name_en"] for n in origin_chain if n.get("name_en")) + " · SINGLE-ORIGIN BLEND"
@@ -186,7 +260,6 @@ def build_front_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
                 for v in c.get("variety_ids", [])
                 if v in varieties
             ]
-            # Keep blend variety summary clean on Front
             v_str = " / ".join(c_vars[:3]) + ("…" if len(c_vars) > 3 else "")
             right_parts = [x for x in (v_str, c_proc_txt) if x]
             comp_rows.append(
@@ -245,42 +318,44 @@ def build_front_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
             + cols_html
         )
 
-    # Flavor Stickers (if empty -> #待解锁 + #迷)
+    # Dual-tone restrained flavor stickers (if empty -> #待解锁 + #迷)
     flavors = bean.get("flavor_notes") or []
     stickers = []
-    used_colors: set[str] = set()
-    y_offsets = [-6, 8, -4, 10, -6, 6]
+    y_offsets = [-6, 8, -4, 9, -6, 6]
     if flavors:
         for i, note in enumerate(flavors):
-            bg = pick_sticker_color(note, paper_hex, i, used_colors)
+            bg, fg = sticker_tones[i % len(sticker_tones)]
             ang = STICKER_ANGLES[i % len(STICKER_ANGLES)]
             dy = y_offsets[i % len(y_offsets)]
             stickers.append(
-                f'<span class="sticker" style="background:{bg};transform:translateY({dy}px) rotate({ang}deg);">#{esc(note)}</span>'
+                f'<span class="sticker" style="background:{bg};color:{fg};transform:translateY({dy}px) rotate({ang}deg);">#{esc(note)}</span>'
             )
     else:
-        stickers.append('<span class="sticker" style="background:#FAF5EA;transform:translateY(-6px) rotate(-1.8deg);">#待解锁</span>')
-        stickers.append('<span class="sticker" style="background:#E6E1D8;transform:translateY(8px) rotate(1.6deg);">#迷</span>')
+        bg1, fg1 = sticker_tones[0]
+        bg2, fg2 = sticker_tones[1]
+        stickers.append(f'<span class="sticker" style="background:{bg1};color:{fg1};transform:translateY(-6px) rotate(-1.8deg);">#待解锁</span>')
+        stickers.append(f'<span class="sticker" style="background:{bg2};color:{fg2};transform:translateY(8px) rotate(1.6deg);">#迷</span>')
 
-    roast_lvl = bean.get("roast_level")
-    agtron = bean.get("agtron")
     if roast_lvl:
-        roast_short = f"{roast_lvl}烘" + (f" AG#{agtron:g}" if agtron is not None else "")
+        roast_short = f"{roast_lvl}烘" + (f" · AG#{agtron:g}" if agtron is not None else "")
     else:
         roast_short = "HANDPOUR"
 
     tpl = FRONT_TPL.read_text(encoding="utf-8")
     reps = {
         "{{PAGE_TITLE}}": esc(f"FRONT · {bean['id']} {roaster_name} {bean_name}"),
-        "{{PAPER_BG}}": paper_hex,
+        "{{PRIMARY_COLOR}}": primary,
+        "{{SECONDARY_COLOR}}": secondary,
         "{{ROASTER_FONT_SIZE}}": str(roaster_font),
         "{{BEAN_FONT_SIZE}}": str(bean_font),
         "{{TERROIR_COLS}}": str(terroir_cols),
         "{{BEAN_ID}}": esc(bean["id"]),
-        "{{TYPE_EN}}": "HANDPOUR BLEND" if bean["bean_type"] == "blend" else "SINGLE ORIGIN",
+        "{{TYPE_EN}}": "Handpour Blend" if bean["bean_type"] == "blend" else "Single Origin",
         "{{ROASTER_NAME}}": esc(roaster_name),
         "{{BEAN_NAME_ZH}}": esc(bean_name),
         "{{BEAN_NAME_EN_HTML}}": bean_en_html,
+        "{{STARBURST_SVG}}": starburst_svg,
+        "{{MOTIF_SVG}}": motif_svg,
         "{{TERROIR_HTML}}": terroir_html,
         "{{STICKERS_HTML}}": "".join(stickers),
         "{{ROAST_SHORT}}": esc(roast_short),
@@ -300,7 +375,6 @@ def build_back_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
     roaster_name = roaster.get("canonical_name", "UNKNOWN")
     bean_name = bean.get("display_title") or bean["product_name"]
 
-    # Build quiet upper notes (Story + Personal Memo)
     note_blocks = []
     story = bean.get("card_story") or bean.get("story")
     if story:
@@ -330,7 +404,6 @@ def build_back_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
 
     notes_html = f'<div class="notes-stack">{"".join(note_blocks)}</div>' if note_blocks else ""
 
-    # Build stacked bilingual dot-leader rows: (en_key, zh_key, main_val, sub_val)
     rows: list[tuple[str, str, str, str]] = []
     origin_chain = db.resolve_origin_chain(bean.get("origin_id"))
     proc = processes.get(bean.get("process_id") or "")
@@ -401,14 +474,8 @@ def build_back_html(db: CoffeeDB, bean: dict[str, Any]) -> str:
         sub_bits = [x for x in (f"{tier} {tier_zh}".strip(), f"15g 单杯 ¥{cup:.2f}" if cup is not None else "") if x]
         rows.append(("unit price", "克价 / 档位", f"¥{ppg:.2f} / g", " · ".join(sub_bits)))
 
-    # Dynamic vertical spacing so sparse receipts breathe and dense receipts never overflow
     n_rows = len(rows)
-    if n_rows >= 11:
-        row_gap = 15
-    elif n_rows >= 9:
-        row_gap = 19
-    else:
-        row_gap = 24
+    row_gap = 15 if n_rows >= 11 else (19 if n_rows >= 9 else 24)
 
     rows_html = []
     for k_en, k_zh, v_main, v_sub in rows:
@@ -528,7 +595,7 @@ def render_beans(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render v2.0 3-image coffee bean cards (front/back/spread)")
+    parser = argparse.ArgumentParser(description="Render v3.0 3-image coffee bean cards (front/back/spread)")
     parser.add_argument("--root", type=Path, default=DEFAULT_DATA_ROOT, help="coffee-journal root")
     parser.add_argument("--out-dir", type=Path, default=None, help="Output directory (defaults to <root>/cards)")
     parser.add_argument("--all", action="store_true", help="Render all beans in database")

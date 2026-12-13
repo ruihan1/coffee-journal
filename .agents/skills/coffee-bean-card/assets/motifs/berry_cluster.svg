@@ -1,0 +1,29 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)" transform="rotate(-4 130 130)">
+    <!-- Hand-cut botanical leaves behind cluster -->
+    <path d="M126 78 C98 42, 62 44, 54 68 C74 88, 104 94, 126 78 Z" fill="{{LEAF}}" opacity="0.9" />
+    <path d="M134 78 C164 40, 200 48, 206 72 C184 90, 156 94, 134 78 Z" fill="{{LEAF}}" opacity="0.86" />
+    <!-- Delicate stems -->
+    <path d="M130 42 C128 66, 114 86, 98 112" stroke="#3B2E26" stroke-width="5" stroke-linecap="round" fill="none" />
+    <path d="M130 42 C136 68, 152 90, 166 116" stroke="#3B2E26" stroke-width="5" stroke-linecap="round" fill="none" />
+    <path d="M130 56 C130 92, 130 124, 130 144" stroke="#3B2E26" stroke-width="4.5" stroke-linecap="round" fill="none" />
+    <!-- Organic 3-berry cluster -->
+    <path d="M96 98 C66 100, 50 126, 56 156 C62 184, 92 194, 116 178 C134 164, 134 114, 96 98 Z" fill="{{PRIMARY}}" />
+    <path d="M168 102 C196 106, 210 132, 204 160 C198 186, 168 196, 146 180 C128 166, 132 114, 168 102 Z" fill="{{PRIMARY}}" opacity="0.93" />
+    <path d="M130 128 C100 130, 86 158, 92 186 C98 214, 130 226, 156 212 C178 198, 174 134, 130 128 Z" fill="{{PRIMARY}}" />
+    <!-- Risograph light highlights & seeds -->
+    <circle cx="84" cy="134" r="4.5" fill="{{SECONDARY}}" opacity="0.85" />
+    <circle cx="176" cy="138" r="4.5" fill="{{SECONDARY}}" opacity="0.85" />
+    <circle cx="122" cy="168" r="5" fill="{{SECONDARY}}" opacity="0.9" />
+    <circle cx="142" cy="182" r="3.4" fill="#FAF7F0" opacity="0.65" />
+    <circle cx="96" cy="154" r="3" fill="#FAF7F0" opacity="0.6" />
+  </g>
+</svg>

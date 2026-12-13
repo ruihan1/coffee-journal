@@ -6,10 +6,12 @@
 <title>{{PAGE_TITLE}}</title>
 <style>
   :root {
-    --paper: {{PAPER_BG}};
+    --paper: #FAF7F0;
     --ink: #191613;
-    --ink-soft: rgba(25, 22, 19, 0.74);
-    --ink-muted: rgba(25, 22, 19, 0.54);
+    --ink-soft: #5A534B;
+    --ink-muted: #8C8378;
+    --primary: {{PRIMARY_COLOR}};
+    --secondary: {{SECONDARY_COLOR}};
     --hole-color: #161514;
     --font-serif: "Bitstream Charter", "Liberation Serif", "Noto Serif CJK SC", Georgia, serif;
     --font-mono: "Noto Sans Mono CJK SC", "Courier 10 Pitch", "DejaVu Sans Mono", monospace;
@@ -35,13 +37,12 @@
     position: relative;
     width: 1200px;
     height: 1600px;
-    padding: 70px 84px 66px 84px;
+    padding: 68px 84px 64px 84px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     background:
-      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.25), transparent 48%),
-      radial-gradient(circle at 86% 90%, rgba(25, 22, 19, 0.055), transparent 52%),
+      radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.55), transparent 44%),
       var(--paper);
   }
 
@@ -49,18 +50,23 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.045;
+    opacity: 0.036;
     z-index: 30;
   }
 
-  /* Top breathing zone: crisp hole punch + quiet serif/mono archive tag */
+  /* Top bar: hole punch + quiet dotted accent + catalog id */
   .top-bar {
     position: relative;
-    z-index: 5;
+    z-index: 10;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    min-height: 175px;
+  }
+
+  .top-left-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
   }
 
   .punch-hole {
@@ -71,11 +77,23 @@
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
   }
 
+  .color-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .color-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
   .top-meta {
     text-align: right;
     font-family: var(--font-serif);
     font-size: 17px;
-    line-height: 1.5;
+    line-height: 1.48;
     letter-spacing: 0.14em;
     color: var(--ink-soft);
     text-transform: uppercase;
@@ -88,27 +106,36 @@
 
   .top-meta .meta-type {
     font-style: italic;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     font-size: 16px;
+    color: var(--primary);
   }
 
-  .content-stack {
+  /* Upper Hero + Floating Risograph Paper-Cut Graphic Stage */
+  .hero-stage {
     position: relative;
     z-index: 5;
     display: flex;
-    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 410px;
+    padding-top: 24px;
+    padding-bottom: 34px;
+    gap: 24px;
   }
 
-  /* Commanding Editorial Serif Roaster-First Hero */
-  .hero {
-    padding-bottom: 36px;
+  .hero-text {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 8;
   }
 
   .roaster-name {
     font-family: var(--font-serif);
     font-size: {{ROASTER_FONT_SIZE}}px;
     font-weight: 900;
-    line-height: 0.98;
+    line-height: 0.96;
     letter-spacing: -0.025em;
     color: var(--ink);
     margin-bottom: 22px;
@@ -119,7 +146,7 @@
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 12px 22px;
+    gap: 10px 20px;
   }
 
   .bean-name-zh {
@@ -140,14 +167,81 @@
     color: var(--ink-soft);
   }
 
+  /* Graphic Motif + Contrasting 12-Point Starburst Badge */
+  .motif-stage {
+    position: relative;
+    width: 340px;
+    height: 350px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .motif-graphic {
+    width: 310px;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .motif-graphic svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .starburst-badge {
+    position: absolute;
+    top: -10px;
+    left: -26px;
+    width: 132px;
+    height: 132px;
+    transform: rotate(-10deg);
+    z-index: 10;
+  }
+
+  .accent-dot-float {
+    position: absolute;
+    bottom: 18px;
+    right: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--secondary);
+    opacity: 0.85;
+  }
+
+  .accent-dot-float-sm {
+    position: absolute;
+    bottom: 44px;
+    right: -10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.72;
+  }
+
+  /* Primary-Colored Hairline Rules */
   .rule {
     width: 100%;
-    height: 2px;
+    height: 2.5px;
+    background: var(--primary);
+  }
+
+  .rule-thin {
+    width: 100%;
+    height: 1.5px;
     background: var(--ink);
+    opacity: 0.85;
   }
 
   /* Terroir Summary (Unboxed, Unified Editorial Serif, Bilingual Separated) */
   .terroir-block {
+    position: relative;
+    z-index: 5;
     padding: 32px 0;
     display: flex;
     flex-direction: column;
@@ -162,16 +256,16 @@
 
   .origin-en {
     font-family: var(--font-serif);
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 700;
     letter-spacing: 0.09em;
-    color: var(--ink);
+    color: var(--primary);
     text-transform: uppercase;
   }
 
   .origin-zh {
     font-family: var(--font-serif);
-    font-size: 30px;
+    font-size: 31px;
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--ink);
@@ -240,7 +334,7 @@
     font-style: italic;
     font-size: 19px;
     font-weight: 700;
-    color: var(--ink-muted);
+    color: var(--primary);
   }
 
   .blend-name {
@@ -258,8 +352,10 @@
     flex-shrink: 0;
   }
 
-  /* Taste Profile Sticker Box (Elegant Editorial Serif Stickers) */
+  /* Taste Profile Dual-Tone Sticker Box */
   .taste-section {
+    position: relative;
+    z-index: 5;
     padding-top: 28px;
   }
 
@@ -288,28 +384,28 @@
   }
 
   .sticker-box {
-    border: 2px solid var(--ink);
-    min-height: 285px;
-    padding: 34px 44px;
+    border: 1.8px solid var(--ink);
+    min-height: 270px;
+    padding: 32px 42px;
     display: flex;
     flex-wrap: wrap;
     align-content: center;
     align-items: center;
     justify-content: center;
-    gap: 26px 32px;
-    background: rgba(255, 253, 248, 0.28);
+    gap: 24px 30px;
+    background: rgba(255, 255, 255, 0.35);
+    position: relative;
   }
 
   .sticker {
     display: inline-flex;
     align-items: center;
-    padding: 14px 30px;
+    padding: 13px 28px;
     font-family: var(--font-serif);
-    font-size: 38px;
+    font-size: 37px;
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: #191613;
-    box-shadow: 0 3px 0 rgba(25, 22, 19, 0.13);
+    box-shadow: 0 3px 0 rgba(25, 22, 19, 0.11);
     line-height: 1.15;
   }
 
@@ -317,7 +413,7 @@
   .front-footer {
     position: relative;
     z-index: 5;
-    padding-top: 24px;
+    padding-top: 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -326,6 +422,11 @@
     letter-spacing: 0.12em;
     color: var(--ink-muted);
     text-transform: uppercase;
+  }
+
+  .front-footer .footer-accent {
+    color: var(--primary);
+    font-weight: 700;
   }
 
   .front-footer .footer-hint {
@@ -345,7 +446,13 @@
     </svg>
 
     <div class="top-bar">
-      <div class="punch-hole"></div>
+      <div class="top-left-group">
+        <div class="punch-hole"></div>
+        <div class="color-dots">
+          <span class="color-dot" style="background: var(--primary);"></span>
+          <span class="color-dot" style="background: var(--secondary);"></span>
+        </div>
+      </div>
       <div class="top-meta">
         <div class="meta-id">NO. {{BEAN_ID}}</div>
         <div class="meta-type">{{TYPE_EN}}</div>
@@ -353,11 +460,19 @@
     </div>
 
     <div class="content-stack">
-      <div class="hero">
-        <div class="roaster-name">{{ROASTER_NAME}}</div>
-        <div class="bean-subtitle-row">
-          <div class="bean-name-zh">{{BEAN_NAME_ZH}}</div>
-          {{BEAN_NAME_EN_HTML}}
+      <div class="hero-stage">
+        <div class="hero-text">
+          <div class="roaster-name">{{ROASTER_NAME}}</div>
+          <div class="bean-subtitle-row">
+            <div class="bean-name-zh">{{BEAN_NAME_ZH}}</div>
+            {{BEAN_NAME_EN_HTML}}
+          </div>
+        </div>
+        <div class="motif-stage">
+          <div class="starburst-badge">{{STARBURST_SVG}}</div>
+          <div class="motif-graphic">{{MOTIF_SVG}}</div>
+          <span class="accent-dot-float"></span>
+          <span class="accent-dot-float-sm"></span>
         </div>
       </div>
 
@@ -367,7 +482,7 @@
         {{TERROIR_HTML}}
       </div>
 
-      <div class="rule"></div>
+      <div class="rule-thin"></div>
 
       <div class="taste-section">
         <div class="taste-header">
@@ -381,7 +496,7 @@
     </div>
 
     <div class="front-footer">
-      <span>POUR-OVER ARCHIVE · {{ROAST_SHORT}}</span>
+      <span>POUR-OVER ARCHIVE · <span class="footer-accent">{{ROAST_SHORT}}</span></span>
       <span class="footer-hint">Receipt Spec on Back →</span>
     </div>
   </div>

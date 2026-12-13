@@ -1,0 +1,29 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)" transform="rotate(24 130 130)">
+    <!-- Hand-cut leaf -->
+    <path d="M48 112 C28 84, 38 56, 66 56 C76 76, 68 100, 48 112 Z" fill="{{LEAF}}" opacity="0.92" />
+    <!-- Organic slanted lemon body (Mother Ginger Lemon silhouette) -->
+    <path d="M40 132
+             C40 120, 56 112, 68 96
+             C94 64, 164 62, 194 94
+             C206 108, 222 118, 224 130
+             C224 142, 208 150, 194 166
+             C164 198, 94 198, 68 166
+             C56 150, 40 144, 40 132 Z" fill="{{PRIMARY}}" />
+    <!-- Tactile citrus peel speckles -->
+    <circle cx="96" cy="106" r="3.4" fill="{{SECONDARY}}" opacity="0.58" />
+    <circle cx="114" cy="98" r="2.5" fill="{{SECONDARY}}" opacity="0.5" />
+    <circle cx="154" cy="158" r="3.2" fill="{{SECONDARY}}" opacity="0.52" />
+    <circle cx="170" cy="146" r="2.4" fill="{{SECONDARY}}" opacity="0.48" />
+    <circle cx="136" cy="112" r="2.2" fill="#FAF7F0" opacity="0.52" />
+    <circle cx="118" cy="150" r="2.8" fill="#FAF7F0" opacity="0.48" />
+  </g>
+</svg>

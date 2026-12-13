@@ -1,0 +1,29 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)" transform="rotate(-4 130 138)">
+    <!-- Hand-cut leaf -->
+    <path d="M137 64 C156 32, 198 32, 206 52 C188 74, 158 78, 137 64 Z" fill="{{LEAF}}" opacity="0.94" />
+    <!-- Organic wooden stem -->
+    <path d="M124 72 C124 52, 129 36, 139 30 C145 28, 148 34, 142 40 C135 48, 134 60, 134 74 Z" fill="#3B2E26" opacity="0.9" />
+    <!-- Iconic Mother-style slightly asymmetrical organic apple -->
+    <path d="M129 76
+             C104 60, 62 68, 52 108
+             C40 152, 62 214, 98 224
+             C114 228, 122 218, 131 218
+             C140 218, 149 229, 166 223
+             C202 210, 218 150, 206 106
+             C196 68, 154 60, 129 76 Z" fill="{{PRIMARY}}" />
+    <!-- Subtle print cut highlight -->
+    <path d="M84 106 C74 126, 74 150, 84 166 C88 148, 90 128, 96 112 Z" fill="#FAF7F0" opacity="0.34" />
+    <!-- Tiny riso dots -->
+    <circle cx="166" cy="116" r="3" fill="#FAF7F0" opacity="0.48" />
+    <circle cx="176" cy="134" r="2.2" fill="#FAF7F0" opacity="0.42" />
+  </g>
+</svg>
