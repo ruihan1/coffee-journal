@@ -12,6 +12,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = SCRIPT_DIR.parent
@@ -189,6 +190,19 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
                 }
             )
 
+        cards_dir = db.root / "cards"
+        card_files: dict[str, str] = {}
+        if cards_dir.is_dir():
+            for suffix in ("spread", "front", "back"):
+                matches = sorted(cards_dir.glob(f"{bid}_*_{suffix}.png"))
+                if matches:
+                    fname = matches[0].name
+                    card_files[f"{suffix}_file"] = fname
+                    card_files[f"{suffix}_url"] = f"../cards/{quote(fname)}"
+
+        tier_code = b.get("price_tier")
+        tier_name = PRICE_TIER_META[tier_code]["name"] if tier_code in PRICE_TIER_META else ""
+
         eb = dict(b)
         eb["_theme"] = {
             "id": tid,
@@ -203,6 +217,8 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         eb["_producer_zh"] = producers[b["producer_id"]]["name_zh"] if (b.get("producer_id") and b["producer_id"] in producers) else ""
         eb["_terroir_summary"] = terroir_summary
         eb["_channel_str"] = ch_str or ""
+        eb["_price_tier_name"] = tier_name
+        eb["_card_files"] = card_files
         eb["_receipt_rows"] = receipt_rows
         eb["_origin_chain_ids"] = list(all_origin_ids)
         eb["_producer_ids"] = prod_ids
