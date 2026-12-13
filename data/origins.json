@@ -260,5 +260,35 @@
       "茶感"
     ],
     "terroir_notes": "中国最大咖啡产区（普洱、保山、临沧、德宏等），以卡蒂姆为种植主力，近年亦有瑰夏、铁皮卡等精品品种。在拼配中常提供温和底味与平衡醇厚度。"
+  },
+  {
+    "id": "co_risaralda",
+    "level": "region",
+    "name_zh": "里萨拉尔达",
+    "name_en": "Risaralda",
+    "parent_id": "co",
+    "altitude_range": "1400–1850m",
+    "typical_flavors": [
+      "热带水果",
+      "柑橘",
+      "焦糖",
+      "高辨识度实验果香"
+    ],
+    "terroir_notes": "位于哥伦比亚安第斯山脉中西部咖啡金三角核心区，肥沃火山土壤与温泉微气候并存。除传统均衡甜感的卡杜拉外，近年因聚集 Café UBA / Finca Milán 等前沿发酵实验室而闻名全球。"
+  },
+  {
+    "id": "co_risaralda_pereira",
+    "level": "subregion",
+    "name_zh": "佩雷拉",
+    "name_en": "Pereira",
+    "parent_id": "co_risaralda",
+    "altitude_range": "1450–1700m",
+    "typical_flavors": [
+      "西瓜",
+      "哈密瓜",
+      "柑橘",
+      "饱满甜感"
+    ],
+    "terroir_notes": "里萨拉尔达省首府周边咖啡产区，昼夜温差大（日间可达 30℃、夜间降至 15℃），周边火山土肥沃，知名实验性庄园 Finca Milán 坐落于此。"
   }
 ]

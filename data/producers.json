@@ -108,5 +108,18 @@
       "海拔 2000–2200m+",
       "纽恩威森林多雾小气候与火山土"
     ]
+  },
+  {
+    "id": "prod_finca_milan",
+    "producer_type": "estate",
+    "name_zh": "Finca Milán 米兰庄园",
+    "name_en": "Finca Milán",
+    "origin_id": "co_risaralda_pereira",
+    "story_notes": "位于哥伦比亚里萨拉尔达省佩雷拉（海拔约 1450–1650m）的明星实验庄园，由第三代咖啡农 Julio César Madrid Tisnés 家族经营逾 40 年。其女儿 Maria Antonia Madrid 为生物学家，团队与 Café UBA 合作研发“氮气定向培养发酵（Nitro Culturing Washed）”，将精确菌种与发酵控制引入水洗流程，批次频频亮相东京 Glitch 与世界咖啡师大赛决赛。",
+    "highlights": [
+      "东京 Glitch 明星同款庄园",
+      "生物学家团队研发氮气培养发酵",
+      "里萨拉尔达火山土 1500–1650m"
+    ]
   }
 ]
