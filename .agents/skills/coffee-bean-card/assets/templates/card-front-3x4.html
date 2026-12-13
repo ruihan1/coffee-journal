@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1200, initial-scale=1.0" />
+<title>{{PAGE_TITLE}}</title>
+<style>
+  :root {
+    --paper: {{PAPER_BG}};
+    --ink: #191613;
+    --ink-soft: rgba(25, 22, 19, 0.72);
+    --ink-muted: rgba(25, 22, 19, 0.52);
+    --hole-color: #161514;
+    --font-display: "Noto Sans CJK SC", "Liberation Sans", sans-serif;
+    --font-serif: "Noto Serif CJK SC", "Bitstream Charter", "Liberation Serif", serif;
+    --font-mono: "Noto Sans Mono CJK SC", "Courier 10 Pitch", "DejaVu Sans Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1200px;
+    height: 1600px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 1600px;
+    padding: 72px 86px 68px 86px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.24), transparent 48%),
+      radial-gradient(circle at 86% 90%, rgba(25, 22, 19, 0.055), transparent 52%),
+      var(--paper);
+  }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    z-index: 30;
+  }
+
+  /* Top breathing zone: punch hole left, quiet archive tag right */
+  .top-bar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 250px;
+  }
+
+  .punch-hole {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--hole-color);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+  }
+
+  .top-meta {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .top-meta .meta-id {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .content-stack {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Roaster-First Hero */
+  .hero {
+    padding-bottom: 34px;
+  }
+
+  .roaster-name {
+    font-family: var(--font-display);
+    font-size: {{ROASTER_FONT_SIZE}}px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .bean-subtitle-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+
+  .bean-name-zh {
+    font-family: var(--font-serif);
+    font-size: {{BEAN_FONT_SIZE}}px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .bean-name-en {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+
+  .rule {
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  /* Terroir Summary (Unboxed, Bilingual Separated) */
+  .terroir-block {
+    padding: 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .origin-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .origin-en {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .origin-zh {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .terroir-cols {
+    display: grid;
+    grid-template-columns: repeat({{TERROIR_COLS}}, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+
+  .t-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .t-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .t-val-zh {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .t-val-en {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+
+  /* Blend compact rows on Front */
+  .blend-front-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .blend-front-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .blend-front-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .blend-num {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .blend-name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .blend-right {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--ink-soft);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Taste Profile Sticker Box (RATIO inspired) */
+  .taste-section {
+    padding-top: 30px;
+  }
+
+  .taste-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .taste-title {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .taste-title-zh {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+  }
+
+  .sticker-box {
+    border: 2px solid var(--ink);
+    min-height: 295px;
+    padding: 34px 44px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: 26px 32px;
+    background: rgba(255, 253, 248, 0.28);
+  }
+
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 30px;
+    font-family: var(--font-mono);
+    font-size: 37px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #191613;
+    box-shadow: 0 3px 0 rgba(25, 22, 19, 0.13);
+    line-height: 1.15;
+  }
+
+  /* Subtle bottom colophon */
+  .front-footer {
+    position: relative;
+    z-index: 5;
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="g">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#g)" />
+    </svg>
+
+    <div class="top-bar">
+      <div class="punch-hole"></div>
+      <div class="top-meta">
+        <div class="meta-id">NO. {{BEAN_ID}}</div>
+        <div>{{TYPE_EN}}</div>
+      </div>
+    </div>
+
+    <div class="content-stack">
+      <div class="hero">
+        <div class="roaster-name">{{ROASTER_NAME}}</div>
+        <div class="bean-subtitle-row">
+          <div class="bean-name-zh">{{BEAN_NAME_ZH}}</div>
+          {{BEAN_NAME_EN_HTML}}
+        </div>
+      </div>
+
+      <div class="rule"></div>
+
+      <div class="terroir-block">
+        {{TERROIR_HTML}}
+      </div>
+
+      <div class="rule"></div>
+
+      <div class="taste-section">
+        <div class="taste-header">
+          <span class="taste-title">TASTE PROFILE:</span>
+          <span class="taste-title-zh">风味轮廓</span>
+        </div>
+        <div class="sticker-box">
+          {{STICKERS_HTML}}
+        </div>
+      </div>
+    </div>
+
+    <div class="front-footer">
+      <span>POUR-OVER ARCHIVE · {{ROAST_SHORT}}</span>
+      <span>RECEIPT ON BACK →</span>
+    </div>
+  </div>
+</body>
+</html>
