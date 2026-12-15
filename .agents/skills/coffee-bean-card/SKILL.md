@@ -42,7 +42,7 @@ description: 记录手冲咖啡豆、规范化清洗商详与豆袋信息、沉�
    - 写入临时 JSON 并调用 `python3 <skill_dir>/scripts/db_ops.py add-bean <tmp.json>`；
    - 执行 `python3 <skill_dir>/scripts/db_ops.py validate` 确认零错误；
    - 出图：`python3 <skill_dir>/scripts/render_card.py <BEAN_ID>`（产出 `*_front.png`、`*_back.png`、`*_spread.png` 至 `<vault>/cards/`）；
-   - 刷网页：`python3 <skill_dir>/scripts/build_archive.py`（编译单文件响应式三栏 `<vault>/archive/index.html`：豆卡馆 / 轨迹 / 图书馆）。
+   - 刷网页：`python3 <skill_dir>/scripts/build_archive.py`（编译单文件响应式三栏 `<vault>/archive/index.html`：豆卡馆 / 轨迹 / 图书馆含语义关系图谱与溯源书单）。
 
 ### 工作流 B：标记喝完 / 补录碎碎念 / 更新口味共识
 - 快速更新状态、碎碎念或回购意愿（例如用户说“苹果派喝完了”）：
