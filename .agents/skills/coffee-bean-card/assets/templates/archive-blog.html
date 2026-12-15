@@ -1451,6 +1451,385 @@
     color: var(--ink-muted);
   }
 
+  /* Library Mode Switch & Semantic Knowledge Graph (B1) */
+  .lib-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .lib-graph-section {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .lib-graph-section.active {
+    display: flex;
+  }
+
+  .lib-list-wrap.hidden {
+    display: none;
+  }
+
+  .graph-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+
+  .graph-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--rule);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .graph-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    background: none;
+    padding: 2px 8px 2px 4px;
+    border-radius: 999px;
+    font: inherit;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .graph-legend-item:hover {
+    background: var(--paper-soft);
+    color: var(--ink);
+  }
+
+  .graph-legend-item.dimmed {
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+
+  .graph-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .graph-stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 336px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .graph-canvas-wrap {
+    position: relative;
+    height: 620px;
+    background-color: #FCF9F2;
+    background-image: radial-gradient(#D8CFC2 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid var(--rule-dark);
+    border-radius: var(--radius);
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .graph-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+
+  .graph-svg.panning {
+    cursor: grabbing;
+  }
+
+  .graph-edge-path {
+    fill: none;
+    stroke: #B8AFA2;
+    stroke-width: 1.25;
+    opacity: 0.48;
+    transition: opacity 0.18s, stroke 0.18s, stroke-width 0.18s;
+  }
+
+  .graph-edge-path.geo {
+    stroke-dasharray: 4 3;
+    stroke: #7FA28D;
+  }
+
+  .graph-edge-path.active {
+    opacity: 0.92;
+    stroke-width: 2.2;
+  }
+
+  .graph-edge-path.dimmed {
+    opacity: 0.08;
+  }
+
+  .graph-edge-label-g {
+    pointer-events: none;
+  }
+
+  .graph-edge-pill {
+    fill: #FCF9F2;
+    stroke: #C8BFA9;
+    stroke-width: 1;
+  }
+
+  .graph-edge-text {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 600;
+    fill: #3E3730;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .graph-node-g {
+    cursor: pointer;
+    transition: opacity 0.18s;
+  }
+
+  .graph-node-g.dimmed {
+    opacity: 0.15;
+  }
+
+  .graph-node-label {
+    font-family: var(--font-serif);
+    font-size: 11.5px;
+    font-weight: 700;
+    fill: #191613;
+    text-anchor: middle;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: #FCF9F2;
+    stroke-width: 3.6px;
+    stroke-linejoin: round;
+  }
+
+  .graph-node-label.major {
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .graph-controls-overlay {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 5;
+  }
+
+  .graph-ctrl-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--rule-dark);
+    background: rgba(252, 249, 242, 0.94);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .graph-ctrl-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .graph-hint-pill {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(252, 249, 242, 0.9);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+
+  .graph-inspector {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 20px;
+    min-height: 620px;
+    max-height: 620px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .insp-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .insp-kind-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: #FCF9F2;
+  }
+
+  .insp-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .insp-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .insp-meta {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .insp-body {
+    font-family: var(--font-serif);
+    font-size: 13.8px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .insp-rel-group {
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .insp-rel-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .insp-rel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .insp-hop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--rule-dark);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .insp-hop-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .insp-hop-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .insp-cta-btn {
+    margin-top: auto;
+    width: 100%;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .insp-cta-btn:hover {
+    opacity: 0.88;
+  }
+
+  .insp-clear-btn {
+    border: 1px solid var(--rule);
+    background: none;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .insp-clear-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
   /* Responsive Breakpoints (Tablet & Mobile Phone) */
   @media (max-width: 960px) {
     .bean-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -1459,6 +1838,9 @@
     .charts-grid { grid-template-columns: 1fr; }
     .chapters-grid { grid-template-columns: 1fr; }
     .taste-cols { grid-template-columns: 1fr; }
+    .graph-stage-grid { grid-template-columns: 1fr; }
+    .graph-canvas-wrap { height: 460px; }
+    .graph-inspector { min-height: auto; max-height: none; }
   }
 
   @media (max-width: 620px) {
@@ -1474,6 +1856,10 @@
     .kb-card.tree-depth-1 { margin-left: 14px; }
     .kb-card.tree-depth-2 { margin-left: 28px; }
     .taste-card, .chart-card, .diary-section { padding: 16px; }
+    .graph-toolbar { padding: 12px 14px; }
+    .graph-canvas-wrap { height: 420px; }
+    .graph-hint-pill { display: none; }
+    .graph-inspector { padding: 16px; }
     .stub-row { grid-template-columns: 44px 1fr; gap: 8px; padding: 11px 12px; }
     .stub-right { grid-column: 2; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; }
     .modal-backdrop { padding: 10px; align-items: flex-end; }
@@ -1550,21 +1936,60 @@
 
     <!-- View 3: 图书馆 -->
     <section id="view-library" class="view-section">
-      <div class="toolbar">
-        <div class="lib-tabs" id="libTabs">
-          <button class="lib-tab active" data-lib="origins">产地风土</button>
-          <button class="lib-tab" data-lib="producers">处理站与庄园</button>
-          <button class="lib-tab" data-lib="varieties">咖啡品种</button>
-          <button class="lib-tab" data-lib="processes">处理方式</button>
-          <button class="lib-tab" data-lib="roasters">烘焙商图鉴</button>
-          <button class="lib-tab" data-lib="references">溯源书单</button>
+      <div class="lib-mode-bar">
+        <div class="status-pills" id="libModeSwitch" role="tablist" aria-label="图书馆视图模式">
+          <button class="status-pill active" data-mode="list">卡片列表</button>
+          <button class="status-pill" data-mode="graph">✦ 关系图谱</button>
         </div>
-        <div class="toolbar-row">
-          <input id="libSearch" class="search-input" type="search" placeholder="在图书馆中检索词条、风土、工艺、烘焙商或权威溯源资料…" />
-          <div class="result-meta" id="libCountMeta"></div>
+        <div class="result-meta" id="libModeMeta"></div>
+      </div>
+
+      <div class="lib-list-wrap" id="libListWrap">
+        <div class="toolbar">
+          <div class="lib-tabs" id="libTabs">
+            <button class="lib-tab active" data-lib="origins">产地风土</button>
+            <button class="lib-tab" data-lib="producers">处理站与庄园</button>
+            <button class="lib-tab" data-lib="varieties">咖啡品种</button>
+            <button class="lib-tab" data-lib="processes">处理方式</button>
+            <button class="lib-tab" data-lib="roasters">烘焙商图鉴</button>
+            <button class="lib-tab" data-lib="references">溯源书单</button>
+          </div>
+          <div class="toolbar-row">
+            <input id="libSearch" class="search-input" type="search" placeholder="在图书馆中检索词条、风土、工艺、烘焙商或权威溯源资料…" />
+            <div class="result-meta" id="libCountMeta"></div>
+          </div>
+        </div>
+        <div class="lib-list" id="libList"></div>
+      </div>
+
+      <div class="lib-graph-section" id="libGraphSection">
+        <div class="graph-toolbar">
+          <div class="graph-toolbar-row">
+            <div class="tier-pills" id="graphLensPills" role="tablist" aria-label="语义视角预设">
+              <button class="pill-btn active" data-lens="terroir">风土产地网</button>
+              <button class="pill-btn" data-lens="craft">工艺与豆种网</button>
+              <button class="pill-btn" data-lens="roasters">烘焙商版图</button>
+              <button class="pill-btn" data-lens="all">全量关系网</button>
+            </div>
+            <button class="pill-btn" id="graphRepurchaseBtn" type="button">★ 聚焦会回购</button>
+            <input id="graphSearch" class="search-input" type="search" style="min-width:190px" placeholder="定位节点（如 乌拉嘎、BIG SUR、74110）…" />
+          </div>
+          <div class="graph-legend" id="graphLegend"></div>
+        </div>
+
+        <div class="graph-stage-grid">
+          <div class="graph-canvas-wrap" id="graphCanvasWrap">
+            <svg class="graph-svg" id="graphSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="手冲咖啡语义知识关系图谱"></svg>
+            <div class="graph-hint-pill">滚轮缩放 · 拖画布平移 · 拖节点微调 · 点节点查看语义连线</div>
+            <div class="graph-controls-overlay">
+              <button class="graph-ctrl-btn" id="graphZoomIn" type="button" title="放大">＋</button>
+              <button class="graph-ctrl-btn" id="graphZoomOut" type="button" title="缩小">－</button>
+              <button class="graph-ctrl-btn" id="graphZoomReset" type="button" title="重置视角">⌖</button>
+            </div>
+          </div>
+          <aside class="graph-inspector" id="graphInspector"></aside>
         </div>
       </div>
-      <div class="lib-list" id="libList"></div>
     </section>
 
     <footer class="site-footer">
@@ -1601,7 +2026,7 @@
 const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
 
 (function () {
-  const { beans, roasters, origins, producers, varieties, processes, references = [], motifs, journey, builtAt } = ARCHIVE_DATA;
+  const { beans, roasters, origins, producers, varieties, processes, references = [], motifs, journey, graph = { nodes: [], edges: [] }, builtAt } = ARCHIVE_DATA;
 
   const byId = (arr) => Object.fromEntries(arr.map((x) => [x.id, x]));
   const R = byId(roasters);
@@ -2739,16 +3164,773 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
     }
   }
 
+  // =========================================================================
+  // Semantic Knowledge Graph (B1) — Zero-Dependency Interactive SVG Engine
+  // =========================================================================
+  let libMode = "list";
+  let graphLens = "terroir";
+  let graphRepurchaseFocus = false;
+  let graphSelectedId = null;
+  let graphHoveredId = null;
+  let graphHiddenKinds = new Set();
+  let graphInitialized = false;
+
+  const KIND_META = {
+    origin:   { label: "产区风土", color: "#4E8264", tab: "origins" },
+    producer: { label: "处理站/庄园", color: "#D9932E", tab: "producers" },
+    bean:     { label: "手冲豆子", color: "#DC4C35", tab: null },
+    process:  { label: "处理方式", color: "#4A7596", tab: "processes" },
+    variety:  { label: "咖啡品种", color: "#B84B6A", tab: "varieties" },
+    roaster:  { label: "烘焙商", color: "#2B2520", tab: "roasters" },
+  };
+
+  const LENS_CONFIG = {
+    terroir:  { name: "风土产地网", desc: "产地地理树 × 处理站/庄园 × 手冲豆子", kinds: ["origin", "producer", "bean"] },
+    craft:    { name: "工艺与豆种网", desc: "处理方式 × 咖啡品种 × 手冲豆子", kinds: ["process", "variety", "bean"] },
+    roasters: { name: "烘焙商版图", desc: "烘焙商 × 手冲豆子 × 产地风土", kinds: ["roaster", "bean", "origin"] },
+    all:      { name: "全量关系网", desc: "全部 6 类实体与语义关系全景", kinds: ["origin", "producer", "bean", "process", "variety", "roaster"] },
+  };
+
+  let gState = {
+    nodes: [],
+    edges: [],
+    nodeMap: {},
+    viewBox: { x: -460, y: -320, w: 920, h: 640 },
+    defaultViewBox: { x: -460, y: -320, w: 920, h: 640 },
+  };
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967295;
+  }
+
+  function nodeRadius(n) {
+    if (n.kind === "origin") {
+      if (n.subkind === "country") return 18;
+      if (n.subkind === "region") return 14;
+      return 11;
+    }
+    if (n.kind === "process") return Math.min(16, 10 + (n.beanCount || 1) * 0.7);
+    if (n.kind === "variety") return Math.min(15, 9.5 + (n.beanCount || 1) * 0.6);
+    if (n.kind === "roaster") return Math.min(15, 10 + (n.beanCount || 1) * 1.1);
+    if (n.kind === "producer") return 12;
+    return n.repurchase === "会回购" ? 11 : 9.5;
+  }
+
+  function getActiveGraphSubset() {
+    const cfg = LENS_CONFIG[graphLens] || LENS_CONFIG.terroir;
+    const allowedKinds = new Set(cfg.kinds.filter((k) => !graphHiddenKinds.has(k)));
+    const showProducers = allowedKinds.has("producer");
+
+    const rawNodes = (graph.nodes || []).filter((n) => allowedKinds.has(n.kind));
+    const nodeIds = new Set(rawNodes.map((n) => n.id));
+
+    const rawEdges = (graph.edges || []).filter((e) => {
+      if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) return false;
+      if (e.rel === "origin_of" && e.viaProducer && showProducers) return false;
+      return true;
+    });
+
+    // Keep nodes that either participate in an edge or are beans/countries
+    const connected = new Set();
+    rawEdges.forEach((e) => { connected.add(e.source); connected.add(e.target); });
+    const filteredNodes = rawNodes.filter((n) => connected.has(n.id) || n.kind === "bean");
+    return { nodes: filteredNodes, edges: rawEdges, allowedKinds };
+  }
+
+  function computeGraphLayout(nodes, edges) {
+    const N = nodes.length;
+    if (!N) return;
+
+    // Deterministic ring initialization grouped by kind for clean, tangle-free convergence
+    const byKind = {};
+    nodes.forEach((n) => {
+      if (!byKind[n.kind]) byKind[n.kind] = [];
+      byKind[n.kind].push(n);
+    });
+    const ringRadius = {
+      origin: 120,
+      process: 130,
+      variety: 200,
+      producer: 220,
+      roaster: 270,
+      bean: 300,
+    };
+    const kindAngleOffset = {
+      origin: 0,
+      process: 0.4,
+      variety: 1.9,
+      producer: 1.1,
+      roaster: 2.6,
+      bean: 0.7,
+    };
+
+    Object.entries(byKind).forEach(([kind, list]) => {
+      const baseR = ringRadius[kind] || 200;
+      const off = kindAngleOffset[kind] || 0;
+      list.forEach((n, idx) => {
+        let r = baseR;
+        if (kind === "origin") {
+          r = n.subkind === "country" ? 55 : (n.subkind === "region" ? 130 : 195);
+        }
+        const ang = off + (idx / Math.max(list.length, 1)) * Math.PI * 2 + (hashSeed(n.id) - 0.5) * 0.28;
+        n.x = Math.cos(ang) * r;
+        n.y = Math.sin(ang) * r;
+        n.vx = 0;
+        n.vy = 0;
+        n.r = nodeRadius(n);
+      });
+    });
+
+    const map = Object.fromEntries(nodes.map((n) => [n.id, n]));
+    const repulsion = N > 55 ? 16500 : 13500;
+    const idealLen = (rel) => {
+      if (rel === "part_of") return 96;
+      if (rel === "located_in") return 108;
+      if (rel === "produced") return 112;
+      if (rel === "roasted") return 124;
+      return 128;
+    };
+
+    // Synchronous deterministic force relaxation with elliptical label-aware anti-overlap
+    const ticks = 260;
+    for (let t = 0; t < ticks; t++) {
+      const alpha = 0.25 * (1 - t / (ticks * 1.06));
+      for (let i = 0; i < N; i++) {
+        const a = nodes[i];
+        // Very gentle center pull so distinct country/process constellations stay airy
+        a.vx += -a.x * 0.0045 * alpha;
+        a.vy += -a.y * 0.0055 * alpha;
+        for (let j = i + 1; j < N; j++) {
+          const b = nodes[j];
+          let dx = b.x - a.x;
+          let dy = b.y - a.y;
+          let distSq = dx * dx + dy * dy;
+          if (distSq < 1) {
+            dx = (hashSeed(a.id + b.id) - 0.5) * 4;
+            dy = (hashSeed(b.id + a.id) - 0.5) * 4;
+            distSq = dx * dx + dy * dy + 1;
+          }
+          const dist = Math.sqrt(distSq);
+          const force = (repulsion / distSq) * alpha;
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          a.vx -= fx;
+          a.vy -= fy;
+          b.vx += fx;
+          b.vy += fy;
+
+          // Elliptical collision separation tailored for horizontal Chinese labels (wide X, compact Y)
+          const minX = 96;
+          const minY = 50;
+          const ex = dx / minX;
+          const ey = dy / minY;
+          const eDist = Math.sqrt(ex * ex + ey * ey);
+          if (eDist < 1) {
+            const overlap = (1 - eDist) * 0.42;
+            const px = (ex / (eDist || 0.01)) * minX * overlap * 0.35;
+            const py = (ey / (eDist || 0.01)) * minY * overlap * 0.35;
+            a.vx -= px;
+            a.vy -= py;
+            b.vx += px;
+            b.vy += py;
+          }
+        }
+      }
+
+      for (let k = 0; k < edges.length; k++) {
+        const e = edges[k];
+        const s = map[e.source];
+        const tr = map[e.target];
+        if (!s || !tr) continue;
+        const dx = tr.x - s.x;
+        const dy = tr.y - s.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const targetD = idealLen(e.rel);
+        const kSpring = e.rel === "part_of" ? 0.095 : 0.065;
+        const pull = (dist - targetD) * kSpring * alpha;
+        const fx = (dx / dist) * pull;
+        const fy = (dy / dist) * pull;
+        s.vx += fx;
+        s.vy += fy;
+        tr.vx -= fx;
+        tr.vy -= fy;
+      }
+
+      for (let i = 0; i < N; i++) {
+        const a = nodes[i];
+        a.vx *= 0.8;
+        a.vy *= 0.8;
+        a.x += a.vx;
+        a.y += a.vy;
+      }
+    }
+
+    // Compute fitted viewBox with comfortable margin for labels
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    nodes.forEach((n) => {
+      minX = Math.min(minX, n.x - 78);
+      maxX = Math.max(maxX, n.x + 78);
+      minY = Math.min(minY, n.y - 48);
+      maxY = Math.max(maxY, n.y + 56);
+    });
+    const w = Math.max(600, maxX - minX);
+    const h = Math.max(440, maxY - minY);
+    gState.defaultViewBox = { x: minX, y: minY, w, h };
+    gState.viewBox = { ...gState.defaultViewBox };
+  }
+
+  function applyGraphViewBox() {
+    const svg = document.getElementById("graphSvg");
+    if (!svg) return;
+    const vb = gState.viewBox;
+    svg.setAttribute("viewBox", `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+  }
+
+  function edgeCurveGeometry(s, t) {
+    const dx = t.x - s.x;
+    const dy = t.y - s.y;
+    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    const mx = (s.x + t.x) / 2;
+    const my = (s.y + t.y) / 2;
+    const curve = Math.min(20, dist * 0.11);
+    const nx = -dy / dist;
+    const ny = dx / dist;
+    const cx = mx + nx * curve;
+    const cy = my + ny * curve;
+    // Trim start/end slightly outside node circles so arrowheads sit cleanly on rim
+    const sx = s.x + (dx / dist) * (s.r + 2);
+    const sy = s.y + (dy / dist) * (s.r + 2);
+    const tx = t.x - (dx / dist) * (t.r + 6);
+    const ty = t.y - (dy / dist) * (t.r + 6);
+    // Midpoint on quadratic bezier at t=0.5
+    const lx = 0.25 * sx + 0.5 * cx + 0.25 * tx;
+    const ly = 0.25 * sy + 0.5 * cy + 0.25 * ty;
+    return { d: `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`, lx, ly };
+  }
+
+  function renderGraphLegend() {
+    const legendEl = document.getElementById("graphLegend");
+    if (!legendEl) return;
+    const cfg = LENS_CONFIG[graphLens] || LENS_CONFIG.terroir;
+    legendEl.innerHTML = `<span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">图例（可点击显隐）：</span>` +
+      cfg.kinds.map((k) => {
+        const meta = KIND_META[k];
+        const dimmed = graphHiddenKinds.has(k);
+        return `<button class="graph-legend-item ${dimmed ? "dimmed" : ""}" data-kind="${k}" type="button">
+          <span class="graph-legend-dot" style="background:${meta.color}"></span>
+          <span>${esc(meta.label)}</span>
+        </button>`;
+      }).join("") +
+      `<span style="margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted)">金环 = ★会回购 · 虚线 = 地理隶属</span>`;
+  }
+
+  function getFocusSet() {
+    const focusId = graphSelectedId || graphHoveredId;
+    const q = (document.getElementById("graphSearch")?.value || "").trim().toLowerCase();
+
+    if (focusId && gState.nodeMap[focusId]) {
+      const activeNodes = new Set([focusId]);
+      const activeEdges = new Set();
+      gState.edges.forEach((e, idx) => {
+        if (e.source === focusId || e.target === focusId) {
+          activeEdges.add(idx);
+          activeNodes.add(e.source);
+          activeNodes.add(e.target);
+        }
+      });
+      return { mode: "node", activeNodes, activeEdges, showEdgeLabels: true };
+    }
+
+    if (graphRepurchaseFocus) {
+      const repBeans = new Set(gState.nodes.filter((n) => n.kind === "bean" && n.repurchase === "会回购").map((n) => n.id));
+      const activeNodes = new Set(repBeans);
+      const activeEdges = new Set();
+      gState.edges.forEach((e, idx) => {
+        if (repBeans.has(e.source) || repBeans.has(e.target)) {
+          activeEdges.add(idx);
+          activeNodes.add(e.source);
+          activeNodes.add(e.target);
+        }
+      });
+      return { mode: "repurchase", activeNodes, activeEdges, showEdgeLabels: false };
+    }
+
+    if (q) {
+      const matched = new Set(
+        gState.nodes
+          .filter((n) => `${n.label} ${n.sublabel || ""}`.toLowerCase().includes(q))
+          .map((n) => n.id)
+      );
+      const activeNodes = new Set(matched);
+      const activeEdges = new Set();
+      gState.edges.forEach((e, idx) => {
+        if (matched.has(e.source) || matched.has(e.target)) {
+          activeEdges.add(idx);
+          activeNodes.add(e.source);
+          activeNodes.add(e.target);
+        }
+      });
+      return { mode: "search", activeNodes, activeEdges, showEdgeLabels: matched.size <= 2 };
+    }
+
+    return { mode: "idle", activeNodes: null, activeEdges: null, showEdgeLabels: false };
+  }
+
+  function updateGraphHighlightAndGeometry() {
+    const svg = document.getElementById("graphSvg");
+    if (!svg) return;
+    const focus = getFocusSet();
+    const labelsLayer = svg.querySelector("#gEdgeLabels");
+    if (labelsLayer) labelsLayer.innerHTML = "";
+
+    gState.edges.forEach((e, idx) => {
+      const s = gState.nodeMap[e.source];
+      const t = gState.nodeMap[e.target];
+      const pathEl = svg.querySelector(`[data-edge-idx="${idx}"]`);
+      if (!s || !t || !pathEl) return;
+      const geom = edgeCurveGeometry(s, t);
+      pathEl.setAttribute("d", geom.d);
+
+      const isActive = focus.activeEdges ? focus.activeEdges.has(idx) : false;
+      const isDim = focus.activeEdges ? !isActive : false;
+      pathEl.classList.toggle("active", isActive);
+      pathEl.classList.toggle("dimmed", isDim);
+      pathEl.setAttribute("marker-end", isActive ? "url(#arrowActive)" : "url(#arrowMuted)");
+      if (isActive) {
+        const srcMeta = KIND_META[s.kind];
+        pathEl.style.stroke = srcMeta ? srcMeta.color : "#191613";
+      } else {
+        pathEl.style.stroke = "";
+      }
+
+      if (focus.showEdgeLabels && isActive && labelsLayer) {
+        const pillW = Math.max(30, e.label.length * 12 + 12);
+        const gEl = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        gEl.setAttribute("class", "graph-edge-label-g");
+        gEl.setAttribute("transform", `translate(${geom.lx.toFixed(1)}, ${geom.ly.toFixed(1)})`);
+        gEl.innerHTML = `<rect class="graph-edge-pill" x="${(-pillW / 2).toFixed(1)}" y="-9" width="${pillW}" height="18" rx="9"/>
+          <text class="graph-edge-text" x="0" y="0.5">${esc(e.label)}</text>`;
+        labelsLayer.appendChild(gEl);
+      }
+    });
+
+    gState.nodes.forEach((n) => {
+      const gEl = svg.querySelector(`[data-node-id="${CSS.escape(n.id)}"]`);
+      if (!gEl) return;
+      gEl.setAttribute("transform", `translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})`);
+      const isDim = focus.activeNodes ? !focus.activeNodes.has(n.id) : false;
+      const isSel = graphSelectedId === n.id;
+      gEl.classList.toggle("dimmed", isDim);
+      const ring = gEl.querySelector(".node-sel-ring");
+      if (ring) ring.style.display = isSel ? "block" : "none";
+    });
+  }
+
+  function renderGraphInspector() {
+    const panel = document.getElementById("graphInspector");
+    if (!panel) return;
+    const cfg = LENS_CONFIG[graphLens] || LENS_CONFIG.terroir;
+
+    if (!graphSelectedId || !gState.nodeMap[graphSelectedId]) {
+      const lensDeg = {};
+      gState.edges.forEach((e) => {
+        lensDeg[e.source] = (lensDeg[e.source] || 0) + 1;
+        lensDeg[e.target] = (lensDeg[e.target] || 0) + 1;
+      });
+      const hubs = [...gState.nodes]
+        .filter((n) => n.kind !== "bean")
+        .sort((a, b) => (lensDeg[b.id] || 0) - (lensDeg[a.id] || 0) || (b.beanCount || 0) - (a.beanCount || 0))
+        .slice(0, 6);
+      const repBeans = gState.nodes.filter((n) => n.kind === "bean" && n.repurchase === "会回购");
+      panel.innerHTML = `
+        <div class="section-kicker">SEMANTIC NETWORK · 语义知识图谱</div>
+        <div class="insp-title">${esc(cfg.name)}</div>
+        <div class="insp-meta">${esc(cfg.desc)}<br/>当前画布共 <strong>${gState.nodes.length}</strong> 个节点 · <strong>${gState.edges.length}</strong> 条带标签语义连线</div>
+        <div class="insp-body">点击画布中任意节点，即可点亮它的一跳语义邻居（如 <strong>属于 / 位于 / 出品 / 豆种 / 处理 / 烘焙</strong>），并在右侧沿语义路径自由漫游。</div>
+        <div class="insp-rel-group">
+          <div class="insp-rel-title">核心知识枢纽（点击直接聚焦）</div>
+          <div class="insp-rel-chips">
+            ${hubs.map((h) => `<button class="insp-hop-btn" data-hop-id="${esc(h.id)}" type="button">
+              <span class="insp-hop-dot" style="background:${KIND_META[h.kind].color}"></span>${esc(h.label)}
+            </button>`).join("")}
+          </div>
+        </div>
+        ${repBeans.length ? `<div class="insp-rel-group">
+          <div class="insp-rel-title">★ 会回购豆子快捷入口（${repBeans.length} 支）</div>
+          <div class="insp-rel-chips">
+            ${repBeans.map((rb) => `<button class="insp-hop-btn" data-hop-id="${esc(rb.id)}" type="button">
+              <span class="insp-hop-dot" style="background:#E59C38"></span>${esc(rb.label)}
+            </button>`).join("")}
+          </div>
+        </div>` : ""}
+      `;
+      panel.querySelectorAll("[data-hop-id]").forEach((btn) => {
+        btn.addEventListener("click", () => selectGraphNode(btn.dataset.hopId, true));
+      });
+      return;
+    }
+
+    const node = gState.nodeMap[graphSelectedId];
+    const meta = KIND_META[node.kind];
+    let titleEn = node.sublabel || "";
+    let detailMeta = "";
+    let detailBody = "";
+    let tags = [];
+    let ctaLabel = "";
+
+    if (node.kind === "bean") {
+      const b = B[node.rawId];
+      const r = b ? (R[b.roaster_id] || {}) : {};
+      titleEn = r.canonical_name || "";
+      detailMeta = [
+        b?._origin_zh,
+        b?.price_per_g != null ? `¥${b.price_per_g.toFixed(2)}/g (${b.price_tier})` : "",
+        b?._status_label,
+        b?.repurchase ? `★ ${b.repurchase}` : "",
+      ].filter(Boolean).join(" · ");
+      detailBody = b?.personal_note || b?.story || b?._terroir_summary || "点击下方按钮查看完整正反面小票豆卡。";
+      tags = (b?.flavor_notes || []).map((f) => `#${f}`);
+      ctaLabel = "查看双面小票豆卡 ↗";
+    } else if (node.kind === "origin") {
+      const o = O[node.rawId];
+      detailMeta = [o?._path_zh, o?.altitude_range ? `海拔 ${o.altitude_range}` : "", o?._first_unlocked ? `首次解锁 ${o._first_unlocked}` : ""].filter(Boolean).join(" · ");
+      detailBody = o?.terroir_notes || "";
+      tags = (o?.typical_flavors || []).map((f) => `#${f}`);
+      ctaLabel = "在图书馆查看产地风土 ↗";
+    } else if (node.kind === "producer") {
+      const p = P[node.rawId];
+      detailMeta = [`所属产地：${p?._origin_path || "未知"}`, p?._first_unlocked ? `首次解锁 ${p._first_unlocked}` : ""].filter(Boolean).join(" · ");
+      detailBody = p?.story_notes || "";
+      tags = p?.highlights || [];
+      ctaLabel = "在图书馆查看处理站档案 ↗";
+    } else if (node.kind === "variety") {
+      const v = V[node.rawId];
+      detailMeta = [v?._first_unlocked ? `首次解锁 ${v._first_unlocked}` : "", `关联 ${v?._bean_ids?.length || 0} 支豆子`].filter(Boolean).join(" · ");
+      detailBody = v?.lineage_notes || "";
+      tags = (v?.typical_flavors || []).map((f) => `#${f}`);
+      ctaLabel = "在图书馆查看品种知识 ↗";
+    } else if (node.kind === "process") {
+      const pr = PR[node.rawId];
+      detailMeta = [pr?.category_zh || pr?.category, pr?._first_unlocked ? `首次解锁 ${pr._first_unlocked}` : ""].filter(Boolean).join(" · ");
+      detailBody = pr?.method_notes || "";
+      if (pr?.flavor_impact) tags = [pr.flavor_impact];
+      ctaLabel = "在图书馆查看处理方式 ↗";
+    } else if (node.kind === "roaster") {
+      const r = R[node.rawId];
+      detailMeta = [r?.city || "", r?._avg_ppg != null ? `均价 ¥${r._avg_ppg.toFixed(2)}/g` : "", `已喝 ${r?._bean_ids?.length || 0} 支`].filter(Boolean).join(" · ");
+      detailBody = r?.notes || "";
+      tags = r?.style_tags || [];
+      ctaLabel = "在图书馆查看烘焙商图鉴 ↗";
+    }
+
+    // Group all incident semantic edges with natural human-readable Chinese relation titles
+    const REL_TITLE_OUT = {
+      part_of: "↑ 隶属于上级产区",
+      located_in: "↑ 所在产区",
+      produced: "→ 出品的豆子",
+      origin_of: "→ 产自风土",
+      roasted: "→ 烘焙的豆子",
+      variety: "→ 豆种基因",
+      process: "→ 处理方式",
+    };
+    const REL_TITLE_IN = {
+      part_of: "↓ 下辖子产区",
+      located_in: "↓ 区内处理站 / 庄园",
+      produced: "← 来自处理站 / 庄园",
+      origin_of: "← 产自此地的豆子",
+      roasted: "← 烘焙商",
+      variety: "← 使用该豆种的豆子",
+      process: "← 采用该处理法的豆子",
+    };
+    const allNodeById = Object.fromEntries((graph.nodes || []).map((x) => [x.id, x]));
+    const relGroups = {};
+    (graph.edges || []).forEach((e) => {
+      if (e.source === node.id) {
+        const key = REL_TITLE_OUT[e.rel] || `→ ${e.label}`;
+        if (!relGroups[key]) relGroups[key] = [];
+        const other = allNodeById[e.target];
+        if (other && !relGroups[key].some((x) => x.id === other.id)) relGroups[key].push(other);
+      } else if (e.target === node.id) {
+        const key = REL_TITLE_IN[e.rel] || `← ${e.label}`;
+        if (!relGroups[key]) relGroups[key] = [];
+        const other = allNodeById[e.source];
+        if (other && !relGroups[key].some((x) => x.id === other.id)) relGroups[key].push(other);
+      }
+    });
+
+    const relHtml = Object.entries(relGroups).map(([relTitle, list]) => `
+      <div class="insp-rel-group">
+        <div class="insp-rel-title">${esc(relTitle)}（${list.length}）</div>
+        <div class="insp-rel-chips">
+          ${list.map((other) => {
+            const inCurrentLens = Boolean(gState.nodeMap[other.id]);
+            return `<button class="insp-hop-btn" data-hop-id="${esc(other.id)}" data-in-lens="${inCurrentLens ? "1" : "0"}" type="button" title="${inCurrentLens ? "在图谱中跳到该节点" : "切至全量图谱并聚焦该节点"}">
+              <span class="insp-hop-dot" style="background:${KIND_META[other.kind].color}"></span>${esc(other.label)}
+            </button>`;
+          }).join("")}
+        </div>
+      </div>`).join("");
+
+    panel.innerHTML = `
+      <div class="insp-head">
+        <span class="insp-kind-badge" style="background:${meta.color}">${esc(meta.label)}</span>
+        <button class="insp-clear-btn" id="inspClearBtn" type="button">返回全景</button>
+      </div>
+      <div>
+        <div class="insp-title">${esc(node.label)}</div>
+        ${titleEn ? `<div class="insp-sub">${esc(titleEn)}</div>` : ""}
+      </div>
+      ${detailMeta ? `<div class="insp-meta">${esc(detailMeta)}</div>` : ""}
+      ${detailBody ? `<div class="insp-body">${esc(detailBody)}</div>` : ""}
+      ${tags.length ? `<div class="kb-tags" style="margin-bottom:0">${tags.slice(0, 6).map((t) => `<span class="kb-tag">${esc(t)}</span>`).join("")}</div>` : ""}
+      ${relHtml}
+      <button class="insp-cta-btn" id="inspCtaBtn" type="button">${esc(ctaLabel)}</button>
+    `;
+
+    document.getElementById("inspClearBtn")?.addEventListener("click", () => {
+      graphSelectedId = null;
+      updateGraphHighlightAndGeometry();
+      renderGraphInspector();
+    });
+    panel.querySelectorAll("[data-hop-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.hopId;
+        if (btn.dataset.inLens === "0") {
+          graphLens = "all";
+          graphHiddenKinds.clear();
+          document.querySelectorAll("#graphLensPills .pill-btn").forEach((p) => p.classList.toggle("active", p.dataset.lens === "all"));
+          rebuildGraph(targetId);
+        } else {
+          selectGraphNode(targetId, true);
+        }
+      });
+    });
+    document.getElementById("inspCtaBtn")?.addEventListener("click", () => {
+      if (node.kind === "bean") {
+        openBeanModal(node.rawId, "front");
+      } else if (meta.tab) {
+        jumpToKnowledge(meta.tab, node.rawId);
+      }
+    });
+  }
+
+  function selectGraphNode(nodeId, centerOnNode = false) {
+    if (!gState.nodeMap[nodeId]) return;
+    graphSelectedId = nodeId;
+    if (centerOnNode) {
+      const n = gState.nodeMap[nodeId];
+      const vb = gState.viewBox;
+      vb.x = n.x - vb.w / 2;
+      vb.y = n.y - vb.h / 2;
+      applyGraphViewBox();
+    }
+    updateGraphHighlightAndGeometry();
+    renderGraphInspector();
+  }
+
+  function rebuildGraph(preselectId = null) {
+    const svg = document.getElementById("graphSvg");
+    if (!svg) return;
+
+    const { nodes, edges } = getActiveGraphSubset();
+    const clonedNodes = nodes.map((n) => ({ ...n }));
+    const clonedEdges = edges.map((e) => ({ ...e }));
+    computeGraphLayout(clonedNodes, clonedEdges);
+
+    gState.nodes = clonedNodes;
+    gState.edges = clonedEdges;
+    gState.nodeMap = Object.fromEntries(clonedNodes.map((n) => [n.id, n]));
+    graphSelectedId = (preselectId && gState.nodeMap[preselectId]) ? preselectId : (gState.nodeMap[graphSelectedId] ? graphSelectedId : null);
+    graphHoveredId = null;
+
+    document.getElementById("libModeMeta").textContent = `${clonedNodes.length} 个节点 · ${clonedEdges.length} 条语义关系`;
+    renderGraphLegend();
+
+    const defsHtml = `<defs>
+      <marker id="arrowMuted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 2 L 8 5 L 1 8 z" fill="#B8AFA2"/>
+      </marker>
+      <marker id="arrowActive" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#191613"/>
+      </marker>
+    </defs>`;
+
+    const edgesHtml = clonedEdges.map((e, idx) =>
+      `<path class="graph-edge-path ${e.rel === "part_of" ? "geo" : ""}" data-edge-idx="${idx}" marker-end="url(#arrowMuted)"/>`
+    ).join("");
+
+    const nodesHtml = clonedNodes.map((n) => {
+      const fill = KIND_META[n.kind].color;
+      const isMajor = (n.kind === "origin" && (n.subkind === "country" || n.subkind === "region")) || n.kind === "process";
+      const isRep = n.kind === "bean" && n.repurchase === "会回购";
+      const isFinished = n.kind === "bean" && n.status === "finished";
+      const labelText = n.label.length > 10 ? n.label.slice(0, 9) + "…" : n.label;
+      return `<g class="graph-node-g" data-node-id="${esc(n.id)}" transform="translate(${n.x.toFixed(1)}, ${n.y.toFixed(1)})">
+        <circle class="node-sel-ring" r="${(n.r + 7).toFixed(1)}" fill="none" stroke="#191613" stroke-width="2" stroke-dasharray="3 2" style="display:none"/>
+        ${isRep ? `<circle r="${(n.r + 4).toFixed(1)}" fill="none" stroke="#E59C38" stroke-width="2.2"/>` : ""}
+        <circle r="${n.r.toFixed(1)}" fill="${fill}" stroke="${isFinished ? "#191613" : "#FCF9F2"}" stroke-width="${isFinished ? "1.6" : "2"}" ${isFinished ? 'stroke-dasharray="3 2"' : ""}/>
+        <text class="graph-node-label ${isMajor ? "major" : ""}" y="${(n.r + 14).toFixed(1)}">${esc(labelText)}</text>
+      </g>`;
+    }).join("");
+
+    svg.innerHTML = `${defsHtml}<g id="gEdges">${edgesHtml}</g><g id="gEdgeLabels"></g><g id="gNodes">${nodesHtml}</g>`;
+    applyGraphViewBox();
+    updateGraphHighlightAndGeometry();
+    renderGraphInspector();
+    graphInitialized = true;
+  }
+
+  function clientToSvgPoint(svg, clientX, clientY) {
+    const rect = svg.getBoundingClientRect();
+    const vb = gState.viewBox;
+    return {
+      x: vb.x + ((clientX - rect.left) / Math.max(rect.width, 1)) * vb.w,
+      y: vb.y + ((clientY - rect.top) / Math.max(rect.height, 1)) * vb.h,
+    };
+  }
+
+  function zoomGraph(factor, anchorClientX = null, anchorClientY = null) {
+    const svg = document.getElementById("graphSvg");
+    if (!svg) return;
+    const vb = gState.viewBox;
+    const rect = svg.getBoundingClientRect();
+    const rx = anchorClientX != null ? (anchorClientX - rect.left) / Math.max(rect.width, 1) : 0.5;
+    const ry = anchorClientY != null ? (anchorClientY - rect.top) / Math.max(rect.height, 1) : 0.5;
+    const newW = Math.min(2600, Math.max(220, vb.w * factor));
+    const newH = Math.min(2000, Math.max(160, vb.h * factor));
+    vb.x += (vb.w - newW) * rx;
+    vb.y += (vb.h - newH) * ry;
+    vb.w = newW;
+    vb.h = newH;
+    applyGraphViewBox();
+  }
+
+  // Interactive Pointer Events (Drag Nodes, Pan Canvas, Hover Preview, Wheel Zoom)
+  (function wireGraphCanvasInteractions() {
+    const svg = document.getElementById("graphSvg");
+    if (!svg) return;
+    let dragMode = null; // "pan" | "node"
+    let dragNode = null;
+    let startClient = null;
+    let startVB = null;
+    let moved = false;
+
+    svg.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const nodeEl = e.target.closest(".graph-node-g");
+      startClient = { x: e.clientX, y: e.clientY };
+      moved = false;
+      if (nodeEl) {
+        dragMode = "node";
+        dragNode = gState.nodeMap[nodeEl.dataset.nodeId] || null;
+      } else {
+        dragMode = "pan";
+        startVB = { ...gState.viewBox };
+        svg.classList.add("panning");
+      }
+      svg.setPointerCapture(e.pointerId);
+    });
+
+    svg.addEventListener("pointermove", (e) => {
+      if (!dragMode) {
+        const nodeEl = e.target.closest(".graph-node-g");
+        const nextHover = nodeEl ? nodeEl.dataset.nodeId : null;
+        if (nextHover !== graphHoveredId && !graphSelectedId) {
+          graphHoveredId = nextHover;
+          updateGraphHighlightAndGeometry();
+        }
+        return;
+      }
+      const dxPx = e.clientX - startClient.x;
+      const dyPx = e.clientY - startClient.y;
+      if (Math.abs(dxPx) > 4 || Math.abs(dyPx) > 4) moved = true;
+
+      if (dragMode === "node" && dragNode && moved) {
+        const pt = clientToSvgPoint(svg, e.clientX, e.clientY);
+        dragNode.x = pt.x;
+        dragNode.y = pt.y;
+        updateGraphHighlightAndGeometry();
+      } else if (dragMode === "pan" && startVB) {
+        const rect = svg.getBoundingClientRect();
+        gState.viewBox.x = startVB.x - (dxPx / Math.max(rect.width, 1)) * startVB.w;
+        gState.viewBox.y = startVB.y - (dyPx / Math.max(rect.height, 1)) * startVB.h;
+        applyGraphViewBox();
+      }
+    });
+
+    const endDrag = (e) => {
+      if (!dragMode) return;
+      const wasNode = dragMode === "node" ? dragNode : null;
+      const wasPan = dragMode === "pan";
+      dragMode = null;
+      dragNode = null;
+      startVB = null;
+      svg.classList.remove("panning");
+      try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      if (!moved) {
+        if (wasNode) {
+          selectGraphNode(wasNode.id, false);
+        } else if (wasPan && graphSelectedId) {
+          graphSelectedId = null;
+          updateGraphHighlightAndGeometry();
+          renderGraphInspector();
+        }
+      }
+    };
+
+    svg.addEventListener("pointerup", endDrag);
+    svg.addEventListener("pointercancel", endDrag);
+    svg.addEventListener("pointerleave", () => {
+      if (!dragMode && graphHoveredId && !graphSelectedId) {
+        graphHoveredId = null;
+        updateGraphHighlightAndGeometry();
+      }
+    });
+
+    svg.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoomGraph(e.deltaY > 0 ? 1.14 : 0.88, e.clientX, e.clientY);
+    }, { passive: false });
+  })();
+
+  function setLibraryMode(mode) {
+    libMode = mode;
+    document.querySelectorAll("#libModeSwitch .status-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+    document.getElementById("libListWrap").classList.toggle("hidden", mode === "graph");
+    document.getElementById("libGraphSection").classList.toggle("active", mode === "graph");
+    if (mode === "graph") {
+      if (!graphInitialized) {
+        rebuildGraph();
+      } else {
+        document.getElementById("libModeMeta").textContent = `${gState.nodes.length} 个节点 · ${gState.edges.length} 条语义关系`;
+      }
+    } else {
+      document.getElementById("libModeMeta").textContent = `共 ${totalKb} 条风土与烘焙商词条 · ${references.length} 份权威书单`;
+    }
+  }
+
   function switchMainView(view) {
     activeView = view;
     document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
     document.getElementById("view-cards").classList.toggle("active", view === "cards");
     document.getElementById("view-journey").classList.toggle("active", view === "journey");
     document.getElementById("view-library").classList.toggle("active", view === "library");
+    if (view === "library" && libMode === "graph" && !graphInitialized) {
+      rebuildGraph();
+    }
   }
 
   function jumpToKnowledge(tab, id) {
     closeModal();
+    setLibraryMode("list");
     activeLib = tab;
     document.getElementById("libSearch").value = "";
     document.querySelectorAll(".lib-tab").forEach((t) => t.classList.toggle("active", t.dataset.lib === tab));
@@ -2759,6 +3941,61 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
   // Event wiring
   document.querySelectorAll(".nav-tab").forEach((t) => {
     t.addEventListener("click", () => switchMainView(t.dataset.view));
+  });
+
+  document.getElementById("libModeSwitch").addEventListener("click", (e) => {
+    const btn = e.target.closest(".status-pill");
+    if (!btn) return;
+    setLibraryMode(btn.dataset.mode || "list");
+  });
+
+  document.getElementById("graphLensPills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn");
+    if (!btn) return;
+    graphLens = btn.dataset.lens || "terroir";
+    graphHiddenKinds.clear();
+    document.querySelectorAll("#graphLensPills .pill-btn").forEach((p) => p.classList.toggle("active", p.dataset.lens === graphLens));
+    rebuildGraph();
+  });
+
+  document.getElementById("graphLegend").addEventListener("click", (e) => {
+    const btn = e.target.closest(".graph-legend-item");
+    if (!btn) return;
+    const k = btn.dataset.kind;
+    if (graphHiddenKinds.has(k)) graphHiddenKinds.delete(k);
+    else graphHiddenKinds.add(k);
+    rebuildGraph();
+  });
+
+  document.getElementById("graphRepurchaseBtn").addEventListener("click", (e) => {
+    graphRepurchaseFocus = !graphRepurchaseFocus;
+    e.currentTarget.classList.toggle("active", graphRepurchaseFocus);
+    if (graphRepurchaseFocus) graphSelectedId = null;
+    updateGraphHighlightAndGeometry();
+    renderGraphInspector();
+  });
+
+  document.getElementById("graphSearch").addEventListener("input", () => {
+    if (graphSelectedId) {
+      graphSelectedId = null;
+      renderGraphInspector();
+    }
+    updateGraphHighlightAndGeometry();
+  });
+
+  document.getElementById("graphSearch").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) return;
+    const hit = gState.nodes.find((n) => `${n.label} ${n.sublabel || ""}`.toLowerCase().includes(q));
+    if (hit) selectGraphNode(hit.id, true);
+  });
+
+  document.getElementById("graphZoomIn").addEventListener("click", () => zoomGraph(0.8));
+  document.getElementById("graphZoomOut").addEventListener("click", () => zoomGraph(1.25));
+  document.getElementById("graphZoomReset").addEventListener("click", () => {
+    gState.viewBox = { ...gState.defaultViewBox };
+    applyGraphViewBox();
   });
 
   document.getElementById("statusPills").addEventListener("click", (e) => {
@@ -2811,6 +4048,16 @@ const ARCHIVE_DATA = __ARCHIVE_DATA_JSON__;
   renderBeanCards();
   renderJourney();
   renderLibrary();
+  setLibraryMode("list");
+
+  if (location.hash === "#graph") {
+    switchMainView("library");
+    setLibraryMode("graph");
+  } else if (location.hash === "#journey") {
+    switchMainView("journey");
+  } else if (location.hash === "#library") {
+    switchMainView("library");
+  }
 })();
 </script>
 </body>

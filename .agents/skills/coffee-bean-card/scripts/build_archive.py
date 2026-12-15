@@ -427,6 +427,155 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         ep["_first_unlocked"] = calc_first_unlocked(bids)
         enriched_processes.append(ep)
 
+    # Build deterministic semantic knowledge graph (nodes + typed directed edges)
+    graph_nodes: list[dict[str, Any]] = []
+    graph_edges: list[dict[str, Any]] = []
+    edge_seen: set[tuple[str, str, str]] = set()
+    degree_counter: Counter[str] = Counter()
+
+    def add_edge(src: str, tgt: str, rel: str, label: str, **extra: Any) -> None:
+        key = (src, tgt, rel)
+        if key in edge_seen or src == tgt:
+            return
+        edge_seen.add(key)
+        e = {"source": src, "target": tgt, "rel": rel, "label": label}
+        e.update(extra)
+        graph_edges.append(e)
+        degree_counter[src] += 1
+        degree_counter[tgt] += 1
+
+    # Nodes
+    for o in enriched_origins:
+        graph_nodes.append(
+            {
+                "id": f"origin:{o['id']}",
+                "rawId": o["id"],
+                "kind": "origin",
+                "subkind": o.get("level") or "region",
+                "label": o["name_zh"],
+                "sublabel": o.get("name_en") or "",
+                "firstUnlocked": o.get("_first_unlocked") or "",
+                "beanCount": len(o.get("_bean_ids") or []),
+            }
+        )
+        if o.get("parent_id") and o["parent_id"] in origins_by_id:
+            add_edge(f"origin:{o['id']}", f"origin:{o['parent_id']}", "part_of", "属于")
+
+    for pr in enriched_producers:
+        graph_nodes.append(
+            {
+                "id": f"producer:{pr['id']}",
+                "rawId": pr["id"],
+                "kind": "producer",
+                "subkind": pr.get("producer_type") or "washing_station",
+                "label": pr["name_zh"],
+                "sublabel": pr.get("name_en") or "",
+                "firstUnlocked": pr.get("_first_unlocked") or "",
+                "beanCount": len(pr.get("_bean_ids") or []),
+            }
+        )
+        if pr.get("origin_id") and pr["origin_id"] in origins_by_id:
+            add_edge(f"producer:{pr['id']}", f"origin:{pr['origin_id']}", "located_in", "位于")
+
+    for v in enriched_varieties:
+        short_v = v["canonical_name"].replace("Heirloom 埃塞原生种", "Heirloom")
+        graph_nodes.append(
+            {
+                "id": f"variety:{v['id']}",
+                "rawId": v["id"],
+                "kind": "variety",
+                "subkind": "variety",
+                "label": short_v,
+                "sublabel": v.get("name_en") or "",
+                "firstUnlocked": v.get("_first_unlocked") or "",
+                "beanCount": len(v.get("_bean_ids") or []),
+            }
+        )
+
+    for proc in enriched_processes:
+        graph_nodes.append(
+            {
+                "id": f"process:{proc['id']}",
+                "rawId": proc["id"],
+                "kind": "process",
+                "subkind": proc.get("category") or "washed",
+                "label": proc["name_zh"],
+                "sublabel": proc.get("name_en") or "",
+                "firstUnlocked": proc.get("_first_unlocked") or "",
+                "beanCount": len(proc.get("_bean_ids") or []),
+            }
+        )
+
+    for r in enriched_roasters:
+        graph_nodes.append(
+            {
+                "id": f"roaster:{r['id']}",
+                "rawId": r["id"],
+                "kind": "roaster",
+                "subkind": r.get("city") or "",
+                "label": r["canonical_name"],
+                "sublabel": r.get("city") or "",
+                "firstUnlocked": r.get("_first_unlocked") or "",
+                "beanCount": len(r.get("_bean_ids") or []),
+            }
+        )
+
+    for eb in enriched_beans:
+        bid = eb["id"]
+        b_nid = f"bean:{bid}"
+        r_name = roasters.get(eb["roaster_id"], {}).get("canonical_name", "")
+        graph_nodes.append(
+            {
+                "id": b_nid,
+                "rawId": bid,
+                "kind": "bean",
+                "subkind": eb.get("bean_type") or "single_origin",
+                "label": eb["product_name"],
+                "sublabel": " · ".join(x for x in (r_name, eb.get("price_tier") or "") if x),
+                "repurchase": eb.get("repurchase"),
+                "status": eb["_status"],
+                "tier": eb.get("price_tier"),
+                "color": eb["_theme"]["primary"],
+                "beanCount": 1,
+            }
+        )
+
+        # Roaster -> Bean
+        if eb.get("roaster_id") in roasters:
+            add_edge(f"roaster:{eb['roaster_id']}", b_nid, "roasted", "烘焙")
+
+        # Producers & direct origins (handling single_origin + blend_components cleanly)
+        prod_origin_pairs: set[str] = set()
+        for prid in eb["_producer_ids"]:
+            if prid in producers:
+                add_edge(f"producer:{prid}", b_nid, "produced", "出品")
+                p_oid = producers[prid].get("origin_id")
+                if p_oid:
+                    prod_origin_pairs.add(p_oid)
+
+        leaf_origins: list[str] = []
+        if eb.get("origin_id") and eb["origin_id"] in origins_by_id:
+            leaf_origins.append(eb["origin_id"])
+        for c in eb.get("blend_components", []):
+            c_oid = c.get("origin_id")
+            if c_oid and c_oid in origins_by_id and c_oid not in leaf_origins:
+                leaf_origins.append(c_oid)
+        for oid in leaf_origins:
+            # Mark whether a producer already bridges this exact origin (avoids redundant triangles when producers are visible)
+            via_prod = oid in prod_origin_pairs
+            add_edge(b_nid, f"origin:{oid}", "origin_of", "产自", viaProducer=via_prod)
+
+        for vid in eb["_variety_ids"]:
+            if vid in varieties:
+                add_edge(b_nid, f"variety:{vid}", "variety", "豆种")
+
+        for pid in eb["_process_ids"]:
+            if pid in processes:
+                add_edge(b_nid, f"process:{pid}", "process", "处理")
+
+    for gn in graph_nodes:
+        gn["degree"] = degree_counter.get(gn["id"], 0)
+
     payload = {
         "beans": enriched_beans,
         "roasters": enriched_roasters,
@@ -437,6 +586,10 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         "references": db.references or [],
         "motifs": motifs_map,
         "journey": journey_data,
+        "graph": {
+            "nodes": graph_nodes,
+            "edges": graph_edges,
+        },
         "builtAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
     }
 
