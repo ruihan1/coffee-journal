@@ -128,5 +128,18 @@
       "生物学家团队研发氮气培养发酵",
       "里萨拉尔达火山土 1500–1650m"
     ]
+  },
+  {
+    "id": "prod_alo_coffee",
+    "producer_type": "washing_station",
+    "name_zh": "Alo 阿洛处理站",
+    "name_en": "Alo Coffee / Main Station",
+    "origin_id": "et_sidama_bensa_alo",
+    "story_notes": "2020 年由本地创始人 Tamiru Tadesse Tesema 在西达玛本萨阿洛村创立，次年首次参加 2021 年埃塞俄比亚 COE 卓越杯即斩获第一名与第五名一举成名。主站及周边网络合作约 60–800 户小农，坚持只采完熟红果、高架床慢速干燥（约 18–21 天），主产 JARC 74158 等超高海拔微批次，并持续将收益投入当地学校与育苗圃建设。",
+    "highlights": [
+      "2021 埃塞俄比亚 COE 冠军产区",
+      "Tamiru Tadesse 2020 年创立",
+      "2400m 级超高海拔 JARC 74158 标杆"
+    ]
   }
 ]

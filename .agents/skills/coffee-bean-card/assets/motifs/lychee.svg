@@ -1,0 +1,59 @@
+<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="riso" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 0" in="noise" result="grain" />
+      <feComposite in="grain" in2="SourceAlpha" operator="in" result="clippedGrain" />
+      <feBlend in="SourceGraphic" in2="clippedGrain" mode="multiply" />
+    </filter>
+  </defs>
+  <g filter="url(#riso)" transform="rotate(-4 130 132)">
+    <!-- Hand-cut slender lychee leaves -->
+    <path d="M132 62 C152 30, 194 26, 214 44 C194 66, 158 74, 132 62 Z" fill="{{LEAF}}" opacity="0.92" />
+    <path d="M126 68 C102 42, 66 44, 52 60 C72 78, 104 82, 126 68 Z" fill="{{LEAF}}" opacity="0.78" />
+    <!-- Delicate forked twig -->
+    <path d="M126 36 C128 50, 130 62, 128 76 C122 90, 108 102, 98 112" stroke="#3B2E26" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.86" />
+    <path d="M128 74 C142 86, 154 96, 162 108" stroke="#3B2E26" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.86" />
+
+    <!-- Back whole lychee (honey-tinted blush) -->
+    <path d="M164 102
+             C188 100, 212 122, 210 152
+             C208 182, 184 206, 156 204
+             C130 202, 114 176, 118 146
+             C122 118, 140 104, 164 102 Z" fill="{{PRIMARY}}" opacity="0.9" />
+    <!-- Tactile lychee shell dimple dots on back fruit -->
+    <circle cx="156" cy="126" r="3" fill="{{SECONDARY}}" opacity="0.65" />
+    <circle cx="176" cy="122" r="2.8" fill="{{SECONDARY}}" opacity="0.6" />
+    <circle cx="192" cy="136" r="3" fill="{{SECONDARY}}" opacity="0.62" />
+    <circle cx="168" cy="144" r="2.8" fill="#FAF7F0" opacity="0.45" />
+    <circle cx="188" cy="156" r="3.2" fill="{{SECONDARY}}" opacity="0.58" />
+    <circle cx="174" cy="174" r="2.8" fill="{{SECONDARY}}" opacity="0.55" />
+    <circle cx="190" cy="176" r="2.4" fill="#FAF7F0" opacity="0.42" />
+
+    <!-- Front hero lychee (half-peeled revealing translucent honey-cream flesh) -->
+    <path d="M98 110
+             C126 108, 152 132, 150 166
+             C148 198, 122 224, 92 222
+             C60 220, 42 194, 46 160
+             C50 128, 72 112, 98 110 Z" fill="{{PRIMARY}}" />
+    <!-- Lower peeled translucent lychee flesh -->
+    <path d="M54 164
+             C68 156, 84 166, 98 158
+             C114 150, 130 160, 144 154
+             C146 186, 122 216, 92 216
+             C64 216, 48 192, 54 164 Z" fill="#FAF7F0" opacity="0.92" />
+    <!-- Soft honey-gold glaze inside flesh -->
+    <ellipse cx="96" cy="186" rx="28" ry="20" fill="{{SECONDARY}}" opacity="0.34" />
+    <!-- Small dark glossy lychee seed peeking in center -->
+    <ellipse cx="98" cy="186" rx="10" ry="13" transform="rotate(-14 98 186)" fill="#4D3428" opacity="0.86" />
+    <circle cx="94" cy="181" r="2.5" fill="#FAF7F0" opacity="0.55" />
+
+    <!-- Tactile shell speckles on top cap of front fruit -->
+    <circle cx="82" cy="130" r="3" fill="{{SECONDARY}}" opacity="0.65" />
+    <circle cx="102" cy="126" r="2.8" fill="#FAF7F0" opacity="0.52" />
+    <circle cx="122" cy="134" r="3" fill="{{SECONDARY}}" opacity="0.65" />
+    <circle cx="68" cy="144" r="2.6" fill="#FAF7F0" opacity="0.48" />
+    <circle cx="92" cy="144" r="2.8" fill="{{SECONDARY}}" opacity="0.6" />
+    <circle cx="114" cy="146" r="2.4" fill="#FAF7F0" opacity="0.45" />
+  </g>
+</svg>

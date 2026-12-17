@@ -796,8 +796,8 @@
     "story": null,
     "card_story": null,
     "rating": null,
-    "repurchase": null,
-    "personal_note": null,
+    "repurchase": "不回购",
+    "personal_note": "太难喝了，已退货。",
     "brew_count": 0,
     "legacy_id": "1796305520785_co0jxbn",
     "price_per_g": 0.152,
@@ -805,8 +805,8 @@
     "cost_per_cup_15g": 2.28,
     "price_tier": "T1",
     "search_key": "[共生咖啡] 柑橘茉莉 | 埃塞俄比亚·古吉·安娜索拉 | 水洗 | Heirloom 埃塞原生种",
-    "status": "drinking",
-    "finished_date": null
+    "status": "finished",
+    "finished_date": "2026-12-17"
   },
   {
     "id": "202612-001",
@@ -882,5 +882,51 @@
     "search_key": "[PINCLE] 苹果派（手冲版） | 卢旺达 | 蜜处理 | 红波旁",
     "status": "drinking",
     "finished_date": null
+  },
+  {
+    "id": "202612-002",
+    "bean_type": "single_origin",
+    "product_name": "荔枝蜜",
+    "display_title": "荔枝蜜",
+    "roaster_id": "roaster_fisher",
+    "origin_id": "et_sidama_bensa_alo",
+    "producer_id": "prod_alo_coffee",
+    "lot_name": "Alo 阳光日晒",
+    "variety_ids": [
+      "var_74158"
+    ],
+    "altitude_min": null,
+    "altitude_max": null,
+    "harvest_period": "2026新产季",
+    "process_id": "proc_natural",
+    "blend_components": [],
+    "roast_level": null,
+    "agtron": null,
+    "roast_date": null,
+    "rest_days": null,
+    "flavor_notes": [
+      "荔枝蜜",
+      "花香"
+    ],
+    "mouthfeel_notes": [],
+    "weight_g": 227,
+    "price_cny": 36.68,
+    "purchase_channel": "抖音",
+    "purchase_store_note": "Fisher咖啡抖音官旗",
+    "purchase_date": "2026-12-17",
+    "story": "2026 新产季埃塞俄比亚西达玛本萨 Alo（阿洛）村 74158 阳光日晒批次，44.24 减 7.56 实付 ¥36.68/227g（¥0.16/g）。",
+    "card_story": "西达玛本萨 Alo 村 74158 阳光日晒，2026 新产季荔枝蜜与花香调。",
+    "rating": null,
+    "repurchase": null,
+    "personal_note": null,
+    "brew_count": 0,
+    "legacy_id": "cj_202612-002",
+    "status": "resting",
+    "finished_date": null,
+    "price_per_g": 0.1616,
+    "price_per_100g": 16.2,
+    "cost_per_cup_15g": 2.42,
+    "price_tier": "T1",
+    "search_key": "[FISHER COFFEE] 荔枝蜜 | 埃塞俄比亚·西达玛·本萨·阿洛村 | 日晒 | 74158 | 2026新产季"
   }
 ]

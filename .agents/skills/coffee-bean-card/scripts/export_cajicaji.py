@@ -135,15 +135,13 @@ def export_to_cajicaji(
 
     beans_by_legacy = {b["legacy_id"]: b for b in db.tables["beans"] if b.get("legacy_id")}
     renamed_map: dict[str, str] = {}
+    existing_supply_ids: set[str] = set()
 
-    for s in out.get("supplies", []):
-        lid = s.get("id")
-        if lid not in beans_by_legacy:
-            continue
-        b = beans_by_legacy[lid]
+    def populate_supply(s: dict[str, Any], b: dict[str, Any]) -> None:
         rname = roasters[b["roaster_id"]]["canonical_name"]
         clean_name = f"{rname} · {b['product_name']}"
-        renamed_map[lid] = clean_name
+        if s.get("id"):
+            renamed_map[s["id"]] = clean_name
 
         s["name"] = clean_name
         s["brand"] = rname
@@ -194,6 +192,13 @@ def export_to_cajicaji(
         if b.get("price_cny") is not None:
             s["price"] = b["price_cny"]
 
+        # Sync finished status -> zero remaining weight across all Cajicaji weight fields
+        if b.get("status") == "finished":
+            total_w = b.get("weight_g") if b.get("weight_g") is not None else s.get("weight", 0)
+            s["remainingWeight"] = 0
+            s["currentWeight"] = 0
+            s["usedWeight"] = total_w
+
         s["purchaseStore"] = fmt_store_caji(b)
         s["scaFlavors"] = [make_caji_flavor(n, flavor_dict) for n in (b.get("flavor_notes") or [])]
         s["note"] = build_caji_note(b)
@@ -219,6 +224,71 @@ def export_to_cajicaji(
 
         s["updatedAt"] = out["exportDate"]
 
+    for s in out.get("supplies", []):
+        lid = s.get("id")
+        if lid:
+            existing_supply_ids.add(lid)
+        if lid in beans_by_legacy:
+            populate_supply(s, beans_by_legacy[lid])
+
+    # Append newly added Vault beans that were not in the original Cajicaji backup
+    supplies_added = 0
+    for b in db.tables["beans"]:
+        sid = b.get("legacy_id") or f"cj_{b['id']}"
+        if sid in existing_supply_ids:
+            continue
+        w = b.get("weight_g") or 0
+        is_fin = b.get("status") == "finished"
+        new_supply: dict[str, Any] = {
+            "id": sid,
+            "soe": b["bean_type"] != "blend",
+            "farm": "",
+            "name": "",
+            "note": "",
+            "tags": [],
+            "brand": "",
+            "grind": "",
+            "price": b.get("price_cny") or 0,
+            "origin": "",
+            "weight": w,
+            "altitude": "",
+            "beanMode": "blend" if b["bean_type"] == "blend" else "soe",
+            "category": "Coffee Beans",
+            "currency": "CNY",
+            "quantity": None,
+            "createdAt": out["exportDate"],
+            "treatment": "",
+            "updatedAt": out["exportDate"],
+            "bakingDate": b.get("roast_date") or "",
+            "blendBeans": [],
+            "categoryId": "coffee_beans",
+            "expiryDate": None,
+            "scaFlavors": [],
+            "usedWeight": w if is_fin else 0,
+            "beanRestDays": str(b["rest_days"]) if b.get("rest_days") is not None else "10",
+            "brewingTypes": ["handpour"],
+            "categoryIcon": "/images/supply/coffee-beans.svg",
+            "categoryName": "咖啡豆",
+            "purchaseDate": b.get("purchase_date") or "",
+            "usedQuantity": None,
+            "beanVarieties": "",
+            "currentWeight": 0 if is_fin else w,
+            "purchaseStore": "",
+            "productionDate": None,
+            "roastingDegree": ROAST_TO_CAJI.get(b.get("roast_level") or "", "light"),
+            "currentQuantity": None,
+            "flavorRetention": "21",
+            "remainingWeight": 0 if is_fin else w,
+            "roastColorValue": b.get("agtron"),
+            "visionSessionId": None,
+            "remainingQuantity": None,
+            "roastColorValueSource": "manual" if b.get("agtron") is not None else None,
+        }
+        populate_supply(new_supply, b)
+        out.setdefault("supplies", []).insert(0, new_supply)
+        existing_supply_ids.add(sid)
+        supplies_added += 1
+
     # Keep brewingRecords selectedBeanName synced to clean names (while keeping selectedBeanId 100% intact)
     for rec in out.get("brewingRecords", []):
         bid = rec.get("selectedBeanId")
@@ -229,7 +299,8 @@ def export_to_cajicaji(
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {
         "output_path": str(out_path),
-        "supplies_updated": len(renamed_map),
+        "supplies_updated": len(renamed_map) - supplies_added,
+        "supplies_added": supplies_added,
         "total_supplies": len(out.get("supplies", [])),
         "brewing_records_preserved": len(out.get("brewingRecords", [])),
         "user_methods_preserved": len(out.get("userMethods", [])),
@@ -244,12 +315,13 @@ def main() -> None:
         "--out",
         type=Path,
         default=None,
-        help="Output JSON path (defaults to <root>/exports/咖记咔叽-清洗修正导入版-2026-12-12.json)",
+        help="Output JSON path (defaults to <root>/exports/咖记咔叽-清洗修正导入版-YYYY-MM-DD.json)",
     )
     args = parser.parse_args()
 
     db = CoffeeDB(args.root)
-    out_path = args.out or (args.root / "exports" / "咖记咔叽-清洗修正导入版-2026-12-12.json")
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    out_path = args.out or (args.root / "exports" / f"咖记咔叽-清洗修正导入版-{today_str}.json")
     summary = export_to_cajicaji(db, args.original_backup, out_path)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

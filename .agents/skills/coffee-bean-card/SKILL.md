@@ -36,7 +36,7 @@ description: 记录手冲咖啡豆、规范化清洗商详与豆袋信息、沉�
    - 先检索 `data/roasters.json`、`origins.json`、`producers.json`、`varieties.json`、`processes.json` 的 `canonical_name` 与 `aliases` 复用已有 ID；
    - 出现新实体（尤其是新烘焙商或处理站）时，按 Level 1（用户一手原文）→ Level 2（行业公认常识）→ Level 3（主动联网参考 `data/references.json` 权威清单交叉核实公开背景，检索不到可靠多源记录的小众网店或冷门处理站诚实留白、宁缺毋滥）新增知识词条；知识笔记与网页会自动记录「首次解锁月份」、跨豆探索深度，并同步更新 `knowledge/references.md` 与图书馆「溯源书单」。
 4. **风味图标自生长检查（视觉生长）**：
-   - 对照 `scripts/render_card.py` 中的 `MOTIF_THEMES` 与 `assets/motifs/`（现含 11 枚剪纸 SVG）：
+   - 对照 `scripts/render_card.py` 中的 `MOTIF_THEMES` 与 `assets/motifs/`（现含 12 枚剪纸 SVG）：
    - **若新豆首位主风味落出现有图标库之外且具有明确物象**，严禁敷衍落回默认手冲图——须遵循 `references/design-tokens.md`（`viewBox="0 0 260 260"`、无黑描边、手工剪纸不规则外形、内置 `id="riso"` 微噪点滤镜、`{{PRIMARY}}`/`{{SECONDARY}}`/`{{LEAF}}` 3 色占位）新绘一枚 SVG 存入 `assets/motifs/` 并在 `render_card.py` 注册双色撞色主题与关键词。
 5. **写库校验、出卡与刷新三栏网页**：
    - 写入临时 JSON 并调用 `python3 <skill_dir>/scripts/db_ops.py add-bean <tmp.json>`；

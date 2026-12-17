@@ -140,6 +140,38 @@
     "terroir_notes": "西达玛东部极高海拔次产区（常在 2200–2300m+），低温慢熟让豆体紧实、酸质精致明亮，果肉感与甜度非常突出。"
   },
   {
+    "id": "et_sidama_bensa",
+    "level": "subregion",
+    "name_zh": "本萨",
+    "name_en": "Bensa",
+    "parent_id": "et_sidama",
+    "altitude_range": "1800–2350m",
+    "typical_flavors": [
+      "热带水果",
+      "荔枝",
+      "水蜜桃",
+      "白花",
+      "花蜜"
+    ],
+    "terroir_notes": "西达玛东北部最负盛名的高海拔精品次产区（主流种植在 2200–2350m），聚集了阿洛村（Alo）、邦贝（Bombe）等明星微产区，以高密度豆体孕育出奔放花香与清甜果汁感。"
+  },
+  {
+    "id": "et_sidama_bensa_alo",
+    "level": "village",
+    "name_zh": "阿洛村",
+    "name_en": "Alo Village",
+    "parent_id": "et_sidama_bensa",
+    "altitude_range": "2100–2480m",
+    "typical_flavors": [
+      "荔枝蜜",
+      "白花",
+      "热带水果",
+      "柑橘",
+      "白桃"
+    ],
+    "terroir_notes": "坐落于西达玛本萨最高山坡的超高海拔微产区（最高可达 2400m+），早年因过于高寒几乎无人种咖啡，2020 年起经 Tamiru Tadesse 开拓并于 2021 年埃塞 COE 夺冠一举成名。极缓慢成熟造就超高甜度与浓郁热带花果香气。"
+  },
+  {
     "id": "rw",
     "level": "country",
     "name_zh": "卢旺达",

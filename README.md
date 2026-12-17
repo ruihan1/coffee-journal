@@ -5,10 +5,10 @@
 **会生长的个人手冲咖啡档案馆 · 3:4 Risograph 剪纸双面小票 · 味觉轨迹 & 风土 Obsidian Vault**
 
 [![Live Site](https://img.shields.io/badge/Live%20Archive-豆卡馆%20·%20轨迹%20·%20图书馆-191613?style=flat-square)](https://ruihan1.github.io/coffee-journal/)
-[![Beans](https://img.shields.io/badge/Beans-17%20支（9%20在喝%20%2F%208%20空袋）-E59C38?style=flat-square)](./data/beans.json)
-[![Knowledge](https://img.shields.io/badge/Knowledge-60%20份风土与溯源手账-558E74?style=flat-square)](./knowledge)
-[![Cards](https://img.shields.io/badge/Cards-51%20张%203:4%20豆卡-DC4C35?style=flat-square)](./cards)
-[![Motifs](https://img.shields.io/badge/Motifs-11%20枚自生长剪纸图标-C84968?style=flat-square)](./.agents/skills/coffee-bean-card/assets/motifs)
+[![Beans](https://img.shields.io/badge/Beans-18%20支（9%20在喝%20%2F%209%20空袋）-E59C38?style=flat-square)](./data/beans.json)
+[![Knowledge](https://img.shields.io/badge/Knowledge-64%20份风土与溯源手账-558E74?style=flat-square)](./knowledge)
+[![Cards](https://img.shields.io/badge/Cards-54%20张%203:4%20豆卡-DC4C35?style=flat-square)](./cards)
+[![Motifs](https://img.shields.io/badge/Motifs-12%20枚自生长剪纸图标-C84968?style=flat-square)](./.agents/skills/coffee-bean-card/assets/motifs)
 [![Skill](https://img.shields.io/badge/Agent%20Skill-coffee--bean--card-547F9F?style=flat-square)](./.agents/skills/coffee-bean-card/SKILL.md)
 
 *把每一袋喝过的手冲咖啡，沉淀成一张有呼吸感的双面小票豆卡、一条看得见审美演变的味觉轨迹，和一座随豆单持续生长的风土图书馆。*
