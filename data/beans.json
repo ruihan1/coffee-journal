@@ -889,24 +889,26 @@
     "product_name": "荔枝蜜",
     "display_title": "荔枝蜜",
     "roaster_id": "roaster_fisher",
-    "origin_id": "et_sidama_bensa_alo",
-    "producer_id": "prod_alo_coffee",
+    "origin_id": "et_west_arsi",
+    "producer_id": "prod_debo_station",
     "lot_name": "Alo 阳光日晒",
     "variety_ids": [
       "var_74158"
     ],
-    "altitude_min": null,
-    "altitude_max": null,
+    "altitude_min": 2250,
+    "altitude_max": 2300,
     "harvest_period": "2026新产季",
     "process_id": "proc_natural",
     "blend_components": [],
     "roast_level": null,
-    "agtron": null,
-    "roast_date": null,
+    "agtron": 92.3,
+    "roast_date": "2026-12-13",
     "rest_days": null,
     "flavor_notes": [
-      "荔枝蜜",
-      "花香"
+      "荔枝",
+      "花香",
+      "柑橘",
+      "焦糖"
     ],
     "mouthfeel_notes": [],
     "weight_g": 227,
@@ -914,8 +916,8 @@
     "purchase_channel": "抖音",
     "purchase_store_note": "Fisher咖啡抖音官旗",
     "purchase_date": "2026-12-17",
-    "story": "2026 新产季埃塞俄比亚西达玛本萨 Alo（阿洛）村 74158 阳光日晒批次，44.24 减 7.56 实付 ¥36.68/227g（¥0.16/g）。",
-    "card_story": "西达玛本萨 Alo 村 74158 阳光日晒，2026 新产季荔枝蜜与花香调。",
+    "story": "2026 新产季埃塞俄比亚西阿尔西（West Arsi）迪波处理站（Debo Station · Alo Coffee 体系）2250–2300m 74158 阳光日晒批次，Agtron #92.3，44.24 减 7.56 实付 ¥36.68/227g（¥0.16/g）。",
+    "card_story": "西阿尔西迪波处理站（Alo 体系）2250–2300m 74158 日晒，Agtron #92.3。",
     "rating": null,
     "repurchase": null,
     "personal_note": null,
@@ -927,6 +929,6 @@
     "price_per_100g": 16.2,
     "cost_per_cup_15g": 2.42,
     "price_tier": "T1",
-    "search_key": "[FISHER COFFEE] 荔枝蜜 | 埃塞俄比亚·西达玛·本萨·阿洛村 | 日晒 | 74158 | 2026新产季"
+    "search_key": "[FISHER COFFEE] 荔枝蜜 | 埃塞俄比亚·西阿尔西 | 日晒 | 74158 | 2026新产季"
   }
 ]

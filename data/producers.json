@@ -130,16 +130,16 @@
     ]
   },
   {
-    "id": "prod_alo_coffee",
+    "id": "prod_debo_station",
     "producer_type": "washing_station",
-    "name_zh": "Alo 阿洛处理站",
-    "name_en": "Alo Coffee / Main Station",
-    "origin_id": "et_sidama_bensa_alo",
-    "story_notes": "2020 年由本地创始人 Tamiru Tadesse Tesema 在西达玛本萨阿洛村创立，次年首次参加 2021 年埃塞俄比亚 COE 卓越杯即斩获第一名与第五名一举成名。主站及周边网络合作约 60–800 户小农，坚持只采完熟红果、高架床慢速干燥（约 18–21 天），主产 JARC 74158 等超高海拔微批次，并持续将收益投入当地学校与育苗圃建设。",
+    "name_zh": "迪波处理站",
+    "name_en": "Debo Station (Alo Coffee)",
+    "origin_id": "et_west_arsi",
+    "story_notes": "位于埃塞俄比亚西阿尔西（West Arsi）Nensebo 区域、海拔约 2250–2300m 的高海拔处理站，隶属 2021 埃塞俄比亚 COE 冠军创始人 Tamiru Tadesse 创立的 ALO Coffee 体系。“Debo”在埃塞农业传统中意为“丰收季的社区协作”；该站日晒批次在非洲高架床上慢速干燥约 22 天，主产 JARC 74158，以明亮花香、饱满热带/核果甜感与干净茶感著称。",
     "highlights": [
-      "2021 埃塞俄比亚 COE 冠军产区",
-      "Tamiru Tadesse 2020 年创立",
-      "2400m 级超高海拔 JARC 74158 标杆"
+      "西阿尔西 Nensebo · 海拔 2250–2300m",
+      "隶属 2021 埃塞 COE 冠军 ALO Coffee 体系",
+      "约 22 天非洲高架床慢速日晒 74158"
     ]
   }
 ]
