@@ -161,6 +161,22 @@
     ]
   },
   {
+    "id": "var_sl34",
+    "canonical_name": "SL34",
+    "name_en": "SL34",
+    "aliases": [
+      "SL34"
+    ],
+    "lineage_notes": "由肯尼亚斯科特农业实验室从法国传教士波旁（French Mission Bourbon）中选育的高海拔优质品种，常与 SL28 混种于肯尼亚小农合作社。适应高降雨山地，风味比 SL28 更显醇厚圆润，兼具明亮柑橘/乌梅果酸与饱满黄糖甜感。",
+    "typical_flavors": [
+      "青桔",
+      "乌梅",
+      "黑加仑",
+      "黄糖",
+      "饱满醇厚"
+    ]
+  },
+  {
     "id": "var_typica",
     "canonical_name": "铁皮卡",
     "name_en": "Typica",

@@ -30,7 +30,7 @@ DEFAULT_DATA_ROOT = _resolve_default_root()
 
 VALID_BEAN_TYPES = {"single_origin", "blend"}
 VALID_ROAST_LEVELS = {"极浅", "浅", "中浅", "中", "中深", "深"}
-VALID_CHANNELS = {"淘宝", "抖音", "京东", "小程序", "线下门店", "其他"}
+VALID_CHANNELS = {"淘宝", "抖音", "京东", "小红书", "小程序", "线下门店", "其他"}
 VALID_REPURCHASE = {"会回购", "可偶饮", "不回购"}
 VALID_STATUSES = {"resting", "drinking", "frozen", "finished"}
 VALID_ORIGIN_LEVELS = {"country", "region", "subregion", "village"}

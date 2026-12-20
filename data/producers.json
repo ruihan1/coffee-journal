@@ -141,5 +141,17 @@
       "隶属 2021 埃塞 COE 冠军 ALO Coffee 体系",
       "约 22 天非洲高架床慢速日晒 74158"
     ]
+  },
+  {
+    "id": "prod_gitura",
+    "producer_type": "cooperative",
+    "name_zh": "吉拉图合作社",
+    "name_en": "Gitura Cooperative",
+    "origin_id": "ke_embu",
+    "story_notes": "位于肯尼亚恩布（Embu）产区海拔约 1760m 的咖啡农合作社，汇集周边小农种植的 SL28 与 SL34 鲜果并采用经典肯尼亚水洗工艺与高架床干燥，出品 AA 级微批次常呈清新青桔、乌梅与黄糖甜感。",
+    "highlights": [
+      "肯尼亚恩布 1760m 合作社",
+      "SL28 & SL34 经典水洗 AA 微批次"
+    ]
   }
 ]

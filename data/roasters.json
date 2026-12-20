@@ -255,5 +255,26 @@
       "227g口粮装"
     ],
     "notes": "位于青岛的国内老牌线上精品烘焙品牌（自有烘焙工厂），以高性价比平价精品单品豆与挂耳著称，产品线覆盖日常 227g 口粮手冲豆（如埃塞 Alo 74158 日晒）到巴拿马/COE 黑牌甄选。"
+  },
+  {
+    "id": "roaster_cavok",
+    "canonical_name": "CAVOK",
+    "aliases": [
+      "CAVOK",
+      "@cavokcoffee",
+      "CAVOK COFFEE"
+    ],
+    "city": null,
+    "country": "中国",
+    "typical_channels": [
+      "小红书"
+    ],
+    "style_tags": [
+      "小红书小众烘焙",
+      "浅烘",
+      "微批次性价比",
+      "冲煮参数详尽"
+    ],
+    "notes": "小红书独立小众烘焙品牌（品牌名源自航空气象术语 Ceiling And Visibility OK），豆卡视觉克制且贴心标注海拔、养豆期与手冲参数（磨豆机刻度/水温/分段注水/总时长）；200g 肯尼亚 AA 微批次单价低至 ¥0.17/g，性价比亮眼。"
   }
 ]

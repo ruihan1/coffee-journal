@@ -61,7 +61,7 @@ coffee-journal/data/
 | `price_per_100g` | `number \| null` | 自动计算 | `round(price_per_g * 100, 1)` |
 | `cost_per_cup_15g` | `number \| null` | 自动计算 | `round(price_per_g * 15, 2)` |
 | `price_tier` | `string \| null` | 自动计算 | `T1` / `T2` / `T3` / `T4`（规则见下） |
-| `purchase_channel` | `string \| null` | 否 | 枚举：`"淘宝"` \| `"抖音"` \| `"京东"` \| `"小程序"` \| `"线下门店"` \| `"其他"` |
+| `purchase_channel` | `string \| null` | 否 | 枚举：`"淘宝"` \| `"抖音"` \| `"京东"` \| `"小红书"` \| `"小程序"` \| `"线下门店"` \| `"其他"` |
 | `purchase_store_note` | `string \| null` | 否 | 具体店铺/渠道补充（如 `萃趣`） |
 | `purchase_date` | `string \| null` | 否 | `YYYY-MM-DD` |
 | `story` | `string \| null` | 否 | 这支豆子的客观背景/选品故事（过滤电商免责声明） |

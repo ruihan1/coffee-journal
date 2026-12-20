@@ -306,5 +306,53 @@
       "饱满甜感"
     ],
     "terroir_notes": "里萨拉尔达省首府周边咖啡产区，昼夜温差大（日间可达 30℃、夜间降至 15℃），周边火山土肥沃，知名实验性庄园 Finca Milán 坐落于此。"
+  },
+  {
+    "id": "et_yirgacheffe_gedeb_banko",
+    "level": "village",
+    "name_zh": "班克村",
+    "name_en": "Banko",
+    "parent_id": "et_yirgacheffe_gedeb",
+    "altitude_range": "2100–2500m",
+    "typical_flavors": [
+      "草莓",
+      "白花",
+      "红酒果香",
+      "柑橘",
+      "蜂蜜"
+    ],
+    "terroir_notes": "耶加雪菲南部格德布（Gedeb）的标志性超高海拔微产区（涵盖班克果丁丁 Banko Gotiti、班克切尔切莱等明星村庄），冷凉高地慢熟赋予原生种极高糖分，水洗优雅干净、日晒与酒香发酵则常呈现饱满莓果与酒韵甜感。"
+  },
+  {
+    "id": "ke",
+    "level": "country",
+    "name_zh": "肯尼亚",
+    "name_en": "Kenya",
+    "parent_id": null,
+    "altitude_range": "1400–2100m",
+    "typical_flavors": [
+      "黑加仑",
+      "青桔",
+      "乌梅",
+      "小番茄",
+      "黄糖"
+    ],
+    "terroir_notes": "东非极具辨识度的精品咖啡强国，依托肯尼亚山周边富含磷酸的肥沃红火山土、著名的斯科特实验室选育品种（SL28 / SL34）与标志性双重水洗工艺，以凌厉多汁的柑橘/乌梅/浆果酸质与扎实黄糖甜感闻名；生豆按颗粒筛网分级，AA 为大颗粒精品代表。"
+  },
+  {
+    "id": "ke_embu",
+    "level": "region",
+    "name_zh": "恩布",
+    "name_en": "Embu",
+    "parent_id": "ke",
+    "altitude_range": "1500–1900m",
+    "typical_flavors": [
+      "青桔",
+      "乌梅",
+      "黑莓",
+      "黄糖",
+      "红茶"
+    ],
+    "terroir_notes": "坐落于肯尼亚山（Mt. Kenya）东南麓的经典产区，邻近基里尼亚加与涅里，火山红土肥沃、降水充沛。相比涅里更为尖锐的酸质，恩布的水洗 SL28/SL34 往往兼具活泼青桔乌梅酸与圆润黄糖甜感，平衡度极佳。"
   }
 ]
