@@ -21,7 +21,7 @@ MOTIFS_DIR = SKILL_ROOT / "assets" / "motifs"
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from db_ops import CoffeeDB, DEFAULT_DATA_ROOT, PRICE_TIER_META, STATUS_META  # noqa: E402
-from render_card import fmt_altitude, format_channel, pick_motif_theme  # noqa: E402
+from render_card import ARCHIVE_BASE_URL, fmt_altitude, format_channel, generate_qr_svg, pick_motif_theme  # noqa: E402
 
 
 def build_archive(db: CoffeeDB, out_path: Path) -> Path:
@@ -30,10 +30,8 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
     varieties = db.index_by_id("varieties")
     processes = db.index_by_id("processes")
 
-    # Pre-load all Risograph SVG motifs so the HTML is 100% offline self-contained
+    # v4.0 Swiss bilingual archive uses lightweight geometric SVG marks + per-bean QR codes
     motifs_map: dict[str, str] = {}
-    for svg_file in sorted(MOTIFS_DIR.glob("*.svg")):
-        motifs_map[svg_file.name] = svg_file.read_text(encoding="utf-8")
 
     # Reverse-link indexes for Library -> Bean Archive bidirectional linking
     beans_by_roaster = defaultdict(list)
@@ -229,6 +227,8 @@ def build_archive(db: CoffeeDB, out_path: Path) -> Path:
         eb["_producer_ids"] = prod_ids
         eb["_variety_ids"] = var_ids
         eb["_process_ids"] = proc_ids
+        qr_svg = generate_qr_svg(f"{ARCHIVE_BASE_URL}#{bid}", 156).replace('width="156" height="156" ', "")
+        eb["_qr_svg"] = qr_svg
         eb["_milestones"] = []
         enriched_beans.append(eb)
 

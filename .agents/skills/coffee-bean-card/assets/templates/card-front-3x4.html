@@ -5,500 +5,292 @@
 <meta name="viewport" content="width=1200, initial-scale=1.0" />
 <title>{{PAGE_TITLE}}</title>
 <style>
-  :root {
-    --paper: #FAF7F0;
-    --ink: #191613;
-    --ink-soft: #5A534B;
-    --ink-muted: #8C8378;
-    --primary: {{PRIMARY_COLOR}};
-    --secondary: {{SECONDARY_COLOR}};
-    --hole-color: #161514;
-    --font-serif: "Bitstream Charter", "Liberation Serif", "Noto Serif CJK SC", Georgia, serif;
-    --font-mono: "Noto Sans Mono CJK SC", "Courier 10 Pitch", "DejaVu Sans Mono", monospace;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: 1200px;
-    height: 1600px;
-    overflow: hidden;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-serif);
+    width: 1200px; height: 1600px; overflow: hidden;
+    background: {{CARD_BG}}; color: #141312;
+    font-family: "Inter", "Noto Sans CJK SC", "PingFang SC", -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-
-  .card {
-    position: relative;
-    width: 1200px;
-    height: 1600px;
-    padding: 68px 84px 64px 84px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background:
-      radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.55), transparent 44%),
-      var(--paper);
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; z-index: 30; }
+  .card { position: relative; width: 1200px; height: 1600px; display: flex; flex-direction: column; }
+  .inner {
+    flex: 1; padding: 56px 76px 52px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
 
-  .grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.036;
-    z-index: 30;
+  /* Band 1: Architectural Top Masthead */
+  .top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding-bottom: 28px; border-bottom: 2px solid #141312;
   }
-
-  /* Top bar: hole punch + quiet dotted accent + catalog id */
-  .top-bar {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+  .top-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .tier-badge {
+    border: 2.5px solid #141312; border-radius: 6px;
+    padding: 8px 18px; font-size: 26px; font-weight: 800; line-height: 1; flex-shrink: 0;
   }
-
-  .top-left-group {
-    display: flex;
-    align-items: center;
-    gap: 18px;
+  .roaster-stack { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .roaster {
+    font-size: 31px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-
-  .punch-hole {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--hole-color);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+  .roaster-type {
+    font-size: 17px; font-weight: 600; letter-spacing: 0.12em; color: rgba(20,19,18,0.60);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .top-right { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .reg-dots { display: inline-flex; align-items: center; gap: 8px; }
+  .reg-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #141312; }
+  .reg-dot.ink { background: #141312; }
+  .reg-dot.accent { background: {{EDGE_COLOR}}; border-color: {{EDGE_COLOR}}; }
 
-  .color-dots {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  /* Band 2: Catalog Coordinate + Giant Title */
+  .hero-block {
+    padding: 36px 0 32px;
+    display: flex; flex-direction: column; gap: 20px;
   }
-
-  .color-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
+  .coord-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 18px; font-weight: 700; letter-spacing: 0.12em;
+    color: rgba(20,19,18,0.62); font-variant-numeric: tabular-nums;
   }
-
-  .top-meta {
-    text-align: right;
-    font-family: var(--font-serif);
-    font-size: 17px;
-    line-height: 1.48;
-    letter-spacing: 0.14em;
-    color: var(--ink-soft);
-    text-transform: uppercase;
+  .coord-left { display: inline-flex; align-items: center; gap: 10px; }
+  .coord-right { display: inline-flex; align-items: center; gap: 12px; }
+  .profile-tag {
+    padding: 3px 10px; border: 1.5px solid rgba(20,19,18,0.42); border-radius: 4px;
+    font-size: 15px; letter-spacing: 0.14em; color: #141312;
   }
-
-  .top-meta .meta-id {
-    font-weight: 700;
-    color: var(--ink);
+  .display-title {
+    font-size: {{TITLE_FONT_SIZE}}px; font-weight: 800; line-height: 1.08;
+    letter-spacing: -0.03em; color: #141312; word-break: break-word;
   }
-
-  .top-meta .meta-type {
-    font-style: italic;
-    letter-spacing: 0.08em;
-    font-size: 16px;
-    color: var(--primary);
-  }
-
-  /* Upper Hero + Floating Risograph Paper-Cut Graphic Stage */
-  .hero-stage {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    min-height: 410px;
-    padding-top: 24px;
-    padding-bottom: 34px;
-    gap: 24px;
-  }
-
-  .hero-text {
-    flex: 1;
-    min-width: 0;
-    position: relative;
-    z-index: 8;
-  }
-
-  .roaster-name {
-    font-family: var(--font-serif);
-    font-size: {{ROASTER_FONT_SIZE}}px;
-    font-weight: 900;
-    line-height: 0.96;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    margin-bottom: 22px;
-    text-shadow: 0.8px 0 0 currentColor;
-  }
-
-  .bean-subtitle-row {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-  }
-
-  .bean-name-zh {
-    font-family: var(--font-serif);
-    font-size: {{BEAN_FONT_SIZE}}px;
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--ink);
-    letter-spacing: 0.02em;
-  }
-
-  .bean-name-en {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 24px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    color: var(--ink-soft);
-  }
-
-  /* Graphic Motif + Contrasting 12-Point Starburst Badge */
-  .motif-stage {
-    position: relative;
-    width: 340px;
-    height: 350px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .motif-graphic {
-    width: 310px;
-    height: 310px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .motif-graphic svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .starburst-badge {
-    position: absolute;
-    top: -10px;
-    left: -26px;
-    width: 132px;
-    height: 132px;
-    transform: rotate(-10deg);
-    z-index: 10;
-  }
-
-  .accent-dot-float {
-    position: absolute;
-    bottom: 18px;
-    right: 6px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--secondary);
-    opacity: 0.85;
-  }
-
-  .accent-dot-float-sm {
-    position: absolute;
-    bottom: 44px;
-    right: -10px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--primary);
-    opacity: 0.72;
-  }
-
-  /* Primary-Colored Hairline Rules */
-  .rule {
-    width: 100%;
-    height: 2.5px;
-    background: var(--primary);
-  }
-
-  .rule-thin {
-    width: 100%;
-    height: 1.5px;
-    background: var(--ink);
-    opacity: 0.85;
-  }
-
-  /* Terroir Summary (Unboxed, Unified Editorial Serif, Bilingual Separated) */
-  .terroir-block {
-    position: relative;
-    z-index: 5;
-    padding: 32px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-  }
-
-  .origin-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
   .origin-en {
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    color: var(--primary);
-    text-transform: uppercase;
+    font-size: 23px; font-weight: 700; letter-spacing: 0.14em;
+    color: rgba(20,19,18,0.66);
   }
 
-  .origin-zh {
-    font-family: var(--font-serif);
-    font-size: 31px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--ink);
+  /* Band 3: Roast Spectrum Strip */
+  .roast-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 0;
+    border-top: 1.5px dashed rgba(20,19,18,0.36);
+    border-bottom: 1.5px dashed rgba(20,19,18,0.36);
+  }
+  .roast-strip { display: inline-flex; align-items: center; gap: 14px; }
+  .r-dots { display: inline-flex; align-items: center; gap: 9px; }
+  .r-dot { width: 20px; height: 20px; border-radius: 50%; border: 2.2px solid #141312; }
+  .r-dot.on { background: #141312; }
+  .r-txt { font-size: 21px; font-weight: 700; letter-spacing: 0.06em; }
+  .ag-pill {
+    font-size: 18px; font-weight: 700; padding: 3px 11px;
+    border: 1.8px solid #141312; border-radius: 4px; font-variant-numeric: tabular-nums;
+  }
+  .filter-pill {
+    font-size: 17px; font-weight: 700; letter-spacing: 0.12em;
+    color: rgba(20,19,18,0.66);
   }
 
-  .terroir-cols {
-    display: grid;
-    grid-template-columns: repeat({{TERROIR_COLS}}, minmax(0, 1fr));
-    gap: 24px 32px;
+  /* Band 4: Swiss Technical Telemetry Grid + Calibrated Ruler */
+  .spec-zone {
+    padding: 26px 0;
+    display: flex; flex-direction: column; gap: 26px;
+  }
+  .tele-grid {
+    display: grid; grid-template-columns: 1.15fr 1fr 0.95fr; gap: 24px;
+  }
+  .t-cell {
+    display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    padding-left: 16px; border-left: 1.5px solid rgba(20,19,18,0.24);
+  }
+  .t-cell:first-child { padding-left: 0; border-left: none; }
+  .t-k {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.1em; color: rgba(20,19,18,0.56);
+  }
+  .t-v {
+    font-size: 25px; font-weight: 700; color: #141312; font-variant-numeric: tabular-nums;
+    line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .t-sub {
+    font-size: 16px; font-weight: 600; color: rgba(20,19,18,0.58); letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  .t-item {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+  .ruler-block { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+  .ruler-head { display: flex; align-items: center; justify-content: space-between; }
+  .ruler-k {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.1em; color: rgba(20,19,18,0.62);
+  }
+  .ruler-v { font-size: 18px; font-weight: 800; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+  .ruler-ticks-lbl {
+    display: flex; justify-content: space-between;
+    font-size: 14px; font-weight: 600; color: rgba(20,19,18,0.48); font-variant-numeric: tabular-nums;
   }
 
-  .t-label {
-    font-family: var(--font-serif);
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--ink-muted);
-    text-transform: uppercase;
+  /* Band 5: Taste Notes Hero + Viewfinder QR */
+  .mid-band {
+    display: grid; grid-template-columns: minmax(0, 1fr) 186px; gap: 36px;
+    align-items: center;
+    padding: 34px 0;
+    border-top: 2px solid #141312;
+    border-bottom: 2px solid #141312;
   }
-
-  .t-val-zh {
-    font-family: var(--font-serif);
-    font-size: 25px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--ink);
+  .fl-label {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 19px; font-weight: 800; letter-spacing: 0.12em;
+    color: rgba(20,19,18,0.58); margin-bottom: 16px;
   }
-
-  .t-val-en {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 16px;
-    letter-spacing: 0.02em;
-    color: var(--ink-soft);
+  .idx-num {
+    display: inline-block; padding: 2px 8px; border-radius: 3px;
+    background: #141312; color: {{CARD_BG}}; font-size: 15px; font-weight: 800; letter-spacing: 0.06em;
   }
-
-  /* Blend compact rows on Front */
-  .blend-front-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .flavor-hero {
+    font-size: {{FLAVOR_FONT_SIZE}}px; font-weight: 800; line-height: 1.24;
+    letter-spacing: -0.015em; color: #141312;
   }
-
-  .blend-front-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .blend-front-left {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    min-width: 0;
-  }
-
-  .blend-num {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--primary);
-  }
-
-  .blend-name {
-    font-family: var(--font-serif);
-    font-size: 25px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .blend-right {
-    font-family: var(--font-serif);
-    font-size: 18px;
-    color: var(--ink-soft);
-    text-align: right;
-    flex-shrink: 0;
-  }
-
-  /* Taste Profile Dual-Tone Sticker Box */
-  .taste-section {
+  .qr-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .qr-frame {
     position: relative;
-    z-index: 5;
+    width: 180px; height: 180px;
+    padding: 12px;
+    background: rgba(255,255,255,0.42);
+    border: 1.5px solid rgba(20,19,18,0.28);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qr-corner { position: absolute; width: 12px; height: 12px; border-color: #141312; border-style: solid; }
+  .qr-tl { top: -2px; left: -2px; border-width: 2.5px 0 0 2.5px; }
+  .qr-tr { top: -2px; right: -2px; border-width: 2.5px 2.5px 0 0; }
+  .qr-bl { bottom: -2px; left: -2px; border-width: 0 0 2.5px 2.5px; }
+  .qr-br { bottom: -2px; right: -2px; border-width: 0 2.5px 2.5px 0; }
+  .qr-cap {
+    font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: rgba(20,19,18,0.62);
+  }
+
+  /* Band 6: 3-Column Bilingual Spec Footer */
+  .meta-cols {
     padding-top: 28px;
+    display: grid; grid-template-columns: 1.32fr 0.96fr 0.96fr; gap: 28px;
+  }
+  .m-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .m-k { font-size: 17px; font-weight: 800; letter-spacing: 0.1em; color: rgba(20,19,18,0.55); }
+  .m-v {
+    font-size: 30px; font-weight: 700; line-height: 1.22; color: #141312;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .m-sub {
+    font-size: 17px; font-weight: 500; color: rgba(20,19,18,0.62);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  .taste-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-
-  .taste-title {
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-
-  .taste-title-zh {
-    font-family: var(--font-serif);
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    letter-spacing: 0.1em;
-  }
-
-  .sticker-box {
-    border: 1.8px solid var(--ink);
-    min-height: 270px;
-    padding: 32px 42px;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    align-items: center;
-    justify-content: center;
-    gap: 24px 30px;
-    background: rgba(255, 255, 255, 0.35);
-    position: relative;
-  }
-
-  .sticker {
-    display: inline-flex;
-    align-items: center;
-    padding: 13px 28px;
-    font-family: var(--font-serif);
-    font-size: 37px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    box-shadow: 0 3px 0 rgba(25, 22, 19, 0.11);
-    line-height: 1.15;
-  }
-
-  /* Subtle bottom colophon */
-  .front-footer {
-    position: relative;
-    z-index: 5;
-    padding-top: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: var(--font-serif);
-    font-size: 15px;
-    letter-spacing: 0.12em;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-  }
-
-  .front-footer .footer-accent {
-    color: var(--primary);
-    font-weight: 700;
-  }
-
-  .front-footer .footer-hint {
-    font-style: italic;
-    letter-spacing: 0.08em;
-  }
+  .edge-bar { height: 24px; width: 100%; background: {{EDGE_COLOR}}; flex-shrink: 0; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <svg class="grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <filter id="g">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#g)" />
-    </svg>
-
-    <div class="top-bar">
-      <div class="top-left-group">
-        <div class="punch-hole"></div>
-        <div class="color-dots">
-          <span class="color-dot" style="background: var(--primary);"></span>
-          <span class="color-dot" style="background: var(--secondary);"></span>
-        </div>
-      </div>
-      <div class="top-meta">
-        <div class="meta-id">NO. {{BEAN_ID}}</div>
-        <div class="meta-type">{{TYPE_EN}}</div>
-      </div>
-    </div>
-
-    <div class="content-stack">
-      <div class="hero-stage">
-        <div class="hero-text">
-          <div class="roaster-name">{{ROASTER_NAME}}</div>
-          <div class="bean-subtitle-row">
-            <div class="bean-name-zh">{{BEAN_NAME_ZH}}</div>
-            {{BEAN_NAME_EN_HTML}}
+<div class="card">
+  {{GRAIN_SVG}}
+  <div class="inner">
+    <div>
+      <div class="top-row">
+        <div class="top-left">
+          <span class="tier-badge">{{TIER}}</span>
+          <div class="roaster-stack">
+            <span class="roaster">{{ROASTER_NAME}}</span>
+            <span class="roaster-type">{{TYPE_EN}}{{WEIGHT_SUFFIX}}</span>
           </div>
         </div>
-        <div class="motif-stage">
-          <div class="starburst-badge">{{STARBURST_SVG}}</div>
-          <div class="motif-graphic">{{MOTIF_SVG}}</div>
-          <span class="accent-dot-float"></span>
-          <span class="accent-dot-float-sm"></span>
+        <div class="top-right">
+          <div class="reg-dots">
+            <span class="reg-dot ink"></span>
+            <span class="reg-dot accent"></span>
+            <span class="reg-dot"></span>
+          </div>
+          {{DRIPPER_SVG}}
         </div>
       </div>
 
-      <div class="rule"></div>
-
-      <div class="terroir-block">
-        {{TERROIR_HTML}}
+      <div class="hero-block">
+        <div class="coord-row">
+          <span class="coord-left"><span class="idx-num">01</span>{{CROSSHAIR_SVG}}<span>NO. {{BEAN_ID}}</span></span>
+          <span class="coord-right">
+            <span class="profile-tag">{{THEME_LABEL_EN}}</span>
+            <span>COFFEE JOURNAL.</span>
+          </span>
+        </div>
+        <div class="display-title">{{BEAN_NAME}}</div>
+        <div class="origin-en">{{ORIGIN_EN}}</div>
       </div>
 
-      <div class="rule-thin"></div>
-
-      <div class="taste-section">
-        <div class="taste-header">
-          <span class="taste-title">TASTE PROFILE:</span>
-          <span class="taste-title-zh">风味轮廓</span>
+      <div class="roast-bar">
+        <div class="roast-strip">
+          <span class="r-dots">{{ROAST_CIRCLES}}</span>
+          <span class="r-txt">{{ROAST_LABEL}}</span>
+          {{AGTRON_HTML}}
         </div>
-        <div class="sticker-box">
-          {{STICKERS_HTML}}
-        </div>
+        <span class="filter-pill">V60 / FILTER</span>
       </div>
     </div>
 
-    <div class="front-footer">
-      <span>POUR-OVER ARCHIVE · <span class="footer-accent">{{ROAST_SHORT}}</span></span>
-      <span class="footer-hint">Receipt Spec on Back →</span>
+    <div class="spec-zone">
+      <div class="tele-grid">
+        <div class="t-cell">
+          <span class="t-k">{{PIN_ICON}}<span>{{COL1_KEY}}</span></span>
+          <span class="t-v">{{STATION_MAIN}}</span>
+          <span class="t-sub">{{ORIGIN_SHORT}}</span>
+        </div>
+        <div class="t-cell">
+          <span class="t-k">{{CUP_ICON}}<span>COST · 规格与克价</span></span>
+          <span class="t-v">{{NET_VAL}}</span>
+          <span class="t-sub">{{NET_SUB}}</span>
+        </div>
+        <div class="t-cell">
+          <span class="t-k">{{CAL_ICON}}<span>ROASTED · 烘焙批次</span></span>
+          <span class="t-v">{{ROAST_DATE}}</span>
+          <span class="t-sub">{{BATCH_SUB}}</span>
+        </div>
+      </div>
+      {{RULER_BLOCK}}
+    </div>
+
+    <div>
+      <div class="mid-band">
+        <div>
+          <div class="fl-label"><span class="idx-num">02</span><span>TASTE NOTES / 风味轮廓</span></div>
+          <div class="flavor-hero">{{FLAVORS_HTML}}</div>
+        </div>
+        <div class="qr-col">
+          <div class="qr-frame">
+            <span class="qr-corner qr-tl"></span>
+            <span class="qr-corner qr-tr"></span>
+            <span class="qr-corner qr-bl"></span>
+            <span class="qr-corner qr-br"></span>
+            {{QR_SVG}}
+          </div>
+          <span class="qr-cap">SCAN ARCHIVE</span>
+        </div>
+      </div>
+
+      <div class="meta-cols">
+        <div class="m-col">
+          <span class="m-k">03 / REGION · 产区</span>
+          <span class="m-v">{{ORIGIN_SHORT}}</span>
+          <span class="m-sub">{{STATION_MAIN}}</span>
+        </div>
+        <div class="m-col">
+          <span class="m-k">04 / PROCESS · 处理法</span>
+          <span class="m-v">{{PROCESS_ZH}}</span>
+          <span class="m-sub">{{PROCESS_EN}}</span>
+        </div>
+        <div class="m-col">
+          <span class="m-k">05 / VARIETY · 豆种</span>
+          <span class="m-v">{{VARIETY_ZH}}</span>
+          <span class="m-sub">{{VARIETY_EN}}</span>
+        </div>
+      </div>
     </div>
   </div>
+  <div class="edge-bar"></div>
+</div>
 </body>
 </html>

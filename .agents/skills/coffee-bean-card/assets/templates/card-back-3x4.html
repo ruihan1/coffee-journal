@@ -5,267 +5,200 @@
 <meta name="viewport" content="width=1200, initial-scale=1.0" />
 <title>{{PAGE_TITLE}}</title>
 <style>
-  :root {
-    --paper: #FAF7F1;
-    --ink: #191613;
-    --ink-soft: #5C554D;
-    --ink-muted: #8E857B;
-    --dot-color: #6B635B;
-    --hole-color: #161514;
-    --font-sans: "Noto Sans CJK SC", "Liberation Sans", sans-serif;
-    --font-serif: "Noto Serif CJK SC", "Bitstream Charter", "Liberation Serif", serif;
-    --font-mono: "Noto Sans Mono CJK SC", "Courier 10 Pitch", "DejaVu Sans Mono", monospace;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: 1200px;
-    height: 1600px;
-    overflow: hidden;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-sans);
+    width: 1200px; height: 1600px; overflow: hidden;
+    background: #FAF9F5; color: #141312;
+    font-family: "Inter", "Noto Sans CJK SC", "PingFang SC", -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.035; z-index: 30; }
+  .card { position: relative; width: 1200px; height: 1600px; display: flex; flex-direction: column; }
+  .inner { flex: 1; padding: 56px 76px 48px; display: flex; flex-direction: column; }
 
-  .card {
-    position: relative;
-    width: 1200px;
-    height: 1600px;
-    padding: 72px 88px 70px 88px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background:
-      radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.5), transparent 45%),
-      var(--paper);
+  .b-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding-bottom: 30px; border-bottom: 2px solid #141312;
+  }
+  .b-head-left { display: flex; align-items: center; gap: 20px; min-width: 0; }
+  .tier-capsule {
+    border: 2.5px solid #141312; border-radius: 6px;
+    padding: 10px 20px; font-size: 28px; font-weight: 800; line-height: 1; flex-shrink: 0;
+  }
+  .b-title-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .b-name {
+    font-size: {{BACK_TITLE_SIZE}}px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .b-roaster {
+    font-size: 20px; font-weight: 600; color: #5C554E; letter-spacing: 0.06em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .b-head-right { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+  .reg-dots { display: inline-flex; align-items: center; gap: 8px; }
+  .reg-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #141312; }
+  .reg-dot.ink { background: #141312; }
+  .reg-dot.accent { background: {{EDGE_COLOR}}; border-color: {{EDGE_COLOR}}; }
+
+  .bands-wrap { flex: 1; display: flex; flex-direction: column; }
+  .band { padding: 34px 0; border-bottom: 2px solid #141312; }
+  .band-dashed { border-bottom: 1.5px dashed rgba(20,19,18,0.35); }
+  .band-grow { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .band-3col { display: grid; grid-template-columns: 0.95fr 1.2fr 0.95fr; gap: 28px; }
+  .band-2col { display: grid; grid-template-columns: 0.88fr 1.42fr; gap: 40px; align-items: start; }
+  .band-4col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+
+  .f-cell { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .f-k {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 17px; font-weight: 800; letter-spacing: 0.1em; color: #7D766E;
+  }
+  .f-idx {
+    font-size: 13px; font-weight: 800; padding: 2px 6px; border-radius: 3px;
+    background: #141312; color: #FAF9F5; letter-spacing: 0.05em;
+  }
+  .f-v {
+    font-size: 29px; font-weight: 700; line-height: 1.28; color: #141312;
+    font-variant-numeric: tabular-nums;
+  }
+  .f-sub { font-size: 17px; font-weight: 500; color: #7D766E; }
+  .f-v-lg { font-size: 40px; font-weight: 800; line-height: 1.28; color: #141312; }
+  .f-v-body { font-size: 25px; font-weight: 400; line-height: 1.66; color: #2E2B28; }
+  .memo-quote {
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(20,19,18,0.24);
+    font-size: 23px; font-weight: 500; line-height: 1.62; color: #141312;
+  }
+  .memo-k {
+    display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.12em;
+    color: {{EDGE_COLOR}}; margin-bottom: 6px;
   }
 
-  .grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    z-index: 30;
+  .roast-circles { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .r-circ { width: 24px; height: 24px; border-radius: 50%; border: 2.3px solid #141312; }
+  .r-circ.on { background: #141312; }
+  .roast-cap { margin-top: 6px; font-size: 19px; font-weight: 700; color: #141312; letter-spacing: 0.04em; }
+  .badge-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .status-stamp {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border: 1.8px solid rgba(20,19,18,0.45); border-radius: 4px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.08em; color: #141312;
   }
+  .status-stamp.yes { border-color: {{EDGE_COLOR}}; color: {{EDGE_COLOR}}; }
 
-  /* Symmetrical top bar: quiet header left, punch hole right */
-  .top-bar {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+  .reg-divider {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8px; opacity: 0.55;
   }
+  .reg-divider-line { flex: 1; height: 1px; background: rgba(20,19,18,0.22); margin: 0 16px; }
+  .reg-divider-txt { font-size: 14px; font-weight: 700; letter-spacing: 0.16em; }
 
-  .back-kicker {
-    font-family: var(--font-mono);
-    font-size: 15px;
-    line-height: 1.55;
-    letter-spacing: 0.14em;
-    color: var(--ink-muted);
-    text-transform: uppercase;
+  .b-footer {
+    padding-top: 30px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
   }
+  .b-foot-meta {
+    display: flex; flex-direction: column; gap: 6px;
+    font-size: 19px; font-weight: 600; color: #7D766E; letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+  .b-foot-meta strong { color: #141312; font-size: 24px; letter-spacing: 0.04em; }
+  .bc-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .bc-id { font-size: 15px; font-weight: 700; letter-spacing: 0.22em; color: #7D766E; }
 
-  .back-kicker strong {
-    color: var(--ink);
-  }
-
-  .punch-hole {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--hole-color);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
-  }
-
-  /* Upper Breathing Space + Optional Quiet Story / Memo */
-  .upper-space {
-    position: relative;
-    z-index: 5;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 42px;
-    min-height: 180px;
-  }
-
-  .notes-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding-bottom: 26px;
-    border-bottom: 1.5px solid #D9D1C5;
-  }
-
-  .note-block {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .note-tag {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 17px;
-    color: var(--ink-muted);
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .verdict-chip {
-    font-family: var(--font-mono);
-    font-style: normal;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 2px 10px;
-    border: 1.5px solid var(--ink);
-    color: var(--ink);
-    letter-spacing: 0.08em;
-  }
-
-  .note-body {
-    font-family: var(--font-serif);
-    font-size: 21px;
-    line-height: 1.65;
-    color: var(--ink);
-  }
-
-  .note-body.memo {
-    color: var(--ink);
-  }
-
-  /* Dot-Leader Receipt Section (Bilingual Stacked: EN large, ZH small underneath) */
-  .receipt-list {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    gap: {{ROW_GAP}}px;
-    padding-bottom: 46px;
-  }
-
-  .dl-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    width: 100%;
-  }
-
-  .dl-key {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .dl-k-en {
-    font-family: var(--font-mono);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-  }
-
-  .dl-k-zh {
-    font-family: var(--font-sans);
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    letter-spacing: 0.08em;
-    line-height: 1.2;
-  }
-
-  .dl-dots {
-    flex: 1;
-    min-width: 28px;
-    height: 19px;
-    border-bottom: 2px dotted var(--dot-color);
-  }
-
-  .dl-val {
-    flex-shrink: 0;
-    max-width: 62%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-    gap: 2px;
-  }
-
-  .dl-v-main {
-    font-family: var(--font-mono);
-    font-size: 20.5px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.2;
-  }
-
-  .dl-v-sub {
-    font-family: var(--font-sans);
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    letter-spacing: 0.04em;
-    line-height: 1.25;
-  }
-
-  /* Bottom Barcode Footer (RATIO inspired) */
-  .barcode-footer {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding-top: 8px;
-  }
-
-  .barcode-num {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.24em;
-    color: var(--ink-soft);
-  }
+  .edge-bar { height: 24px; width: 100%; background: {{EDGE_COLOR}}; flex-shrink: 0; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <svg class="grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <filter id="g">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#g)" />
-    </svg>
-
-    <div class="top-bar">
-      <div class="back-kicker">
-        <div><strong>{{ROASTER_NAME}}</strong> · {{BEAN_NAME_ZH}}</div>
-        <div>RECEIPT SPEC · NO. {{BEAN_ID}}</div>
+<div class="card">
+  {{GRAIN_SVG}}
+  <div class="inner">
+    <div class="b-header">
+      <div class="b-head-left">
+        <div class="tier-capsule">{{TIER}}</div>
+        <div class="b-title-stack">
+          <div class="b-name">{{BEAN_NAME}}</div>
+          <div class="b-roaster">{{ROASTER_NAME}} · {{ORIGIN_EN}}</div>
+        </div>
       </div>
-      <div class="punch-hole"></div>
+      <div class="b-head-right">
+        <div class="reg-dots">
+          <span class="reg-dot ink"></span>
+          <span class="reg-dot accent"></span>
+          <span class="reg-dot"></span>
+        </div>
+        {{DRIPPER_SVG}}
+      </div>
     </div>
 
-    <div class="upper-space">
-      {{NOTES_HTML}}
+    <div class="bands-wrap">
+      <div class="band band-3col">
+        <div class="f-cell">
+          <span class="f-k"><span class="f-idx">01</span><span>MASL · 海拔</span></span>
+          <span class="f-v">{{ALTITUDE_SHORT}}</span>
+          <span class="f-sub">{{HARVEST_OR_TYPE}}</span>
+        </div>
+        <div class="f-cell">
+          <span class="f-k">{{COL2_KEY}}</span>
+          <span class="f-v">{{STATION_MAIN}}</span>
+          <span class="f-sub">{{ORIGIN_SHORT}}</span>
+        </div>
+        <div class="f-cell">
+          <span class="f-k">PROCESS · 处理法</span>
+          <span class="f-v">{{PROCESS_ZH}}</span>
+          <span class="f-sub">{{PROCESS_EN}}</span>
+        </div>
+      </div>
+
+      <div class="band band-dashed">
+        <div class="f-cell">
+          <span class="f-k"><span class="f-idx">02</span><span>TASTE NOTES · 风味轮廓</span></span>
+          <span class="f-v-lg">{{FLAVORS_INLINE}}</span>
+        </div>
+      </div>
+
+      <div class="band band-grow">
+        <div class="band-2col">
+          <div class="f-cell">
+            <span class="f-k"><span class="f-idx">03</span><span>ROAST · 烘焙度</span></span>
+            <div class="roast-circles">{{ROAST_CIRCLES}}</div>
+            <div class="roast-cap">{{ROAST_FULL}}</div>
+            <div class="badge-stack">{{STATUS_STAMPS}}</div>
+          </div>
+          <div class="f-cell">
+            <span class="f-k">ORIGIN &amp; BREW NOTES · 风土与笔记</span>
+            <div class="f-v-body">{{STORY_TEXT}}</div>
+            {{MEMO_BLOCK}}
+          </div>
+        </div>
+        <div class="reg-divider">
+          {{CROSSHAIR_SVG}}
+          <span class="reg-divider-line"></span>
+          <span class="reg-divider-txt">{{THEME_LABEL_EN}} · {{VARIETY_ZH}}</span>
+          <span class="reg-divider-line"></span>
+          {{CROSSHAIR_SVG}}
+        </div>
+      </div>
+
+      <div class="band band-4col">
+        <div class="f-cell"><span class="f-k"><span class="f-idx">04</span><span>ROASTED</span></span><span class="f-v">{{ROAST_DATE}}</span></div>
+        <div class="f-cell"><span class="f-k">NET · 规格实付</span><span class="f-v">{{WP_STR}}</span></div>
+        <div class="f-cell"><span class="f-k">UNIT · 克价</span><span class="f-v">{{PPG_STR}}</span></div>
+        <div class="f-cell"><span class="f-k">15G CUP · 单杯</span><span class="f-v">{{CUP_STR}}</span></div>
+      </div>
     </div>
 
-    <div class="receipt-list">
-      {{RECEIPT_ROWS_HTML}}
-    </div>
-
-    <div class="barcode-footer">
-      {{BARCODE_SVG}}
-      <div class="barcode-num">CJ-{{BEAN_ID}}</div>
+    <div class="b-footer">
+      <div class="b-foot-meta">
+        <strong>COFFEE JOURNAL.</strong>
+        <span>{{CHANNEL_STR}} · NO. {{BEAN_ID}}</span>
+      </div>
+      <div class="bc-wrap">
+        {{BARCODE_SVG}}
+        <span class="bc-id">CJ-{{BEAN_ID}}</span>
+      </div>
     </div>
   </div>
+  <div class="edge-bar"></div>
+</div>
 </body>
 </html>

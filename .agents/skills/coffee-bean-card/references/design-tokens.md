@@ -1,57 +1,53 @@
-# 双面手冲咖啡豆卡视觉规范（Design Tokens v3.0 · 定稿）
+# 双面手冲咖啡豆卡与网站视觉规范（Design Tokens v4.0 · 瑞士中英混排体系）
 
-本规范融合了 `RATIO` 正反面小票、`RIFF & ROAST` 纸感菜单、`Mother` 白底大剪纸图形 + 星芒印章与 `A Sweet Pause` 手工版画质感，统一指导豆卡 PNG 渲染与 Archive 网页。
+本规范统一指导 **3:4 正反面豆卡 PNG**、**深炭黑双联图** 与 **Coffee Journal 网页归档（豆卡馆 + 轨迹 + 图书馆）**，以北欧/瑞士精品烘焙商实体豆袋标签与技术标本卡为视觉原型。
 
 ---
 
-## 一、核心视觉基调：暖白通底 × Risograph 剪纸图形 × 双色轻撞
+## 一、核心视觉基调：90/8/2 纸感秩序 × 中英混排瑞士版式
 
-1. **正反面统一暖白棉纸底（`#FAF7F0`）**：
-   - 彻底去除整张满铺彩色底色，留出大面积干净纸面呼吸感；
-   - 实体打印极度省墨，手机/小红书浏览清爽耐看、不过度甜腻。
-2. **正面视觉锚点（`1200 × 1600 px`，3:4）**：
-   - **左上圆打孔 + 右上极简编号**；
-   - **醒目主图形（`assets/motifs/*.svg`）**：一枚无黑描边、带 Risograph 孔版微噪点肌理的手工剪纸风味图形（桃杏/苹果/柑橘/西瓜/浆果/花朵/手冲咖啡豆），悬浮于正面右上呼吸区；
-   - **互补色 12 芒星小印章 + 微波点装饰**：类似 `Mother` 标签上的俏皮星芒章（内嵌烘焙度如 `浅烘` / `极浅` / `中深`），与主图形形成**双色轻撞**；
-   - **优雅全衬线标题与风土**：正面中英文统一为雕塑感衬线体（`Bitstream Charter` + 思源宋体），烘焙商超大主标（`92–134px`）领衔、豆名副标（`48–56px`）紧随其下；彩色主色调极细分割线分隔国家/产区/庄园/豆种/处理法；
-   - **底部 `TASTE PROFILE` 贴纸框**：倾斜贴纸遵循该豆的**双色轻撞色板**（主色浅晕 + 互补撞色 + 暖纸灰白），无风味词时显示 `#待解锁` / `#迷`。
-3. **反面暖白小票（`1200 × 1600 px`，3:4）**：
-   - 右上对称打孔 + 顶部可选轻盈斜体 `(Origin Story)` / `(Tasting Memo)` + **经典等宽中英分行 Dot Leader 清单**（英文大字号主键在上、中文小字号注脚紧贴正下方）+ 底部居中条形码。
+1. **网页端（`archive/index.html`）**：
+   - **90% 暖纸中性底**：页底 `#F4F1EA`、卡片表面 `#FBF9F5`、弹窗托盘 `#E6E1D7`；
+   - **8% 浓缩深棕墨与细线**：主文字 `#1C1815`、次文字 `#5C554E`、辅助文字 `#8F877D`、细分隔线 `#E3DDD2`；
+   - **2% 强调与风味色**：品牌赤陶 `#B8422A`（报头句点、当前导航点、会回购标记、养豆满 14 天高亮）与每张豆卡底部 `4px` 实色底边条；
+   - **严格去 AI 味约束**：全站单一无衬线字体（`Inter` + `PingFang SC` / `Noto Sans CJK SC` + `tabular-nums`）、锁定字号阶梯 `12 / 14 / 16 / 20 / 24 / 32px`、4px 网格间距、圆角 `≤ 4px`、零 `backdrop-filter`、零套娃卡片、零左侧竖条。
+2. **正面 3:4 豆卡（`1200 × 1600 px` · 彩色哑光特种纸）**：
+   - 顶部建筑感报头：`[T1–T4]` 线框档位章 + 烘焙商 + `SINGLE ORIGIN / BLEND` + 三点印刷套准点 + 圆形 V60 滤杯徽章；
+   - 主体编目：`01 + NO.<BEAN_ID>` + 风味系英文标 + 超大无衬线豆名 + 大写英文产区副标；
+   - 虚线烘焙带：5 圆点烘焙度（`● ● ○ ○ ○`）+ 中英烘焙度 + `[AG#]` 框；
+   - 仪器参数带：处理站 / 规格克价 / 烘焙批次三列微图标参数 + **数据驱动海拔刻度尺（`1000m–2600m`）**（无海拔记录时自动切换为烘焙光谱刻度尺）；
+   - 风味与扫码带：`02 TASTE NOTES / 风味轮廓` 大字号风味词 + 带取景角标的**真实可扫二维码**（扫码直达 `https://ruihan1.github.io/coffee-journal/archive/#<BEAN_ID>`）；
+   - 底部三列（`03 REGION` / `04 PROCESS` / `05 VARIETY`）+ `24px` 实色主题底边条。
+3. **反面 3:4 豆卡（`1200 × 1600 px` · `#FAF9F5` 暖白技术卡）**：
+   - 与正面共享同一套报头、V60 徽章、三点套准点、`01–04` 编目网格与实色底边条；
+   - 完整呈现 `01 MASL / PRODUCER / PROCESS`、`02 TASTE NOTES`、`03 ROAST & ORIGIN / BREW NOTES`（含状态章、回购章与个人碎碎念）、`04 ROASTED / NET / UNIT / 15G CUP` 及 `CJ-<ID>` 条形码。
 4. **三图一组输出**：
-   - `*_front.png`（1200×1600）、`*_back.png`（1200×1600）、`*_spread.png`（2640×1840 深炭黑磨砂展台双联预览）。
+   - `*_front.png`（1200×1600）、`*_back.png`（1200×1600）、`*_spread.png`（2640×1840 深炭黑双联图）。
 
 ---
 
-## 二、图形库（`assets/motifs/`）与双色轻撞色板
+## 二、风味色谱（`SWISS_THEMES`）
 
-图形全部以可动态着色的纯矢量 SVG 维护在 `assets/motifs/`，通过 `{{PRIMARY}}`、`{{SECONDARY}}`、`{{LEAF}}` 注入色彩，并统一叠加 Risograph 孔版微颗粒滤镜：
+每支豆按首位风味词自动匹配专属**哑光特种纸底色（`card_bg`）+ 高辨识实色底边（`edge`）**，并同步驱动网页端底边条、弹窗正面纸色与「轨迹」页「风味色谱」统计：
 
-| 主题 ID | 剪纸图形 | 主色（大图形/分割线） | 互补撞色（星芒章/波点/副贴纸） | 触发风味关键词 |
-| :--- | :--- | :---: | :---: | :--- |
-| `apricot-sun` | `peach_apricot.svg` | `#E79F3C`（暖杏金黄） | `#C69ED8`（柔和丁香紫） | 杏桃、桃子、水蜜桃、白桃、蜜桃、蜂蜜、黄糖 |
-| `apple-vermilion` | `apple.svg` | `#DF4D36`（复古朱红） | `#98C4AE`（鼠尾草薄荷） | 苹果、富士苹果、栗子、红糖、红豆沙、焦糖 |
-| `citrus-lemon` | `citrus_lemon.svg` | `#DFC13C`（柠檬姜黄） | `#C59FD9`（淡紫星芒） | 柠檬、佛手柑、甜橙、柑橘、沙糖橘、红西柚、青柠 |
-| `melon-pop` | `melon_slice.svg` | `#E3564B`（西瓜珊瑚红） | `#7BB696`（瓜皮青绿） | 西瓜、哈密瓜、石榴 |
-| `berry-rose` | `berry_cluster.svg` | `#C94B69`（覆盆子玫红） | `#EAB866`（奶油杏黄） | 玫瑰、草莓、覆盆子、蔓越莓、红莓、红酒、黑话梅、黑色水果、葡萄 |
-| `floral-botanical` | `blossom.svg` | `#558E74`（森林鼠尾草） | `#E7A384`（暖陶杏粉） | 茉莉、玉兰、白花、花香、细腻花朵、青苹果、橙花 |
-| `tropical-gold` | `tropical_pineapple.svg` | `#E4A72D`（热带凤梨金） | `#E07898`（火龙果粉） | 菠萝、凤梨、芒果、百香果、荔枝、番石榴、木瓜、热带水果 |
-| `tea-botanical` | `tea_leaf.svg` | `#4E8264`（焙茶青绿） | `#E7B86A`（蜂蜜茶金） | 乌龙、绿茶、红茶、白茶、伯爵茶、花茶、茶感、茶韵 |
-| `cocoa-roast` | `cocoa_nut.svg` | `#8B573C`（烘焙可可棕） | `#D9A76A`（烘烤榛果金） | 可可、黑巧、巧克力、坚果、榛果、杏仁、焦糖、奶油、太妃糖 |
-| `cherry-cellar` | `cherry_wine.svg` | `#9C334E`（酒渍樱桃红） | `#E6B86C`（橡木桶琥珀） | 樱桃、车厘子、李子、黑布林、朗姆、威士忌、酒香、葡萄酒、白兰地 |
-| `coffee-mystery` | `coffee_drip.svg` | `#547F9F`（复古钢蓝） | `#E39C68`（赤陶橘） | 拼配默认 / 无风味词（`#待解锁` / `#迷`）兜底 |
-
-> **图标自生长协议（Icon Self-Growth Protocol）**：当录入新豆子的首位主风味落出现有 11 枚 SVG 之外且具备清晰物象（例如薄荷、无花果、百里香、桂花、芭乐等），按以下规范当场扩充图形库：
-> 1. 画布统一 `viewBox="0 0 260 260"`，保留 `<filter id="riso">` 纸质微噪点滤镜；
-> 2. 采用手工剪纸不规则色块，**无黑色外描边**，细节用暖白 `#FAF7F0` 镂空高光表现；
-> 3. 色彩严格复用 `{{PRIMARY}}` / `{{SECONDARY}}` / `{{LEAF}}` 三个插槽；
-> 4. 在 `scripts/render_card.py` 的 `MOTIF_THEMES` 注册双色撞色色板与触发关键词，`build_archive.py` 将自动打包并点亮「轨迹」页风味邮票收藏。
+| 主题 ID | 中文色谱 | 英文标 | 正面纸底 `card_bg` | 实色底边 `edge` | 触发风味关键词 |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `berry-rose` | 莓果酒香 | `BERRY / WINEY` | `#E6D9DD` | `#B84764` | 草莓、玫瑰、覆盆子、蔓越莓、红莓、红酒、葡萄、石榴 |
+| `apple-vermilion` | 苹果焦糖 | `ORCHARD / SWEET` | `#B8DAC3` | `#D64933` | 苹果、富士苹果、栗子、红糖、红豆沙 |
+| `apricot-sun` | 杏桃柑橘 | `STONE FRUIT` | `#CFA77D` | `#C97A1D` | 杏桃、桃子、水蜜桃、白桃、蜜桃、蜂蜜、黄糖 |
+| `floral-botanical` | 白花茶感 | `FLORAL / TEA` | `#F7F6F1` | `#4A8568` | 茉莉、玉兰、白花、花香、细腻花朵、青苹果、橙花 |
+| `citrus-lemon` | 柑橘柠檬 | `BRIGHT CITRUS` | `#ECE4B8` | `#C99A14` | 柠檬、佛手柑、甜橙、柑橘、沙糖橘、红西柚、青柠、青桔 |
+| `melon-pop` | 甜瓜果香 | `JUICY MELON` | `#EAD0CC` | `#D94E43` | 西瓜、哈密瓜 |
+| `lychee-honey` | 荔枝蜜甜 | `LYCHEE / HONEY` | `#EDD9DC` | `#D44D60` | 荔枝、荔枝蜜、龙眼、桂圆 |
+| `tropical-gold` | 热带果韵 | `TROPICAL` | `#E8D5B7` | `#D0891E` | 菠萝、凤梨、芒果、百香果、番石榴、木瓜、热带水果 |
+| `tea-botanical` | 乌龙茶韵 | `BOTANICAL TEA` | `#D5DFD6` | `#457459` | 乌龙、绿茶、红茶、白茶、伯爵茶、花茶、茶感、茶韵 |
+| `cocoa-roast` | 可可坚果 | `COCOA / NUTTY` | `#D9CFC7` | `#7A4C34` | 可可、黑巧、巧克力、坚果、榛果、杏仁、焦糖、奶油、太妃糖 |
+| `cherry-cellar` | 樱桃酒渍 | `DARK CHERRY` | `#DFD2D5` | `#962E4A` | 樱桃、车厘子、李子、黑布林、朗姆、威士忌、酒香 |
+| `coffee-mystery` | 待解锁风味 | `FILTER LOT` | `#D7DCE0` | `#476D8C` | 拼配默认 / 无风味词兜底 |
 
 ---
 
-## 三、字体选型与中英混排原则（Typography System）
+## 三、字体规范
 
-- **正面 · 优雅中英衬线体**：`"Bitstream Charter", "Liberation Serif", "Noto Serif CJK SC", "Songti SC", Georgia, serif`
-  - 烘焙商超大主标 `92–134px`（醒目第一眼），豆名副标 `48–56px`，风土与贴纸统一端正衬线，英文批次/微标可用轻盈斜体。
-- **反面 · 小票等宽体 + 叙事衬线体**：
-  - Dot Leader 主键与数值：`"Noto Sans Mono CJK SC", "Courier 10 Pitch", "Menlo", "DejaVu Sans Mono", monospace`（英文 `20px` Bold 在上，中文 `12.5px` Muted 紧贴正下方）；
-  - 故事与碎碎念：`"Bitstream Charter", "Noto Serif CJK SC", serif`。
+- **全系统唯一字体栈**：`"Inter", "PingFang SC", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif`
+- **数字对齐**：克价、海拔、编号、日期统一启用 `font-variant-numeric: tabular-nums`。
